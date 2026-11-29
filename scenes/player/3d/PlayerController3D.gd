@@ -81,7 +81,6 @@ func _process(delta: float) -> void:
 func _process_stepup(delta: float) -> void:
 	var target_movement = body.velocity * delta
 
-	if not body.is_on_floor(): return
 	var space_state = get_world_3d().direct_space_state
 
 	var query = PhysicsShapeQueryParameters3D.new()
