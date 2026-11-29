@@ -341,7 +341,7 @@ interactable = NodePath("../Inspectable")
 
 [node name="Inspectable" type="Area3D" parent="Interactables/MysteriousCube" unique_id=1474701420 node_paths=PackedStringArray("look_target")]
 script = ExtResource("17_4gj5b")
-inspect_image = "uid://dtpnkbla77u1o"
+inspect_image = "uid://d35fferyhkvy3"
 look_target = NodePath("..")
 metadata/_custom_type_script = "uid://dk5a5fes34s6i"
 
@@ -353,7 +353,7 @@ transform = Transform3D(0.4970601, 0, -0.86771613, 0, 1, 0, 0.86771613, 0, 0.497
 script = ExtResource("18_1nckv")
 mesh = NodePath("ShortLiquorBottle")
 
-[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=746647639]
+[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=1285661267]
 material_overlay = SubResource("ShaderMaterial_bc6i3")
 
 [node name="Interactable" type="Area3D" parent="Interactables/lethebottle" unique_id=491090495 node_paths=PackedStringArray("look_target")]
