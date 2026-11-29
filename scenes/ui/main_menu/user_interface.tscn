@@ -81,6 +81,7 @@ stream = ExtResource("2_s3fax")
 autoplay = true
 expand = true
 loop = true
+bus = &"SFX"
 metadata/_edit_use_anchors_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="MainMenu" unique_id=420027249]
@@ -153,19 +154,24 @@ text = "Terug"
 [node name="SoundScroll" type="AudioStreamPlayer" parent="." unique_id=716745732]
 stream = ExtResource("3_r3lf1")
 volume_db = -10.0
+bus = &"SFX"
 
 [node name="SoundCancel" type="AudioStreamPlayer" parent="." unique_id=2003399638]
 stream = ExtResource("4_hsgek")
 volume_db = -10.0
+bus = &"SFX"
 
 [node name="SoundQuit" type="AudioStreamPlayer" parent="." unique_id=390417705]
 stream = ExtResource("5_f4522")
 volume_db = -10.0
+bus = &"SFX"
 
 [node name="SoundConfirm" type="AudioStreamPlayer" parent="." unique_id=1546643080]
 stream = ExtResource("6_q287o")
 volume_db = -10.0
+bus = &"SFX"
 
 [node name="SoundMainMenu" type="AudioStreamPlayer" parent="." unique_id=959948631]
 stream = ExtResource("7_hsgek")
 volume_db = -10.0
+bus = &"Music"
