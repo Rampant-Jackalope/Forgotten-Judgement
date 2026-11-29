@@ -38,6 +38,9 @@ func _ready() -> void:
 	else:
 		push_warning("SkipButton: Dialogic.Choices has no 'question_shown' signal, SINGLE mode won't stop at choices.")
 
+	mode = Settings.skip_button_mode
+	Settings.skip_button_mode_changed.connect(func(v): mode = v)
+
 	_apply_mode()
 
 func _apply_mode() -> void:
