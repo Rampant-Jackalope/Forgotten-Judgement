@@ -5,7 +5,7 @@ const SETTINGS_FILE_PATH: String = "user://settings.json"
 @export_category("Game")
 @export var show_action_hints: bool = true
 @export var show_save_indicator: bool = true
-@export var skip_button_mode: SkipButton.Mode = SkipButton.Mode.SINGLE:
+@export var skip_button_mode: SkipButton.Mode = SkipButton.Mode.HOLD:
 	set(value):
 		if value == skip_button_mode: return
 		skip_button_mode = value

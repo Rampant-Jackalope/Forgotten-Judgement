@@ -10,7 +10,7 @@ enum Mode {
 	SINGLE,
 }
 
-@export var mode: Mode = Mode.SINGLE:
+@export var mode: Mode = Mode.HOLD:
 	set(value):
 		mode = value
 		if is_node_ready():
