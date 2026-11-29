@@ -5,6 +5,7 @@ const SETTINGS_FILE_PATH: String = "user://settings.json"
 @export_category("Game")
 @export var show_action_hints: bool = true
 @export var show_save_indicator: bool = true
+@export var skip_button_mode: SkipButton.Mode = SkipButton.Mode.SINGLE
 
 @export_category("Video")
 @export_group("Size")
@@ -171,6 +172,7 @@ func save_settings():
 	var save_dict = {
 		"show_action_hints":   self.show_action_hints,
 		"show_save_indicator": self.show_save_indicator,
+		"skip_button_mode":    self.skip_button_mode,
 		"window_mode":         self.window_mode,
 		"resolution_x":        self.resolution.x,
 		"resolution_y":        self.resolution.y,
@@ -205,6 +207,7 @@ func load_settings() -> bool:
 
 	if save_dict.has("show_action_hints"):                              self.show_action_hints   = save_dict.show_action_hints
 	if save_dict.has("show_save_indicator"):                            self.show_save_indicator = save_dict.show_save_indicator
+	if save_dict.has("skip_button_mode"):                               self.skip_button_mode    = save_dict.skip_button_mode
 	if save_dict.has("window_mode"):                                    self.window_mode         = save_dict.window_mode
 	if save_dict.has("resolution_x") and save_dict.has("resolution_y"): self.resolution          = Vector2i(save_dict.resolution_x, save_dict.resolution_y)
 	if save_dict.has("v_sync"):                                         self.v_sync              = save_dict.v_sync
