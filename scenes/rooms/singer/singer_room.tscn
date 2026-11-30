@@ -94,6 +94,9 @@ omni_attenuation = 2.185
 
 [node name="Light3" parent="SingerRoom/Sporlight3" parent_id_path=PackedInt32Array(1522745193, 724191508) index="0" unique_id=280595176]
 light_energy = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 15.0
+distance_fade_length = 0.0
 spot_range = 14.162054
 spot_attenuation = 0.0
 spot_angle = 39.09
@@ -101,6 +104,9 @@ spot_angle_attenuation = 1.1993059e-05
 
 [node name="Light1" parent="SingerRoom/Spotlight1" parent_id_path=PackedInt32Array(1522745193, 747176861) index="0" unique_id=1406229653]
 light_energy = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 15.0
+distance_fade_length = 0.0
 spot_range = 15.9285145
 spot_attenuation = 0.0
 spot_angle = 39.09
@@ -108,6 +114,9 @@ spot_angle_attenuation = 1.1993059e-05
 
 [node name="Light2" parent="SingerRoom/Spotlight2" parent_id_path=PackedInt32Array(1522745193, 444842183) index="0" unique_id=148944199]
 light_energy = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 15.0
+distance_fade_length = 0.0
 spot_range = 10.980263
 spot_attenuation = 0.0
 spot_angle = 39.09
