@@ -40,20 +40,21 @@ directories/dch_directory={
 "singer": "res://dialogic/characters/singer.dch"
 }
 directories/dtl_directory={
+"bartender/idle": "res://dialogic/timelines/bartender/idle.dtl",
 "bartender/intro": "res://dialogic/timelines/bartender/intro.dtl",
-"idle": "res://dialogic/timelines/bartender/idle.dtl",
-"lockout": "res://dialogic/timelines/overworker/lockout.dtl",
+"leaving_room": "res://dialogic/timelines/overworker/leaving_room.dtl",
 "misc-popups": "res://dialogic/timelines/misc-popups.dtl",
 "overworker/idle": "res://dialogic/timelines/overworker/idle.dtl",
 "overworker/intro": "res://dialogic/timelines/overworker/intro.dtl",
-"post_fight_loss": "res://dialogic/timelines/overworker/post_fight_loss.dtl",
-"post_fight_room": "res://dialogic/timelines/singer/post_fight_room.dtl",
-"post_fight_stage": "res://dialogic/timelines/singer/post_fight_stage.dtl",
-"post_fight_win": "res://dialogic/timelines/overworker/post_fight_win.dtl",
-"room_intro": "res://dialogic/timelines/singer/room_intro.dtl",
+"overworker/lockout": "res://dialogic/timelines/overworker/lockout.dtl",
+"overworker/post_fight_loss": "res://dialogic/timelines/overworker/post_fight_loss.dtl",
+"overworker/post_fight_win": "res://dialogic/timelines/overworker/post_fight_win.dtl",
+"overworker/warnings": "res://dialogic/timelines/overworker/warnings.dtl",
 "singer/idle": "res://dialogic/timelines/singer/idle.dtl",
 "singer/intro": "res://dialogic/timelines/singer/intro.dtl",
-"warnings": "res://dialogic/timelines/overworker/warnings.dtl"
+"singer/post_fight_room": "res://dialogic/timelines/singer/post_fight_room.dtl",
+"singer/post_fight_stage": "res://dialogic/timelines/singer/post_fight_stage.dtl",
+"singer/room_intro": "res://dialogic/timelines/singer/room_intro.dtl"
 }
 layout/style_directory={
 "New_File 2": "res://dialogic/styles/New_File.tres",
