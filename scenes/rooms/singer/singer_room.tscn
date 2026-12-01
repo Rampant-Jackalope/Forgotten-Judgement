@@ -12,80 +12,112 @@ script = ExtResource("1_ogcg6")
 
 [node name="SingerRoom" parent="." unique_id=1522745193 instance=ExtResource("1_y3hs1")]
 
-[node name="Point" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 66067813) index="0" unique_id=496868651]
+[node name="Point" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 111945667) index="0" unique_id=437076563]
 light_energy = 0.1
 distance_fade_enabled = true
 distance_fade_begin = 15.0
 distance_fade_length = 0.0
+omni_range = 0.5
+omni_attenuation = 2.185
 
-[node name="Point_001" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 66067813) index="1" unique_id=1869113634]
+[node name="Point_001" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 111945667) index="1" unique_id=2020750399]
 light_energy = 0.1
 distance_fade_enabled = true
 distance_fade_begin = 15.0
 distance_fade_length = 0.0
+omni_range = 0.5
+omni_attenuation = 2.185
 
-[node name="Point_002" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 66067813) index="2" unique_id=589054086]
+[node name="Point_002" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 111945667) index="2" unique_id=1776283681]
 light_energy = 0.1
 distance_fade_enabled = true
 distance_fade_begin = 15.0
 distance_fade_length = 0.0
+omni_range = 0.5
+omni_attenuation = 2.185
 
-[node name="Point_003" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 66067813) index="3" unique_id=1771256902]
+[node name="Point_003" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 111945667) index="3" unique_id=1867379063]
 light_energy = 0.1
 distance_fade_enabled = true
 distance_fade_begin = 15.0
 distance_fade_length = 0.0
+omni_range = 0.5
+omni_attenuation = 2.185
 
-[node name="Point_004" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 66067813) index="4" unique_id=1108526002]
+[node name="Point_004" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 111945667) index="4" unique_id=594151535]
 light_energy = 0.1
 distance_fade_enabled = true
 distance_fade_begin = 15.0
 distance_fade_length = 0.0
+omni_range = 0.5
+omni_attenuation = 2.185
 
-[node name="Point_005" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 66067813) index="5" unique_id=1659922948]
+[node name="Point_005" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 111945667) index="5" unique_id=380950723]
 light_energy = 0.1
 distance_fade_enabled = true
 distance_fade_begin = 15.0
 distance_fade_length = 0.0
+omni_range = 0.5
+omni_attenuation = 2.185
 
-[node name="Point_006" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 66067813) index="6" unique_id=1321585284]
+[node name="Point_006" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 111945667) index="6" unique_id=269048643]
 light_energy = 0.1
 distance_fade_enabled = true
 distance_fade_begin = 15.0
 distance_fade_length = 0.0
+omni_range = 0.5
+omni_attenuation = 2.185
 
-[node name="Point_007" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 66067813) index="7" unique_id=593561037]
+[node name="Point_007" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 111945667) index="7" unique_id=1538726751]
 light_energy = 0.1
 distance_fade_enabled = true
 distance_fade_begin = 15.0
 distance_fade_length = 0.0
+omni_range = 0.5
+omni_attenuation = 2.185
 
-[node name="Point_008" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 66067813) index="8" unique_id=1961925899]
+[node name="Point_008" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 111945667) index="8" unique_id=1588838883]
 light_energy = 0.1
 distance_fade_enabled = true
 distance_fade_begin = 15.0
 distance_fade_length = 0.0
+omni_range = 0.5
+omni_attenuation = 2.185
 
-[node name="Point_009" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 66067813) index="9" unique_id=486488545]
+[node name="Point_009" parent="SingerRoom/Mirror/MirrorLights" parent_id_path=PackedInt32Array(1522745193, 111945667) index="9" unique_id=2046134091]
 light_energy = 0.1
 distance_fade_enabled = true
 distance_fade_begin = 15.0
 distance_fade_length = 0.0
+omni_range = 0.5
+omni_attenuation = 2.185
 
-[node name="Light3" parent="SingerRoom/Sporlight3" parent_id_path=PackedInt32Array(1522745193, 1197455625) index="0" unique_id=1963473173]
+[node name="Light3" parent="SingerRoom/Sporlight3" parent_id_path=PackedInt32Array(1522745193, 724191508) index="0" unique_id=280595176]
 light_energy = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 15.0
+distance_fade_length = 0.0
+spot_range = 14.162054
 spot_attenuation = 0.0
 spot_angle = 39.09
 spot_angle_attenuation = 1.1993059e-05
 
-[node name="Light1" parent="SingerRoom/Spotlight1" parent_id_path=PackedInt32Array(1522745193, 1933916793) index="0" unique_id=515356273]
+[node name="Light1" parent="SingerRoom/Spotlight1" parent_id_path=PackedInt32Array(1522745193, 747176861) index="0" unique_id=1406229653]
 light_energy = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 15.0
+distance_fade_length = 0.0
+spot_range = 15.9285145
 spot_attenuation = 0.0
 spot_angle = 39.09
 spot_angle_attenuation = 1.1993059e-05
 
-[node name="Light2" parent="SingerRoom/Spotlight2" parent_id_path=PackedInt32Array(1522745193, 750836692) index="0" unique_id=771227555]
+[node name="Light2" parent="SingerRoom/Spotlight2" parent_id_path=PackedInt32Array(1522745193, 444842183) index="0" unique_id=148944199]
 light_energy = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 15.0
+distance_fade_length = 0.0
+spot_range = 10.980263
 spot_attenuation = 0.0
 spot_angle = 39.09
 spot_angle_attenuation = 1.1993059e-05
