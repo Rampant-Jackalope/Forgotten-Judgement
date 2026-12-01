@@ -35,3 +35,4 @@ offset_right = -228.678
 offset_bottom = 22.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=189006783]
+bus = "SFX"
