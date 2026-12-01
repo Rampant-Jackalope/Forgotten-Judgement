@@ -1,0 +1,6 @@
+do Inventory.remove("vinyl")
+join singer left
+singer: Thanks [rainbow=0.1]sugar[/rainbow], here take this item i have for a lore reason i am not going to explain to you that you can give to Edward for a good reason which would take too long to explain.
+leave singer
+main_player: Okay i'll give this to edward i guess
+do Inventory.grant_item("travel_guide")

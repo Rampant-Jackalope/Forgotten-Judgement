@@ -7,7 +7,7 @@
 "prefix": "",
 "sound_mood_default": "",
 "sound_moods": {},
-"style": "Style_test",
+"style": "mj_ui_style",
 "suffix": ""
 },
 &"default_portrait": "Singer",
@@ -22,7 +22,7 @@
 "image": "\"res://assets/npc-billboards/singer/Singer_Idle.png\""
 },
 "mirror": false,
-"offset": Vector2(40, 400),
+"offset": Vector2(0, 380),
 "scale": 0.6,
 "scene": ""
 }

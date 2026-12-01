@@ -32,3 +32,8 @@ func transition(identifier: String, npc: DialogicFlags.Npc) -> void:
 ## dialogic facing variant of `transition`
 func npc_transition(identifier: String, npc: String) -> void:
 	self.transition(identifier, DialogicFlags._npc(npc))
+	
+
+func get_marker(identifier: String) -> NpcMarker:
+	assert(_positions.has(identifier),"No npc marker with identifier %s" % identifier)    
+	return _positions[identifier]

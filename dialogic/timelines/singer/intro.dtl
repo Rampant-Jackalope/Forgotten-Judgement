@@ -1,5 +1,6 @@
 join singer left
-singer: Well how did you find my performance?
+singer: Well, well. A new face in the audience.
+singer: So, sugar. What'd you think? Was I worth the price of admission?
 leave singer
 - Absolute Trash
 	jump trash_talk
@@ -7,13 +8,19 @@ leave singer
 	jump compliment
 - Criticise
 	jump criticise
+- Give her the Vinyl | [if Inventory.has_item("vinyl") == true]
+	jump singer/getting_happy_ending/
 label trash_talk
 join main_player center
-main_player: That's [pause=0.5]he worst singing I've [b]ever[/b] heard
+main_player: Honestly? [pause=0.5]That was [b]terrible[/b].
 leave main_player
 join singer left
-singer: [INSERT ANGRY RESONSE]
+Her smile slowly disappears. She tilts her head, looking at the player with amusement.
+singer: Oh, honey. That's a mighty big opinion for someone who couldn't carry a tune if it had handles.
 leave singer
+singer: She takes a step closer.
+join singer center
+singer: You wanna say that again?[pause=0.5] Go on.[pause=0.5] [b]Give me a reason.[/b].
 do PlayerStats.add_apathy()
 do DialogicFlags.set_feels("SINGER", "ANGRY")
 [end_timeline]

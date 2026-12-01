@@ -2,6 +2,7 @@
 join overworker left
 overworker: [pause=0.5]...Fine.[pause=0.5] You win.
 leave overworker
+label lose_fight_jump
 - Apologise
 	join main_player center
 	main_player: Sorry.[pause=0.4] I shouldn't have pushed it.
@@ -26,6 +27,7 @@ leave overworker
 	do PlayerStats.add_empathy()
 	do DialogicFlags.set_feels("OVERWORKER", "HAPPY")
 	do DialogicFlags.set_is_happy_ending("OVERWORKER", true)
+	jump overworker/gaining_happy_ending/
 - Be mean
 	join main_player center
 	main_player: Maybe if you got your life together you wouldn't need to hit people with coffee cups.
