@@ -2,38 +2,36 @@
 
 [ext_resource type="Script" uid="uid://b3da6wfhn3ou7" path="res://scenes/rooms/placeholder_room.gd" id="1_smivk"]
 [ext_resource type="PackedScene" uid="uid://xauhy31ki4gg" path="res://scenes/interactables/callback_door.tscn" id="2_ax5c2"]
-[ext_resource type="Script" uid="uid://cpfvjpn4c0gfh" path="res://scripts/PlayerMarker.gd" id="3_eocao"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ax5c2"]
+cull_mode = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mbxjm"]
 cull_mode = 2
 
-[sub_resource type="BoxMesh" id="BoxMesh_1kpxu"]
+[sub_resource type="BoxMesh" id="BoxMesh_eocao"]
 material = SubResource("StandardMaterial3D_mbxjm")
+flip_faces = true
 size = Vector3(7.5, 3.6, 5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ax5c2"]
-size = Vector3(7.5, 3.6, 5)
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ax5c2"]
+data = PackedVector3Array(3.75, 1.8, 2.5, -3.75, 1.8, 2.5, -3.75, -1.8, 2.5, 3.75, -1.8, 2.5, 3.75, 1.8, 2.5, -3.75, -1.8, 2.5, -3.75, 1.8, -2.5, 3.75, 1.8, -2.5, 3.75, -1.8, -2.5, -3.75, -1.8, -2.5, -3.75, 1.8, -2.5, 3.75, -1.8, -2.5, 3.75, 1.8, -2.5, 3.75, 1.8, 2.5, 3.75, -1.8, 2.5, 3.75, -1.8, -2.5, 3.75, 1.8, -2.5, 3.75, -1.8, 2.5, -3.75, 1.8, 2.5, -3.75, 1.8, -2.5, -3.75, -1.8, -2.5, -3.75, -1.8, 2.5, -3.75, 1.8, 2.5, -3.75, -1.8, -2.5, -3.75, 1.8, 2.5, 3.75, 1.8, 2.5, 3.75, 1.8, -2.5, -3.75, 1.8, -2.5, -3.75, 1.8, 2.5, 3.75, 1.8, -2.5, 3.75, -1.8, 2.5, -3.75, -1.8, 2.5, -3.75, -1.8, -2.5, 3.75, -1.8, -2.5, 3.75, -1.8, 2.5, -3.75, -1.8, -2.5)
 
 [node name="PlaceholderRoom" type="Node3D" unique_id=867263375]
 script = ExtResource("1_smivk")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=165087137]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
-mesh = SubResource("BoxMesh_1kpxu")
+material_override = SubResource("StandardMaterial3D_ax5c2")
+mesh = SubResource("BoxMesh_eocao")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=636037416]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=31794281]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=201338670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
-shape = SubResource("BoxShape3D_ax5c2")
-debug_color = Color(0.9590743, 0, 0.5263086, 0.41960785)
+shape = SubResource("ConcavePolygonShape3D_ax5c2")
 
 [node name="callback_door" parent="." unique_id=1742132657 instance=ExtResource("2_ax5c2")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.75, 0, 0)
-
-[node name="PlayerMarker" type="Marker3D" parent="." unique_id=1120130294]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
-script = ExtResource("3_eocao")
-metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
 
 [connection signal="interacted" from="callback_door" to="." method="_on_callback_door_interacted"]
