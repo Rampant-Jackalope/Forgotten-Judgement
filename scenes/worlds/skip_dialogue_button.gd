@@ -10,7 +10,7 @@ enum Mode {
 	SINGLE,
 }
 
-@export var mode: Mode = Mode.SINGLE:
+@export var mode: Mode = Mode.HOLD:
 	set(value):
 		mode = value
 		if is_node_ready():
@@ -37,6 +37,9 @@ func _ready() -> void:
 		Dialogic.Choices.question_shown.connect(_on_question_shown)
 	else:
 		push_warning("SkipButton: Dialogic.Choices has no 'question_shown' signal, SINGLE mode won't stop at choices.")
+
+	mode = Settings.skip_button_mode
+	Settings.skip_button_mode_changed.connect(func(v): mode = v)
 
 	_apply_mode()
 
