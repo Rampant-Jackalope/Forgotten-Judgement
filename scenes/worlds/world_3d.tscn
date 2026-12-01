@@ -43,7 +43,7 @@ npc_name = 0
 [node name="PlayerDeathMarker" type="Marker3D" parent="." unique_id=228367663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8034594, 0.057750702, 11.355218)
 script = ExtResource("8_yn0ly")
-identifier = "Generic_Player_Death"
+identifier = &"Generic_Player_Death"
 look_direction = Vector3(-1, 1.5, 0)
 metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
 

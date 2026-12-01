@@ -14,10 +14,9 @@ func _enter_tree() -> void:
 		return
 	_markers_spawned = true
 
-	var ids = ["Hobo_Inside", "Enki_Inside", "Child_Inside", "Couple_Inside"]
+	var ids = ["Hobo_Inside", "Child_Inside"] 
 	for id in ids:
-		var instance = PlayerMarker.new()
-		instance.identifier = id
+		var instance = PlayerMarker.new(id)
 		add_child(instance)
 		instance.global_position = Vector3(-2, 3.9, 6.5)
 
