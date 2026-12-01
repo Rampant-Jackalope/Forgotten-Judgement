@@ -1,7 +1,7 @@
 extends Marker3D
 class_name PlayerMarker
 
-@export var identifier: String
+@export var identifier: StringName
 @export var look_direction: Vector3
 
 func _ready() -> void:
