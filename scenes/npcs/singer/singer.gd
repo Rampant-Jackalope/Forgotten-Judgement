@@ -4,6 +4,9 @@ extends ScaffoldedNpc
 func _ready() -> void:
 	WorldManager.instance.world_changed.connect(_on_world_change)
 
+func _is_on_stage() -> bool:
+	return global_position == NpcPositionMarkers.get_marker("singer_on_stage").global_position
+
 func _on_world_change(in_2d: bool) -> void:
 	if in_2d: return
 	
@@ -14,9 +17,11 @@ func _on_world_change(in_2d: bool) -> void:
 			await Util.get_player().run_locked_dialogue("singer/post_fight_stage")
 			NpcPositionMarkers.transition("Singer_Room", DialogicFlags.Npc.SINGER)
 			Dialogic.VAR.SINGER.INTRO_DONE = true
-		else:
+		elif !_is_on_stage() && Dialogic.VAR.SINGER.HAS_FOUGHT_IN_ROOM: 
 			await Util.get_player().run_locked_dialogue("singer/post_fight_room")
 			PlayerPositionMarkers.transition("Singer_Outside")
+			Dialogic.VAR.SINGER.HAS_FOUGHT_IN_ROOM = false
+			#set to false so can't activate again.
 
 func fight_if_angry() -> void:
 	if DialogicFlags.is_current_emotional_state(DialogicFlags.Npc.SINGER, DialogicFlags.EmotionalState.ANGRY):

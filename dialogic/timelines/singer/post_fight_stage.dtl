@@ -1,4 +1,8 @@
 join singer left
-singer: You [pause=0.5] truly [pause=0.5] are [pause=0.5][b]DESPICABLE[/b]
+singer: And that's the end of tonight's little performance.
 leave singer
-Velvet storms off before you can get a word in
+She gestures towards the door.
+join singer left
+singer: Now get out of my sight, sugar. I don't entertain hecklers.
+leave singer
+You got kicked out before you even got a word in.
