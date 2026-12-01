@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dl05ibvvydu8k"]
+
+[ext_resource type="Script" uid="uid://ds722qjsiqawc" path="res://scripts/ScaffoldNpc.gd" id="1_gm8il"]
+[ext_resource type="Script" uid="uid://f2gpkkmmd74h" path="res://scripts/Interactable.gd" id="2_iey0x"]
+[ext_resource type="Shader" uid="uid://b5wt3lh0p762y" path="res://shaders/sprite_outline.gdshader" id="3_k1wq5"]
+[ext_resource type="Texture2D" uid="uid://n8e2timksjw7" path="res://assets/npc-billboards/couple/Edward_idle.png" id="4_ensa0"]
+[ext_resource type="Script" uid="uid://c63qvq2jgegbh" path="res://scripts/ScaledSprite3D.gd" id="5_u1fir"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lgfwx"]
+radius = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d0s2u"]
+render_priority = 0
+shader = ExtResource("3_k1wq5")
+shader_parameter/tex = ExtResource("4_ensa0")
+shader_parameter/enabled = false
+shader_parameter/outline_px = 3.0
+shader_parameter/pulse_amount = 0.3
+shader_parameter/glow = 1.5
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v83j1"]
+radius = 0.2
+
+[node name="edward" type="Node3D" unique_id=1177518343]
+script = ExtResource("1_gm8il")
+npc_name = 4
+metadata/_custom_type_script = "uid://ds722qjsiqawc"
+
+[node name="Target" type="Node3D" parent="." unique_id=33702904]
+
+[node name="Interactable" type="Area3D" parent="." unique_id=540666632]
+collision_mask = 4
+script = ExtResource("2_iey0x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=1714827669]
+shape = SubResource("SphereShape3D_lgfwx")
+
+[node name="ScaledSprite3D" type="Sprite3D" parent="." unique_id=2085513005]
+material_override = SubResource("ShaderMaterial_d0s2u")
+pixel_size = 0.0009375
+billboard = 2
+texture = ExtResource("4_ensa0")
+script = ExtResource("5_u1fir")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1043254792]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=119837004]
+shape = SubResource("CapsuleShape3D_v83j1")
