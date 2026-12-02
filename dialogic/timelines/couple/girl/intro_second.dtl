@@ -1,0 +1,13 @@
+do DialogicFlags.set_talked("COUPLE_GIRL", true)
+- Edward says he is sorry
+	jump lie
+- Edward says you shouldn't act that way as his lover
+	jump direct
+- Edward doesn't know how to convey that he wants to make up
+	jump infer
+label lie
+[end_timeline]
+label direct
+[end_timeline]
+label infer
+[end_timeline]
