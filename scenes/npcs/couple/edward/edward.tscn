@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dl05ibvvydu8k"]
 
-[ext_resource type="Script" uid="uid://dw1elkoqurfak" path="res://scenes/npcs/edward/edward.gd" id="1_gm8il"]
+[ext_resource type="Script" uid="uid://dw1elkoqurfak" path="res://scenes/npcs/couple/edward/edward.gd" id="1_gm8il"]
 [ext_resource type="Script" uid="uid://f2gpkkmmd74h" path="res://scripts/Interactable.gd" id="2_iey0x"]
 [ext_resource type="Shader" uid="uid://b5wt3lh0p762y" path="res://shaders/sprite_outline.gdshader" id="3_k1wq5"]
 [ext_resource type="Texture2D" uid="uid://n8e2timksjw7" path="res://assets/npc-billboards/couple/Edward_idle.png" id="4_ensa0"]

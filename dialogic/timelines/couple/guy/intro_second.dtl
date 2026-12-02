@@ -1,9 +1,12 @@
 do DialogicFlags.set_talked("COUPLE_GUY", true)
 - Beatrice says she is sorry
+	set {COUPLE.LIE_ROUTE} = true
 	jump lie
 - Beatrice says you know how to resolve this
+	set {COUPLE.DIRECT_ROUTE} = true
 	jump direct
 - Beatrice is trying to rely on you
+	set {COUPLE.INFER_ROUTE} = true
 	jump infer
 label lie
 [end_timeline]

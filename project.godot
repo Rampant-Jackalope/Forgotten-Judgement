@@ -73,8 +73,11 @@ variables={
 "BARTENDER": {},
 "CHILD": {},
 "COUPLE": {
+"DIRECT_ROUTE": false,
 "GIRL": {},
-"GUY": {}
+"GUY": {},
+"INFER_ROUTE": false,
+"LIE_ROUTE": false
 },
 "ENKI": {},
 "GLOBAL": {

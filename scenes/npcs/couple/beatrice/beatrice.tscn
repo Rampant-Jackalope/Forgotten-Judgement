@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://hvv85erfsgdx"]
 
-[ext_resource type="Script" uid="uid://sqc4nwyvvn71" path="res://scenes/npcs/beatrice/beatrice.gd" id="1_w7kbv"]
+[ext_resource type="Script" uid="uid://sqc4nwyvvn71" path="res://scenes/npcs/couple/beatrice/beatrice.gd" id="1_w7kbv"]
 [ext_resource type="Script" uid="uid://f2gpkkmmd74h" path="res://scripts/Interactable.gd" id="2_r8usd"]
 [ext_resource type="Shader" uid="uid://b5wt3lh0p762y" path="res://shaders/sprite_outline.gdshader" id="3_v6lda"]
 [ext_resource type="Texture2D" uid="uid://nqxav8ujtkdu" path="res://assets/npc-billboards/couple/Beatrice_idle.png" id="4_0awp1"]
