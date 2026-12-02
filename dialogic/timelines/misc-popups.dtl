@@ -22,3 +22,8 @@ main_player: I should talk to the bartender before walking upstairs.
 label locked_door
 It seems {GLOBAL.SCRATCH} has locked their door
 [end_timeline]
+label couple_fight_on_entry
+As you enter the room you realize that Beatrice and Edward are still fighting.
+Before you can turn around to exit you are already caught in the crossfire
+do Util.start_fight("Couple")
+[end_timeline]

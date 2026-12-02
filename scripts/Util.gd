@@ -1,4 +1,4 @@
-@abstract class_name Util
+@abstract class_name Utility
 extends Node
 
 static func show_temp_richlabel(
@@ -241,3 +241,7 @@ static func get_npc_name(npc: DialogicFlags.Npc) -> String:
 			return "Rat"
 	assert(false, "invalid npc provided")
 	return ""
+
+# purely for dialogic
+static func start_fight(p_name: String) -> void:
+	WorldManager.instance.set_world_to_2d(p_name)

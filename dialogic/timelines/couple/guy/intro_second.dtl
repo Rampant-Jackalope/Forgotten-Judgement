@@ -4,11 +4,9 @@ do DialogicFlags.set_talked("COUPLE_GUY", true)
 	jump couple/guy/lie_route/
 - Beatrice says you know how to resolve this
 	set {COUPLE.DIRECT_ROUTE} = true
-	jump direct
+	jump couple/guy/direct_route/
 - Beatrice is trying to rely on you
 	set {COUPLE.INFER_ROUTE} = true
 	jump infer
-label direct
-[end_timeline]
 label infer
 [end_timeline]

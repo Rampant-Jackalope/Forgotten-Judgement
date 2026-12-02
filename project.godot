@@ -32,6 +32,7 @@ SaveIndicator="*uid://bs3y8jwx7423p"
 ActionHints="*uid://dqegbt18xpehy"
 DialogicFlags="*uid://dolrwg35li60j"
 Inventory="*uid://ccye0650xd08j"
+Util="*uid://dqm8qa50h7h6i"
 
 [dialogic]
 
@@ -48,9 +49,11 @@ directories/dch_directory={
 directories/dtl_directory={
 "bartender/idle": "res://dialogic/timelines/bartender/idle.dtl",
 "bartender/intro": "res://dialogic/timelines/bartender/intro.dtl",
+"couple/girl/direct_route": "res://dialogic/timelines/couple/girl/direct_route.dtl",
 "couple/girl/intro_first": "res://dialogic/timelines/couple/girl/intro_first.dtl",
 "couple/girl/intro_second": "res://dialogic/timelines/couple/girl/intro_second.dtl",
 "couple/girl/lie_route": "res://dialogic/timelines/couple/girl/lie_route.dtl",
+"couple/guy/direct_route": "res://dialogic/timelines/couple/guy/direct_route.dtl",
 "couple/guy/intro_first": "res://dialogic/timelines/couple/guy/intro_first.dtl",
 "couple/guy/intro_second": "res://dialogic/timelines/couple/guy/intro_second.dtl",
 "couple/guy/lie_route": "res://dialogic/timelines/couple/guy/lie_route.dtl",
@@ -77,6 +80,7 @@ variables={
 "COUPLE": {
 "DIRECT_ROUTE": false,
 "ENDED": false,
+"FIGHT_IN_PROGRESS": "",
 "GIRL": {},
 "GUY": {},
 "INFER_ROUTE": false,
