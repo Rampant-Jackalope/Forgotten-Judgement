@@ -88,7 +88,7 @@ func _on_player_death() -> void:
 	Dialogic.VAR.COUPLE.FIGHT_IN_PROGRESS = true
 	PlayerPositionMarkers.transition("Generic_Player_Death") # TODO: change
 	WorldManager.set_world_to_3d()
-	# Utility.get_player().run_locked_dialogue("misc-popups", "couple_fight_loss") TODO: add
+	Util.get_player().run_locked_dialogue("misc-popups", "couple_fight_death")
 
 func _on_couple_timeout() -> void:
 	if _finished:
