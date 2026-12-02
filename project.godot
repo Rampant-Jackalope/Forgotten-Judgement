@@ -38,6 +38,8 @@ Inventory="*uid://ccye0650xd08j"
 directories/dch_directory={
 "bartender": "res://dialogic/characters/bartender.dch",
 "bb": "res://dialogic/characters/bb.dch",
+"beatrice": "res://dialogic/characters/beatrice.dch",
+"edward": "res://dialogic/characters/edward.dch",
 "main_player": "res://dialogic/characters/main_player.dch",
 "overworker": "res://dialogic/characters/overworker.dch",
 "rat": "res://dialogic/characters/rat.dch",
