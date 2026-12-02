@@ -1,0 +1,12 @@
+join edward left
+edward: [b]really??[/b] I am so glad that she understands that I am just trying to protect her.
+edward: [color=red]Honey[/color], I'm glad we could resolve this.
+edward: [color=red]Honey[/color], I'm glad we could resolve this.
+leave edward
+join beatrice left
+beatrice: Oh my that was quick. I was right to ask you for help.
+leave beatrice
+join edward left
+edward: We just have an unbreakable bond.
+leave edward
+set {COUPLE.ENDED} = true

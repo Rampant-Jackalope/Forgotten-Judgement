@@ -40,7 +40,7 @@ func _has_route_been_selected() -> bool:
 # GOOD_ENDING && BAD_ENDING && ENDING_TYPE_CHECKING
 # I'm not inlining it because it will be a function later on anyway and the comment in the middle of the function would be annoying
 func _has_an_ending_been_reached() -> bool:
-	return Dialogic.VAR.COUPLE.ENDED
+	return Dialogic.VAR.COUPLE.ENDED || DialogicFlags.has_reached_happy_ending(_self)
 
 func _on_interaction(interactor: Interactor) -> void:
 	if !DialogicFlags.has_talked_to(_self):
@@ -57,9 +57,6 @@ func _on_interaction(interactor: Interactor) -> void:
 			_run_infer_route(interactor.player)
 		Dialogic.VAR.COUPLE.DIRECT_ROUTE:
 			_run_direct_route(interactor.player)
-		Dialogic.VAR.COUPLE.LIE_ROUTE:
-			_run_lie_route(interactor.player)
 
 @abstract func _run_infer_route(player: Player3D) -> void
 @abstract func _run_direct_route(player: Player3D) -> void
-@abstract func _run_lie_route(player: Player3D) -> void
