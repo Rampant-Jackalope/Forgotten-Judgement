@@ -1,4 +1,4 @@
-@abstract class_name Utility
+class_name Utility
 extends Node
 
 static func show_temp_richlabel(
