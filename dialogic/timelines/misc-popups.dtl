@@ -27,6 +27,6 @@ As you enter the room you realize that Beatrice and Edward are still fighting.
 Before you can turn around to exit you are already caught in the crossfire
 do Utility.start_fight("couple_fight")
 [end_timeline]
-label couple_fight_on_entry
+label couple_fight_death
 <Well that escalated quickly/Ouch maybe I should not have helped them out/ I hope they stop fighting soon>
 [end_timeline]

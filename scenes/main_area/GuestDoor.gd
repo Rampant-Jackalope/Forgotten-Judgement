@@ -44,5 +44,6 @@ func _on_interacted(_door: Node3D, interactor: Interactor, _pop: Callable) -> vo
 
 	# HACK: yes its hardcoded, yes this was bc I am lazy and I didn't want to add another extension of a script, but it works
 	if resident == DialogicFlags.Npc.COUPLE_GIRL && Dialogic.VAR.COUPLE.FIGHT_IN_PROGRESS:
-		await get_tree().process_frame # cuzz timing issues ;-;
-		await interactor.player.run_locked_dialogue("misc-popups", "couple_fight_on_entry")
+		ScreenFader.register_after_transition_callback(func():
+			await interactor.player.run_locked_dialogue("misc-popups", "couple_fight_on_entry")
+		)
