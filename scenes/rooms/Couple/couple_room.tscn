@@ -8,6 +8,10 @@
 [node name="CoupleRoom" type="Node3D" unique_id=1790509280]
 script = ExtResource("1_46pq2")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1121165281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008865356, 2.6024628, 4.7392936)
+omni_range = 11.431307
+
 [node name="CoupleRoom" parent="." unique_id=202098966 instance=ExtResource("1_effsx")]
 
 [node name="callback_door" parent="." unique_id=1742132657 instance=ExtResource("2_wniyq")]
@@ -18,5 +22,9 @@ script = ExtResource("4_0tcd5")
 identifier = &"Couple_Inside"
 look_direction = Vector3(0, 0, 1)
 metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="." unique_id=437787468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4496765, 1.7568054, 4.9843445)
+size = Vector3(23.98407, 5.430603, 12.05011)
 
 [connection signal="interacted" from="callback_door" to="." method="_on_callback_door_interacted"]
