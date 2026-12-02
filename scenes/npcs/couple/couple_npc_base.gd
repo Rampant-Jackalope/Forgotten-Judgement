@@ -6,6 +6,13 @@ var _self: DialogicFlags.Npc
 
 func _ready() -> void:
 	assert(_self != null, "child has not assigned `_self` value")
+	WorldManager.instance.world_changed.connect(_on_world_changed)
+
+func _on_world_changed(in_2d: bool) -> void:
+	if in_2d: return
+
+	if Dialogic.VAR.COUPLE.ENDED && DialogicFlags.has_won_fight(DialogicFlags.Npc.COUPLE_GIRL):
+		await Util.get_player().run_locked_dialogue("couple/post_fight")
 
 # runtime check to avoid timing issues
 func _get_timeline_prefix() -> String:
@@ -52,11 +59,7 @@ func _on_interaction(interactor: Interactor) -> void:
 	if !_has_route_been_selected() || _has_an_ending_been_reached():
 		interactor.player.run_locked_dialogue(_get_timeline_prefix() + "idle")
 	
-	match true:
-		Dialogic.VAR.COUPLE.INFER_ROUTE:
+	if Dialogic.VAR.COUPLE.INFER_ROUTE: # NOTE: placeholder and reminder
 			_run_infer_route(interactor.player)
-		Dialogic.VAR.COUPLE.DIRECT_ROUTE:
-			_run_direct_route(interactor.player)
 
 @abstract func _run_infer_route(player: Player3D) -> void
-@abstract func _run_direct_route(player: Player3D) -> void

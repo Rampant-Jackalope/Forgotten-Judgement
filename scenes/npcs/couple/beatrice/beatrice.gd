@@ -10,6 +10,3 @@ func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void
 
 func _run_infer_route(player: Player3D) -> void:
 	pass
-
-func _run_direct_route(player: Player3D) -> void:
-	pass

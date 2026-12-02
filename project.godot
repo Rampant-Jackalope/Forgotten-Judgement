@@ -57,6 +57,7 @@ directories/dtl_directory={
 "couple/guy/intro_first": "res://dialogic/timelines/couple/guy/intro_first.dtl",
 "couple/guy/intro_second": "res://dialogic/timelines/couple/guy/intro_second.dtl",
 "couple/guy/lie_route": "res://dialogic/timelines/couple/guy/lie_route.dtl",
+"couple/post_fight": "res://dialogic/timelines/couple/post_fight.dtl",
 "misc-popups": "res://dialogic/timelines/misc-popups.dtl",
 "overworker/idle": "res://dialogic/timelines/overworker/idle.dtl",
 "overworker/intro": "res://dialogic/timelines/overworker/intro.dtl",
