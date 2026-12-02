@@ -75,6 +75,8 @@ variables={
 "ENKI": {},
 "GLOBAL": {
 "APATHY": 0,
+"BARTENDER_STATE": "",
+"CAN_DECIDE_FATE": false,
 "DOOR_LOCKED": "",
 "EMOTIONAL_STATE": "",
 "EMPATHY": 0,

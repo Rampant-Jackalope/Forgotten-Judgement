@@ -1,4 +1,4 @@
-[i]Richard slumps against the coffee machine, panting.[/i][pause=1.0]
+when_event: [i]Richard slumps against the coffee machine, panting.[/i][pause=1.0]
 join overworker left
 overworker: [pause=0.5]...Fine.[pause=0.5] You win.
 leave overworker

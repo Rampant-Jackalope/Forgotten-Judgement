@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bk40yvcmla7ap"]
+
+[ext_resource type="Script" uid="uid://eh58ev5b4mia" path="res://scenes/ui/end_credits/end_credits.gd" id="1_t3lot"]
+
+[node name="EndCredits" type="Control" unique_id=616829216]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_t3lot")
+scroll_speed = 60.0
+font_size = 30
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1886202545]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CreditsLabel" type="RichTextLabel" parent="." unique_id=1459480213]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "Forgotten Judgement
+
+A game by:
+
+Zarina Aibekkyzy
+Thomas Andringa
+Julius Schutte
+Bryan Gerritsen
+Xander van der Vuurst
+Tom Peck
+Bohdan Zagnitko
+Didi Constancia
+Daniel Murray"
+tab_size = 12
+horizontal_alignment = 1
+
+[node name="QuitButton" type="Button" parent="." unique_id=257847376]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -114.5
+offset_top = -31.0
+offset_right = 0.5
+grow_horizontal = 0
+grow_vertical = 0
+text = "Back to menu"
