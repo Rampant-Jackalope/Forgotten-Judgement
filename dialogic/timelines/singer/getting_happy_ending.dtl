@@ -1,6 +1,16 @@
 do Inventory.remove("vinyl")
+main_player: I actually found something that might interest you.
+when_event: The player shows Velvet the old vinyl record.
 join singer left
-singer: Thanks [rainbow=0.1]sugar[/rainbow], here take this item i have for a lore reason i am not going to explain to you that you can give to Edward for a good reason which would take too long to explain.
+singer: My first song[pause].[pause].[pause]. I always thought it deserved more than it got.
+singer: It reminds me of when I first started.[pause=0.5] Back when all I cared about was making music.
+main_player: Sounds like you were [shake]happier[/shake] then.
+singer: Maybe I was.[pause=0.5] Thank you for reminding me, [rainbow=0.5]darlin'[/rainbow].
 leave singer
-main_player: Okay i'll give this to edward i guess
+when_event: Velvet achieves her Happy Ending.
+join singer left
+singer: Oh, and here. [pause=0.5]A fan gave me this old travel guide years ago.
+main_player: Why don't you keep it?
+singer: Never really had any use for it, [rainbow=0.5]sugar[/rainbow]. Maybe someone else around here does. Try asking around.
+when_event: [b]Item obtained\:[b] Old Travel Guide.
 do Inventory.grant_item("travel_guide")
