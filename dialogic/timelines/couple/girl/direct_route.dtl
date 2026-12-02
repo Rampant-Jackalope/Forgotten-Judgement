@@ -10,4 +10,4 @@ join main_player left
 main_player: ehm guys lets calm down and be civil about this
 leave main_player
 Beatrict and Edward look at you [color=red]furiously[/color]
-do Util.start_fight("couple_fight")
+do Utility.start_fight("couple_fight")
