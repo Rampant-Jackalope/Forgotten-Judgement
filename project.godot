@@ -46,6 +46,8 @@ directories/dch_directory={
 directories/dtl_directory={
 "bartender/idle": "res://dialogic/timelines/bartender/idle.dtl",
 "bartender/intro": "res://dialogic/timelines/bartender/intro.dtl",
+"couple/girl/intro": "res://dialogic/timelines/couple/girl/intro.dtl",
+"couple/guy/intro": "res://dialogic/timelines/couple/guy/intro.dtl",
 "misc-popups": "res://dialogic/timelines/misc-popups.dtl",
 "overworker/idle": "res://dialogic/timelines/overworker/idle.dtl",
 "overworker/intro": "res://dialogic/timelines/overworker/intro.dtl",

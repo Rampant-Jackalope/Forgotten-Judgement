@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://hvv85erfsgdx"]
 
-[ext_resource type="Script" uid="uid://ds722qjsiqawc" path="res://scripts/ScaffoldNpc.gd" id="1_w7kbv"]
+[ext_resource type="Script" uid="uid://sqc4nwyvvn71" path="res://scenes/npcs/beatrice/beatrice.gd" id="1_w7kbv"]
 [ext_resource type="Script" uid="uid://f2gpkkmmd74h" path="res://scripts/Interactable.gd" id="2_r8usd"]
 [ext_resource type="Shader" uid="uid://b5wt3lh0p762y" path="res://shaders/sprite_outline.gdshader" id="3_v6lda"]
 [ext_resource type="Texture2D" uid="uid://nqxav8ujtkdu" path="res://assets/npc-billboards/couple/Beatrice_idle.png" id="4_0awp1"]
@@ -9,7 +9,7 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_0cupf"]
 radius = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_yusbo"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r8usd"]
 render_priority = 0
 shader = ExtResource("3_v6lda")
 shader_parameter/tex = ExtResource("4_0awp1")
@@ -36,7 +36,7 @@ script = ExtResource("2_r8usd")
 shape = SubResource("SphereShape3D_0cupf")
 
 [node name="ScaledSprite3D" type="Sprite3D" parent="." unique_id=1691908113]
-material_override = SubResource("ShaderMaterial_yusbo")
+material_override = SubResource("ShaderMaterial_r8usd")
 pixel_size = 0.000859375
 billboard = 2
 texture = ExtResource("4_0awp1")
@@ -47,3 +47,5 @@ height_m = 1.65
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1794488397]
 shape = SubResource("CapsuleShape3D_rkir3")
+
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
