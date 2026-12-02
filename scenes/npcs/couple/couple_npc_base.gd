@@ -53,8 +53,6 @@ func _on_interaction(interactor: Interactor) -> void:
 			_run_direct_route(interactor.player)
 		Dialogic.VAR.COUPLE.LIE_ROUTE:
 			_run_lie_route(interactor.player)
-		
-	interactor.player.run_locked_dialogue()
 
 @abstract func _run_infer_route(player: Player3D) -> void
 @abstract func _run_direct_route(player: Player3D) -> void
