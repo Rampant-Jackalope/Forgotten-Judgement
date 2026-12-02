@@ -5,6 +5,7 @@ if {ENKI.TALKED_TO} == false:
 join enki left
 enki: <Ah. Glad you're here./Back so soon?>
 - Give trinket | [if Inventory.has_item("enki_trinket")] [else="hide"]
+	leave enki
 	do Inventory.remove("enki_trinket")
 	join main_player left
 	main_player: Is this that childhood trinket you wanted?
