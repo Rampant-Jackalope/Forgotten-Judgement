@@ -33,11 +33,11 @@ Inventory="*uid://ccye0650xd08j"
 
 directories/dch_directory={
 "bartender": "res://dialogic/characters/bartender.dch",
-"bb": "res://dialogic/characters/bb.dch",
 "main_player": "res://dialogic/characters/main_player.dch",
 "overworker": "res://dialogic/characters/overworker.dch",
 "rat": "res://dialogic/characters/rat.dch",
-"singer": "res://dialogic/characters/singer.dch"
+"singer": "res://dialogic/characters/singer.dch",
+"when_event": "res://dialogic/characters/when_event.dch"
 }
 directories/dtl_directory={
 "bartender/idle": "res://dialogic/timelines/bartender/idle.dtl",
@@ -62,7 +62,8 @@ directories/dtl_directory={
 layout/style_directory={
 "bartender_style": "res://dialogic/styles/bartender_style.tres",
 "mj_ui_style": "res://dialogic/styles/singer_style.tres",
-"overworker_style": "res://dialogic/styles/overworker_style.tres"
+"overworker_style": "res://dialogic/styles/overworker_style.tres",
+"when_event": "res://styles/when_event.tres"
 }
 variables={
 "BARTENDER": {},
@@ -127,7 +128,7 @@ audio/channel_defaults={
 "volume": 0.0
 }
 }
-layout/style_list=["res://dialogic/styles/bartender_style.tres", "res://dialogic/styles/overworker_style.tres", "res://dialogic/styles/singer_style.tres"]
+layout/style_list=["res://dialogic/styles/bartender_style.tres", "res://dialogic/styles/overworker_style.tres", "res://dialogic/styles/singer_style.tres", "res://styles/when_event.tres"]
 layout/default_style="res://resources/Style_test.tres"
 
 [display]

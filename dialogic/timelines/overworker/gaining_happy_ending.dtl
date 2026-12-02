@@ -7,10 +7,10 @@ overworker: I think it's time to put the work aside. Maybe visit my family... Ma
 leave overworker
 main_player: Sounds like a good start.
 join overworker left
-overworker: Yeah...[pause] I think so too.
+overworker: Yeah.[pause].[pause].[pause] I think so too.
 leave overworker
 overworker: Listen kid, [pause] i got this Vinyl as a gift from my wife, but it's not really my thing. [pause] It might be useful to you here in the mansion.
-main_player: Thanks so much bro i'll use it to rizz up woman
-overworker: No thank you for helping me ascend. [pause] Good luck with the other residents.
+main_player: Thank you so much Richard, [pause=0.5] go be with your family now.
+overworker: No thank you for helping me ascend. [pause=0.5] Good luck with the other residents.
 do DialogicFlags.set_happy_ending()
 do Inventory.grant_item("vinyl")
