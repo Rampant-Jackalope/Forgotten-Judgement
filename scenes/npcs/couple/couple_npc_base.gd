@@ -36,6 +36,12 @@ func _partner() -> DialogicFlags.Npc:
 func _has_route_been_selected() -> bool:
 	return Dialogic.VAR.COUPLE.INFER_ROUTE || Dialogic.VAR.COUPLE.DIRECT_ROUTE || Dialogic.VAR.COUPLE.LIE_ROUTE
 
+# TODO: refactor this into DialogicFlags function instead
+# GOOD_ENDING && BAD_ENDING && ENDING_TYPE_CHECKING
+# I'm not inlining it because it will be a function later on anyway and the comment in the middle of the function would be annoying
+func _has_an_ending_been_reached() -> bool:
+	return Dialogic.VAR.COUPLE.ENDED
+
 func _on_interaction(interactor: Interactor) -> void:
 	if !DialogicFlags.has_talked_to(_self):
 		if DialogicFlags.has_talked_to(_partner()):
@@ -43,7 +49,7 @@ func _on_interaction(interactor: Interactor) -> void:
 		else:
 			interactor.player.run_locked_dialogue(_get_timeline_prefix() + "intro_first")
 
-	if !_has_route_been_selected():
+	if !_has_route_been_selected() || _has_an_ending_been_reached():
 		interactor.player.run_locked_dialogue(_get_timeline_prefix() + "idle")
 	
 	match true:

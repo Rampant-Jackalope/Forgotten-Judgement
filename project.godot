@@ -74,6 +74,7 @@ variables={
 "CHILD": {},
 "COUPLE": {
 "DIRECT_ROUTE": false,
+"ENDED": false,
 "GIRL": {},
 "GUY": {},
 "INFER_ROUTE": false,
