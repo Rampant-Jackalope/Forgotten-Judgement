@@ -44,10 +44,10 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.3
 npc_name = 0
 
 [node name="Beatrice" parent="Npc" unique_id=237598538 instance=ExtResource("7_gsnu6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.743, 0.825, 33.885)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 28.454155, 0.825, 34.342)
 
 [node name="edward" parent="Npc" unique_id=1177518343 instance=ExtResource("8_fjrd7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.743, 0.9, 24.799)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 37.540154, 0.9, 34.342)
 
 [node name="Enki" parent="Npc" unique_id=795028295 instance=ExtResource("9_yn0ly")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.192, 0.86, 74.149)

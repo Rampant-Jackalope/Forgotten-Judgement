@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://xauhy31ki4gg" path="res://scenes/interactables/callback_door.tscn" id="3_aks2q"]
 [ext_resource type="Script" uid="uid://dholpp4cvpoeg" path="res://scenes/main_area/exit_doors.gd" id="3_hmils"]
 [ext_resource type="PackedScene" uid="uid://i8r1xowofjce" path="res://scenes/rooms/singer/singer_room.tscn" id="3_q0nb6"]
+[ext_resource type="PackedScene" uid="uid://hkjkwn1k3y4f" path="res://scenes/rooms/Couple/couple_room.tscn" id="4_oklbc"]
 [ext_resource type="PackedScene" uid="uid://02q2ligg823" path="res://scenes/interactables/open_close_door.tscn" id="5_aks2q"]
 [ext_resource type="PackedScene" uid="uid://c57wi3vh6c2m1" path="res://scenes/interactables/side_dependant_callback_door.tscn" id="7_1nckv"]
 [ext_resource type="Script" uid="uid://cpfvjpn4c0gfh" path="res://scripts/PlayerMarker.gd" id="9_2wd05"]
@@ -198,13 +199,6 @@ ambient_color = Color(0.1, 0.1, 0.1, 1)
 
 [node name="Rooms" type="Node3D" parent="." unique_id=1604987919]
 
-[node name="Couple" parent="Rooms" unique_id=867263375 instance=ExtResource("1_fikje")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.743256, 0, 28.925484)
-room_color = Color(0.47058824, 1, 1, 1)
-exit_teleport_target = &"Couple_Outside"
-entrance_teleport_target_id = &"Couple_Inside"
-length = 15.0
-
 [node name="OverworkerRoom" parent="Rooms" unique_id=211864694 instance=ExtResource("2_hmils")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.254303, 0, 0)
 
@@ -216,6 +210,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.303696, 0, 73.94203)
 room_color = Color(1, 1, 0.38431373, 1)
 exit_teleport_target = &"Enki_Outside"
 entrance_teleport_target_id = &"Enki_Inside"
+
+[node name="CoupleRoom" parent="Rooms" unique_id=1790509280 instance=ExtResource("4_oklbc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.28803, 0, 29.42532)
 
 [node name="Layout" parent="." unique_id=965524540 instance=ExtResource("1_81n4i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8146973e-05, 0.0005904436, -0.001231432)

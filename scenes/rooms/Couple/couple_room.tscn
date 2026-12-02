@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://hkjkwn1k3y4f"]
+
+[ext_resource type="Script" uid="uid://cov04ymlkr8f6" path="res://scenes/rooms/Couple/couple_room.gd" id="1_46pq2"]
+[ext_resource type="PackedScene" uid="uid://c3yjv5uh2703k" path="res://assets/environment/Couple/CoupleRoom.gltf" id="1_effsx"]
+[ext_resource type="PackedScene" uid="uid://xauhy31ki4gg" path="res://scenes/interactables/callback_door.tscn" id="2_wniyq"]
+[ext_resource type="Script" uid="uid://cpfvjpn4c0gfh" path="res://scripts/PlayerMarker.gd" id="4_0tcd5"]
+
+[node name="CoupleRoom" type="Node3D" unique_id=1790509280]
+script = ExtResource("1_46pq2")
+
+[node name="CoupleRoom" parent="." unique_id=202098966 instance=ExtResource("1_effsx")]
+
+[node name="callback_door" parent="." unique_id=1742132657 instance=ExtResource("2_wniyq")]
+
+[node name="PlayerMarker" type="Marker3D" parent="." unique_id=1306663534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.86076784)
+script = ExtResource("4_0tcd5")
+identifier = &"Couple_Inside"
+look_direction = Vector3(0, 0, 1)
+metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
+
+[connection signal="interacted" from="callback_door" to="." method="_on_callback_door_interacted"]
