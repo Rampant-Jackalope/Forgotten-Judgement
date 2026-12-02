@@ -38,6 +38,7 @@ Inventory="*uid://ccye0650xd08j"
 directories/dch_directory={
 "bartender": "res://dialogic/characters/bartender.dch",
 "bb": "res://dialogic/characters/bb.dch",
+"enki": "res://dialogic/characters/enki.dch",
 "main_player": "res://dialogic/characters/main_player.dch",
 "overworker": "res://dialogic/characters/overworker.dch",
 "rat": "res://dialogic/characters/rat.dch",
@@ -46,6 +47,8 @@ directories/dch_directory={
 directories/dtl_directory={
 "bartender/idle": "res://dialogic/timelines/bartender/idle.dtl",
 "bartender/intro": "res://dialogic/timelines/bartender/intro.dtl",
+"enki/intro": "res://dialogic/timelines/enki/intro.dtl",
+"enki/main": "res://dialogic/timelines/enki/main.dtl",
 "misc-popups": "res://dialogic/timelines/misc-popups.dtl",
 "overworker/idle": "res://dialogic/timelines/overworker/idle.dtl",
 "overworker/intro": "res://dialogic/timelines/overworker/intro.dtl",
@@ -70,7 +73,9 @@ variables={
 "GIRL": {},
 "GUY": {}
 },
-"ENKI": {},
+"ENKI": {
+"TALKED_TO": false
+},
 "GLOBAL": {
 "APATHY": 0,
 "DOOR_LOCKED": "",

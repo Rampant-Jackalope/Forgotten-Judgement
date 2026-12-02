@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4wsnpcv5yn8b"]
 
-[ext_resource type="Script" uid="uid://ds722qjsiqawc" path="res://scripts/ScaffoldNpc.gd" id="1_cctdw"]
+[ext_resource type="Script" uid="uid://ct581g4jlenju" path="res://scenes/npcs/enki/enki.gd" id="1_cctdw"]
 [ext_resource type="Script" uid="uid://f2gpkkmmd74h" path="res://scripts/Interactable.gd" id="2_u6t2g"]
 [ext_resource type="Shader" uid="uid://b5wt3lh0p762y" path="res://shaders/sprite_outline.gdshader" id="3_gjug2"]
 [ext_resource type="Texture2D" uid="uid://bipovkkai4o5h" path="res://assets/npc-billboards/enki/Enki_idle.png" id="4_wtfy1"]
@@ -9,7 +9,7 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_84h1s"]
 radius = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cctdw"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u6t2g"]
 render_priority = 0
 shader = ExtResource("3_gjug2")
 shader_parameter/tex = ExtResource("4_wtfy1")
@@ -36,7 +36,7 @@ script = ExtResource("2_u6t2g")
 shape = SubResource("SphereShape3D_84h1s")
 
 [node name="ScaledSprite3D" type="Sprite3D" parent="." unique_id=1100431550]
-material_override = SubResource("ShaderMaterial_cctdw")
+material_override = SubResource("ShaderMaterial_u6t2g")
 pixel_size = 0.0008958333
 billboard = 2
 texture = ExtResource("4_wtfy1")
@@ -47,3 +47,5 @@ height_m = 1.72
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=975597977]
 shape = SubResource("CapsuleShape3D_rt3cg")
+
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
