@@ -84,6 +84,7 @@ variables={
 "DOOR_LOCKED": "",
 "EMOTIONAL_STATE": "",
 "EMPATHY": 0,
+"FATE_CANCELLED": false,
 "HAPPY_ENDING": "",
 "HAS_FOUGHT": "",
 "SCRATCH": "",

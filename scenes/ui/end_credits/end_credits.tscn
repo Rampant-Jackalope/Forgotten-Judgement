@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bk40yvcmla7ap"]
 
 [ext_resource type="Script" uid="uid://eh58ev5b4mia" path="res://scenes/ui/end_credits/end_credits.gd" id="1_t3lot"]
+[ext_resource type="AudioStream" uid="uid://b72lm8y5qfc3" path="res://assets/sounds/endingmusic.wav" id="2_1f407"]
 
 [node name="EndCredits" type="Control" unique_id=616829216]
 layout_mode = 3
@@ -55,3 +56,9 @@ offset_right = 0.5
 grow_horizontal = 0
 grow_vertical = 0
 text = "Back to menu"
+
+[node name="EndingTheme" type="AudioStreamPlayer" parent="." unique_id=1118477661]
+stream = ExtResource("2_1f407")
+volume_db = -8.0
+autoplay = true
+bus = &"Music"
