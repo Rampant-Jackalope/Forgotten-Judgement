@@ -15,30 +15,9 @@ func _on_world_changed(in_2d: bool) -> void:
 		await Util.get_player().run_locked_dialogue("couple/post_fight")
 
 # runtime check to avoid timing issues
-func _get_timeline_prefix() -> String:
-	match _self:
-		DialogicFlags.Npc.COUPLE_GIRL:
-			return "couple/girl/"
-		DialogicFlags.Npc.COUPLE_GUY:
-			return "couple/guy/"
-		_:
-			assert(false, "Invalid _self value assigned")
-
-	# not reachable purely to shut the LSP up
-	return ""
-
+@abstract func _get_timeline_prefix() -> String
 # runtime check to avoid timing issues
-func _partner() -> DialogicFlags.Npc:
-	match _self:
-		DialogicFlags.Npc.COUPLE_GIRL:
-			return DialogicFlags.Npc.COUPLE_GUY 
-		DialogicFlags.Npc.COUPLE_GUY:
-			return DialogicFlags.Npc.COUPLE_GIRL 
-		_:
-			assert(false, "Invalid _self value assigned")
-
-	# not reachable purely to shut the LSP up, and no I don't want to add a `sentinel` value
-	return DialogicFlags.Npc.BARTENDER
+@abstract func _partner() -> DialogicFlags.Npc
 
 func _has_route_been_selected() -> bool:
 	return Dialogic.VAR.COUPLE.INFER_ROUTE || Dialogic.VAR.COUPLE.DIRECT_ROUTE || Dialogic.VAR.COUPLE.LIE_ROUTE
