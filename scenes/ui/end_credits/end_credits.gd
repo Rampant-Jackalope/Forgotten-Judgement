@@ -1,79 +1,88 @@
 extends Control
 
-@export var scroll_speed: float = 45.0
-@export var start_y_offset: float = 20.0
-@export var top_margin: float = 48.0
-@export var button_margin: float = 24.0
-@export var font_size: int = 32
-@export_file("*.tscn") var main_menu_scene_path: String = "res://scenes/ui/main_menu/user_interface.tscn"
+@export var good_ending_color: Color = Color(0.2, 0.9, 0.35, 1.0)
+@export var bad_ending_color: Color = Color(0.95, 0.25, 0.25, 1.0)
+@export var default_ending_color: Color = Color.WHITE
+@export var main_menu_scene: PackedScene = preload("res://scenes/ui/main_menu/user_interface.tscn")
+@export var ending_title_label_path: NodePath = ^"EndingTitleLabel"
+@export var credits_label_path: NodePath = ^"CreditsLabel"
+@export var background_rect_path: NodePath = ^"ColorRect"
+@export var quit_button_path: NodePath = ^"QuitButton"
 
-@onready var credits_label: Control = get_node_or_null("CreditsLabel")
-@onready var quit_button: Button = get_node_or_null("QuitButton")
+@onready var ending_title_label: Label = get_node_or_null(ending_title_label_path) as Label
+@onready var credits_label: Label = get_node_or_null(credits_label_path) as Label
+@onready var background_rect: ColorRect = get_node_or_null(background_rect_path) as ColorRect
+@onready var quit_button: BaseButton = get_node_or_null(quit_button_path) as BaseButton
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_show_mouse_cursor()
+	_apply_ending_banner()
+	_ensure_full_screen_background()
+	_setup_quit_button()
+	if not get_viewport().size_changed.is_connected(_ensure_full_screen_background):
+		get_viewport().size_changed.connect(_ensure_full_screen_background)
 
-	# Set background to black
-	RenderingServer.set_default_clear_color(Color.BLACK)
+func _show_mouse_cursor() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
-	var viewport_size := get_viewport_rect().size
+func _apply_ending_banner() -> void:
+	var ending_state := _read_bartender_state()
+	var title_text := _pick_ending_text(ending_state)
+	var color := _pick_ending_color(ending_state)
+
+	if ending_title_label != null:
+		ending_title_label.text = title_text
+		ending_title_label.add_theme_color_override("font_color", color)
+		return
 
 	if credits_label != null:
-		credits_label.add_theme_font_size_override("font_size", font_size)
-		credits_label.add_theme_font_size_override("normal_font_size", font_size)
+		credits_label.add_theme_color_override("font_color", color)
 
-		var ending_state := str(Dialogic.VAR.get_variable("GLOBAL.BARTENDER_STATE", ""))
+func _read_bartender_state() -> String:
+	if not _has_dialogic():
+		return ""
+	return str(Dialogic.VAR.get_variable("GLOBAL.BARTENDER_STATE", "")).to_lower()
 
-		if credits_label is RichTextLabel:
-			credits_label.bbcode_enabled = true
-			if ending_state == "good":
-				credits_label.text += "\n\n[color=green][Ending: Good Ending][/color]"
-			elif ending_state == "bad":
-				credits_label.text += "\n\n[color=red][Ending: Bad Ending][/color]"
-		elif credits_label is Label:
-			if ending_state == "good":
-				credits_label.text += "\n\n[Ending: Good Ending]"
-				credits_label.add_theme_color_override("font_color", Color.GREEN)
-			elif ending_state == "bad":
-				credits_label.text += "\n\n[Ending: Bad Ending]"
-				credits_label.add_theme_color_override("font_color", Color.RED)
+func _has_dialogic() -> bool:
+	return Engine.has_singleton("Dialogic") or get_node_or_null("/root/Dialogic") != null
 
-		var label_width: float = max(viewport_size.x - 80.0, 400.0)
-		var label_height: float = max(viewport_size.y - top_margin - 80.0, 400.0)
+func _pick_ending_text(ending_state: String) -> String:
+	match ending_state:
+		"good":
+			return "Good ending"
+		"bad":
+			return "Bad ending"
+		_:
+			return ""
 
-		if credits_label is RichTextLabel:
-			credits_label.fit_content = false
-			credits_label.scroll_active = true
+func _pick_ending_color(ending_state: String) -> Color:
+	match ending_state:
+		"good":
+			return good_ending_color
+		"bad":
+			return bad_ending_color
+		_:
+			return default_ending_color
 
-		credits_label.custom_minimum_size = Vector2(label_width, label_height)
-		credits_label.size = Vector2(label_width, label_height)
-		credits_label.z_index = 10
-		credits_label.visible = true
-		credits_label.modulate = Color.WHITE
-		credits_label.position = Vector2((viewport_size.x - label_width) * 0.5, top_margin)
-	else:
-		push_error("CreditsLabel not found under EndCredits.")
+func _ensure_full_screen_background() -> void:
+	if background_rect == null:
+		return
 
-	if quit_button != null:
-		if quit_button.text.is_empty():
-			quit_button.text = "Main Menu"
-		if quit_button.size.x <= 1.0 or quit_button.size.y <= 1.0:
-			quit_button.size = Vector2(140.0, 44.0)
+	background_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background_rect.position = Vector2.ZERO
+	background_rect.size = get_viewport_rect().size
 
-		quit_button.visible = true
-		quit_button.disabled = false
-		quit_button.z_index = 50
-		quit_button.position = Vector2(
-			viewport_size.x - quit_button.size.x - button_margin,
-			viewport_size.y - quit_button.size.y - button_margin
-		)
-		quit_button.pressed.connect(_on_quit_pressed)
-	else:
-		push_warning("QuitButton not found under EndCredits.")
+func _setup_quit_button() -> void:
+	if quit_button == null:
+		return
+	if not quit_button.pressed.is_connected(_on_quit_button_pressed):
+		quit_button.pressed.connect(_on_quit_button_pressed)
 
-func _on_quit_pressed() -> void:
-	if not main_menu_scene_path.is_empty() and ResourceLoader.exists(main_menu_scene_path):
-		get_tree().change_scene_to_file(main_menu_scene_path)
-	else:
-		push_warning("Main menu scene not found at: %s" % main_menu_scene_path)
-		get_tree().quit()
+func _on_quit_button_pressed() -> void:
+	if main_menu_scene == null:
+		push_error("No main_menu_scene assigned on end_credits.gd.")
+		return
+
+	var err := get_tree().change_scene_to_packed(main_menu_scene)
+	if err != OK:
+		push_error("change_scene_to_packed failed with error code: %s" % err)

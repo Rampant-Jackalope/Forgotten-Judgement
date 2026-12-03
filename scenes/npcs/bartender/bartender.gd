@@ -1,7 +1,7 @@
 @tool
 extends ScaffoldedNpc
 
-@export_file("*.tscn") var end_credits_scene_path: String = "res://scenes/ui/end_credits/end_credits.tscn"
+@export var end_credits_scene: PackedScene
 @export var required_characters_completed: int = 2
 @export var idle_timeline: String = "bartender/idle"
 
@@ -47,11 +47,9 @@ func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void
 		return
 
 	var can_trigger_ending: bool = _has_met_ending_requirements()
-	var state: String = "idle"
-	if can_trigger_ending:
-		var empathy_count: int = _get_empathy()
-		var apathy_count: int = _get_apathy()
-		state = "good" if empathy_count >= apathy_count else "bad"
+	var empathy_count: int = _get_empathy()
+	var apathy_count: int = _get_apathy()
+	var state: String = "good" if empathy_count >= apathy_count else "bad"
 
 	# Reset cancellation flag before starting the timeline so a previous choice does not leak
 	Dialogic.VAR.set_variable("GLOBAL.FATE_CANCELLED", false)
@@ -97,17 +95,12 @@ func _get_apathy() -> int:
 	return int(Dialogic.VAR.get_variable("GLOBAL.APATHY", 0))
 
 func _show_end_credits() -> void:
-	if end_credits_scene_path.is_empty():
-		push_error("No end_credits_scene_path set on bartender.gd.")
+	if end_credits_scene == null:
+		push_error("No end_credits_scene assigned on bartender.gd.")
 		_ending_in_progress = false
 		return
 
-	if not ResourceLoader.exists(end_credits_scene_path):
-		push_error("End credits scene not found at path: %s" % end_credits_scene_path)
-		_ending_in_progress = false
-		return
-
-	var err := get_tree().change_scene_to_file(end_credits_scene_path)
+	var err := get_tree().change_scene_to_packed(end_credits_scene)
 	if err != OK:
-		push_error("change_scene_to_file failed with error code: %s" % err)
+		push_error("change_scene_to_packed failed with error code: %s" % err)
 		_ending_in_progress = false
