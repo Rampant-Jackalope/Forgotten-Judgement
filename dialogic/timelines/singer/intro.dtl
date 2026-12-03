@@ -44,7 +44,7 @@ main_player: You seemed a little[pause=0.5] [shake]out of touch[/shake] with the
 leave main_player
 join singer left
 when_event: Velvet raises an eyebrow.
-singer: [shake]Out of touch?[/shake] [rainbow=0.5Honey[/rainbow], I saw plenty of smiles out there.
+singer: [shake]Out of touch?[/shake] [rainbow=0.5]Honey[/rainbow], I saw plenty of smiles out there.
 when_event: She gestures towards the empty audience.
 singer: They seemed to enjoy every second of it.
 leave singer

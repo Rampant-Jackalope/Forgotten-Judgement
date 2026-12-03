@@ -4,6 +4,7 @@ extends Control
 @export var bad_ending_color: Color = Color(0.95, 0.25, 0.25, 1.0)
 @export var default_ending_color: Color = Color.WHITE
 @export var main_menu_scene: PackedScene = preload("res://scenes/ui/main_menu/user_interface.tscn")
+@export var scroll_speed: float = 45.0
 @export var ending_title_label_path: NodePath = ^"EndingTitleLabel"
 @export var credits_label_path: NodePath = ^"CreditsLabel"
 @export var background_rect_path: NodePath = ^"ColorRect"
@@ -21,6 +22,14 @@ func _ready() -> void:
 	_setup_quit_button()
 	if not get_viewport().size_changed.is_connected(_ensure_full_screen_background):
 		get_viewport().size_changed.connect(_ensure_full_screen_background)
+
+func _process(delta: float) -> void:
+	if credits_label == null:
+		return
+
+	credits_label.position.y -= scroll_speed * delta
+	if credits_label.position.y + credits_label.size.y < 0.0:
+		credits_label.position.y = get_viewport_rect().size.y
 
 func _show_mouse_cursor() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -49,9 +58,9 @@ func _has_dialogic() -> bool:
 func _pick_ending_text(ending_state: String) -> String:
 	match ending_state:
 		"good":
-			return "Good ending"
+			return "Congratz on gettin the good ending!"
 		"bad":
-			return "Bad ending"
+			return "Oh no, you got the bad ending"
 		_:
 			return ""
 
@@ -73,12 +82,11 @@ func _ensure_full_screen_background() -> void:
 	background_rect.size = get_viewport_rect().size
 
 func _setup_quit_button() -> void:
-	if quit_button == null:
-		return
-	if not quit_button.pressed.is_connected(_on_quit_button_pressed):
-		quit_button.pressed.connect(_on_quit_button_pressed)
+	assert(quit_button != null, "QuitButton not found under EndCredits.")
+	if not quit_button.pressed.is_connected(_on_quit_pressed):
+		quit_button.pressed.connect(_on_quit_pressed)
 
-func _on_quit_button_pressed() -> void:
+func _on_quit_pressed() -> void:
 	if main_menu_scene == null:
 		push_error("No main_menu_scene assigned on end_credits.gd.")
 		return

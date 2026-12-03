@@ -7,7 +7,7 @@ bartender: <Still here[pause=0.3], friend?[pause=0.5] Pull up a stool[pause=0.4]
 	if {GLOBAL.BARTENDER_STATE} == "good":
 		label good_ending
 		join bartender left
-		bartender: The residents have ben enlightend by your presence, well done friend.
+		bartender: The residents have been enlightend by your presence, well done friend.
 		bartender: I'll give you the key, so you are free!
 		leave bartender
 		[end_timeline]

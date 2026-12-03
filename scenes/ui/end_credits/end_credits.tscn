@@ -25,10 +25,10 @@ color = Color(0, 0, 0.22780283, 1)
 
 [node name="EndingTitleLabel" type="Label" parent="." unique_id=1589646433]
 layout_mode = 0
-offset_left = 920.0
-offset_top = 600.0
-offset_right = 961.49
-offset_bottom = 635.0
+offset_left = 35.0
+offset_top = 65.0
+offset_right = 76.48995
+offset_bottom = 100.0
 theme = SubResource("Theme_0udck")
 
 [node name="CreditsLabel" type="Label" parent="." unique_id=149531020]
@@ -36,10 +36,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 888.0
-offset_top = 103.0
-offset_right = 1100.0
-offset_bottom = 466.0
+offset_left = 819.0
+offset_top = 1100.0
+offset_right = 1090.0
+offset_bottom = 2159.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_1f407")
@@ -54,7 +54,7 @@ Bryan Gerritsen
 Xander van der Vuurst
 Tom Peck
 Bohdan Zagnitko
-Didi Constancia
+Diederick Constancia
 Daniel Murray"
 horizontal_alignment = 1
 

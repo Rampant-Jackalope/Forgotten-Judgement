@@ -6,7 +6,6 @@ if {OVERWORKER.UNLOCKED_TALK} == true:
 	- Actually, never mind.
 	- You never told me what's really going on.
 		jump overworker/dump_lore/
-		do DialogicFlags.set_is_happy_ending("OVERWORKER", true)
 [end_timeline]
 label annoyed
 join overworker left

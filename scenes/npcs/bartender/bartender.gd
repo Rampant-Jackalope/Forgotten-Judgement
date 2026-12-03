@@ -12,14 +12,12 @@ var _has_played_post_fight: bool = false
 var _ending_in_progress: bool = false
 
 func _ready() -> void:
-	if Engine.is_editor_hint():
-		return
+	if Engine.is_editor_hint(): return
 	if WorldManager.instance:
 		WorldManager.instance.world_changed.connect(_on_world_changed)
 
 func _on_world_changed(in_2d: bool) -> void:
-	if in_2d or _has_played_post_fight:
-		return
+	if in_2d or _has_played_post_fight: return
 
 	if DialogicFlags.has_talked_to(DialogicFlags.Npc.BARTENDER) and DialogicFlags.has_won_fight(DialogicFlags.Npc.RAT):
 		_has_played_post_fight = true
@@ -30,8 +28,7 @@ func _on_world_changed(in_2d: bool) -> void:
 			_player.run_locked_dialogue("bartender/intro", "post_rat_trauma")
 
 func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void:
-	if _ending_in_progress:
-		return
+	if _ending_in_progress: return
 
 	_player = interactor.player
 
@@ -47,9 +44,7 @@ func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void
 		return
 
 	var can_trigger_ending: bool = _has_met_ending_requirements()
-	var empathy_count: int = _get_empathy()
-	var apathy_count: int = _get_apathy()
-	var state: String = "good" if empathy_count >= apathy_count else "bad"
+	var state: String = _resolve_ending_state()
 
 	# Reset cancellation flag before starting the timeline so a previous choice does not leak
 	Dialogic.VAR.set_variable("GLOBAL.FATE_CANCELLED", false)
@@ -79,14 +74,25 @@ func _has_met_ending_requirements() -> bool:
 	return completed_count >= required_characters_completed
 
 func _is_overworker_done() -> bool:
+	if DialogicFlags.has_reached_happy_ending(DialogicFlags.Npc.OVERWORKER):
+		return true
 	var unlocked_talk := bool(Dialogic.VAR.get_variable("OVERWORKER.UNLOCKED_TALK", false))
 	var touched := int(Dialogic.VAR.get_variable("OVERWORKER.TOUCH_COUNT", 0)) > 0
-	return DialogicFlags.has_talked_to(DialogicFlags.Npc.OVERWORKER) or unlocked_talk or touched
+	return unlocked_talk or touched
 
 func _is_singer_done() -> bool:
+	if DialogicFlags.has_reached_happy_ending(DialogicFlags.Npc.SINGER):
+		return true
 	var intro_done := bool(Dialogic.VAR.get_variable("SINGER.INTRO_DONE", false))
 	var room_intro_done := bool(Dialogic.VAR.get_variable("SINGER.ROOM_INTRO_DONE", false))
-	return DialogicFlags.has_talked_to(DialogicFlags.Npc.SINGER) or intro_done or room_intro_done
+	return intro_done or room_intro_done
+
+func _resolve_ending_state() -> String:
+	var empathy_count: int = _get_empathy()
+	var apathy_count: int = _get_apathy()
+	if empathy_count >= apathy_count:
+		return "good"
+	return "bad"
 
 func _get_empathy() -> int:
 	return int(Dialogic.VAR.get_variable("GLOBAL.EMPATHY", 0))
