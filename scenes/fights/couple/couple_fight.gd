@@ -13,8 +13,8 @@ extends Node2D
 		max_attack_interval = value
 		if min_attack_interval > value: min_attack_interval = value
 
-@onready var attack_cooldown_timer: Timer = Timer.new()
-@onready var couple_damage_timer: Timer = Timer.new()
+var attack_cooldown_timer: Timer
+var couple_damage_timer: Timer
 var rng = RandomNumberGenerator.new()
 
 var player: Node2D
@@ -26,6 +26,9 @@ var _finished := false
 var _attack_running := false
 
 func _ready() -> void:
+	attack_cooldown_timer = Timer.new()
+	couple_damage_timer = Timer.new()
+
 	attack_cooldown_timer.timeout.connect(_spawn_projectile)
 	attack_cooldown_timer.one_shot = true
 	add_child(attack_cooldown_timer)
