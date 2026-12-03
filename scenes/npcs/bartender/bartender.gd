@@ -53,6 +53,7 @@ func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void
 		var apathy_count: int = _get_apathy()
 		state = "good" if empathy_count >= apathy_count else "bad"
 
+<<<<<<< HEAD
 	# Reset cancellation flag before starting the timeline so a previous choice does not leak
 	Dialogic.VAR.set_variable("GLOBAL.FATE_CANCELLED", false)
 	Dialogic.VAR.set_variable("GLOBAL.BARTENDER_STATE", state)
@@ -70,6 +71,26 @@ func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void
 
 	_ending_in_progress = true
 	ending_triggered.emit(state)
+=======
+	Dialogic.VAR.set_variable("GLOBAL.BARTENDER_STATE", state)
+	Dialogic.VAR.set_variable("GLOBAL.CAN_DECIDE_FATE", can_trigger_ending)
+
+	# Play the idle timeline first so the player can pick "Never mind, actually." or "Decide my fate"
+	await _player.run_locked_dialogue(idle_timeline)
+
+	# Stay in the mansion if ending requirements are not met
+	if not can_trigger_ending:
+		Dialogic.VAR.set_variable("GLOBAL.BARTENDER_STATE", "idle")
+		return
+
+	# Only open credits when the player actually chose the ending path
+	var chosen_state := str(Dialogic.VAR.get_variable("GLOBAL.BARTENDER_STATE", "idle"))
+	if chosen_state != "good" and chosen_state != "bad":
+		return
+
+	_ending_in_progress = true
+	ending_triggered.emit(chosen_state)
+>>>>>>> 86df20affc0a9a8778efaf5e4451e9a17b8c3580
 	_show_end_credits()
 
 func _has_met_ending_requirements() -> bool:
