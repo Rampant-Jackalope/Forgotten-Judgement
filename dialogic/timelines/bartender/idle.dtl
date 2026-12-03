@@ -1,10 +1,7 @@
 join bartender left
 bartender: <Still here[pause=0.3], friend?[pause=0.5] Pull up a stool[pause=0.4], I don't bite./Hah![pause=0.4] Don't mind me[pause=0.3], just polishing glasses[pause=0.5].../Need something[pause=0.4], or just keeping an old bartender company?/Take your time.[pause=0.6] The inn isn't going [speed=0.5]anywhere[speed=1]./Quiet night.[pause=0.7] Well[pause=0.3], it's [speed=0.4]always[speed=1] a quiet night.>
 - Never mind, actually
-<<<<<<< HEAD
 	set {GLOBAL.FATE_CANCELLED} = true
-=======
->>>>>>> 86df20affc0a9a8778efaf5e4451e9a17b8c3580
 	[end_timeline]
 - Decide my fate | [if {GLOBAL.CAN_DECIDE_FATE} == true]
 	if {GLOBAL.BARTENDER_STATE} == "good":
@@ -19,8 +16,5 @@ bartender: <Still here[pause=0.3], friend?[pause=0.5] Pull up a stool[pause=0.4]
 		join bartender left
 		bartender: You've tormented the residents with your presence.
 		bartender: I will not stand for this, i'll send you to [shake]HELL[/shake] for all eternity.
-<<<<<<< HEAD
 		leave bartender
-=======
->>>>>>> 86df20affc0a9a8778efaf5e4451e9a17b8c3580
 		[end_timeline]
