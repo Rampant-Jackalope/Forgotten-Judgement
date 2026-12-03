@@ -41,15 +41,14 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "nodes": {
-"PATH:BayL": {
+"PATH:Bays": {
 "generate/physics": true
 },
-"PATH:BayR": {
+"PATH:BeatriceChair_": {
 "generate/physics": true
 },
-"PATH:BeatriceChair": {
-"generate/physics": true,
-"physics/shape_type": 1
+"PATH:Bookshelf": {
+"generate/physics": true
 },
 "PATH:Canvas": {
 "generate/physics": true,
@@ -66,32 +65,59 @@ _subresources={
 "PATH:DeskFrame": {
 "physics/shape_type": 1
 },
+"PATH:Door": {
+"generate/physics": true
+},
+"PATH:Easel": {
+"generate/physics": true
+},
 "PATH:EdwardChair": {
 "generate/physics": true,
 "physics/shape_type": 1
 },
-"PATH:Fireplace": {
-"generate/physics": true,
-"physics/shape_type": 0
-},
-"PATH:Flat": {
+"PATH:FirePlaceBottom": {
 "generate/physics": true
 },
 "PATH:Floor": {
 "generate/physics": true,
 "physics/shape_type": 1
 },
-"PATH:Middlesupport": {
-"generate/physics": true,
-"physics/shape_type": 1
+"PATH:MiddleFirePlaceSupport": {
+"generate/physics": true
+},
+"PATH:Pillars": {
+"generate/physics": true
+},
+"PATH:PillarsDownFirePlace": {
+"generate/physics": true
+},
+"PATH:Roof": {
+"generate/physics": true
 },
 "PATH:Stool": {
 "generate/physics": true,
 "physics/shape_type": 1
 },
-"PATH:Table": {
-"generate/physics": true,
-"physics/shape_type": 1
+"PATH:TableBeatrice": {
+"generate/physics": true
+},
+"PATH:TableCenter": {
+"generate/physics": true
+},
+"PATH:VaseCentral": {
+"generate/physics": true
+},
+"PATH:VaseLeft": {
+"generate/physics": true
+},
+"PATH:VaseRight": {
+"generate/physics": true
+},
+"PATH:WallDoor": {
+"generate/physics": true
+},
+"PATH:Walls": {
+"generate/physics": true
 }
 }
 }
