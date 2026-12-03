@@ -36,10 +36,7 @@ func _ready() -> void:
 	assert(player != null, "Could not find player node")
 
 	var player_body = player.get_node("Body")
-	assert(
-		player_body != null,
-		"Could not find player body component, cannot connect to death signal",
-	)
+	assert(player_body != null, "Could not find player body component, cannot connect to death signal")
 	player_body.died.connect(_on_player_death)
 
 	player_controller = player_body.get_node("PlayerController2D")

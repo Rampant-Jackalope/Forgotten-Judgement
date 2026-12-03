@@ -6,15 +6,15 @@ Beatrice and Edward look at eachother and begin to realise their mistakes.
 join beatrice left
 beatrice: Well what do you suggest we do?
 leave beatrice
-- split up
+- Split up
 	set {COUPLE.SPLITTING_UP} = true
 	jump split_up
-- stay together
+- Stay together
 	set {COUPLE.SPLITTING_UP} = false
 	jump stay_together
 label split_up
 join beatrice left
-beatrice: ...[pause=0.5]Maybe its for the best. I have sacrificed too much. But im not sure if I really want to split up
+beatrice: ...[pause=0.5]Maybe its for the best. I have sacrificed too much. But i'm not sure if I really want to split up
 leave beatrice
 join edward left
 edward: It hurts too much to make a decision as of now

@@ -10,7 +10,7 @@ leave beatrice
 	do Inventory.remove("family_letters")
 	You hand beatrice the letter and you see her eyes widen with surprise
 	join beatrice left
-	beatrice: hmm I think I made my descision about my relationship with Edward
+	beatrice: Hmm I think I made my descision about my relationship with Edward
 	if {COUPLE.GUY.HANDED_END_UNLOCK_ITEM} == true:
 		beatrice: Edward I think its time we split up
 		leave beatrice

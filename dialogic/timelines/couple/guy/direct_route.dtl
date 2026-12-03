@@ -1,6 +1,6 @@
 join edward left
 edward: SHE WANTS [shake=0.5][b]ME[/b][/shake] TO SOLVE IT?? I'M ALWAYS DOING EVERYTHING.
-edward: [shake=0.5]I PROTECT HER [pause=0.3] EARN FOR HER  [pause=0.3] LIVE FOR HER[/shake]
+edward: [shake=0.5]I PROTECT HER,[pause=0.3] EARN FOR HER,[pause=0.3] LIVE FOR HER[/shake]
 leave edward
 join beatrice left
 beatrice: [shake=0.5]YOU DID ALL THAT OF YOUR OWN FREE WILL[/shake]
@@ -10,7 +10,7 @@ edward: [shake=0.5]I WOULD NOT HAVE DONE THAT IF I KNEW THIS WAS GOING TO HAPPEN
 edward: [shake=0.5]YOU ONLY HAD TO LISTEN AND DO AS [b]I[/b] SAY AND THEN THIS WOULD NOT HAVE BEEN A PROBLEM[/shake]
 leave edward
 join main_player left
-main_player: ehm guys lets calm down and be civil about this
+main_player: Ehm guys lets calm down and be civil about this
 leave main_player
 Beatrict and Edward look at you [shake=0.5][color=red]furiously[/color][/shake]
 do Utility.start_fight("couple_fight")

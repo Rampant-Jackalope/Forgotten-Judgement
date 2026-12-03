@@ -14,10 +14,10 @@ join main_player center
 main_player: Based on that reaction I don't think it was that small of an argument.
 leave main_player
 join edward left
-edward (Idle): I know I was very rude to you. But could you please try and help me resolve this.
-edward (Idle): I don't want to talk to her directly right now. Could you tell her that I do not appriciate her attitude.
+edward (Idle): I know I was very rude to you. But could you please try and help me resolve this?
+edward (Idle): I don't want to talk to her directly right now. Could you tell her that I do not appreciate her attitude?
 edward: She should not be talking to [shake=0.5]her lover[/shake] in such a way.
 leave edward
 join main_player center
-main_player: ...[pause=1]fine[pause=1] ... [pause=1] I will see what I can do.
+main_player: ...[pause=1]Fine[pause=1].[pause=1] I will see what I can do.
 leave main_player
