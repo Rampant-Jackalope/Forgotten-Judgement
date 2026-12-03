@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b5jwbehuilw07"]
+
+[ext_resource type="Texture2D" uid="uid://c1itmdgn2d2xg" path="res://assets/items/travel_guide.png" id="1_a8evf"]
+[ext_resource type="Script" uid="uid://dnklen65k5hx0" path="res://scripts/items_data.gd" id="1_xagh2"]
+
+[resource]
+script = ExtResource("1_xagh2")
+id = &"travel_guide"
+item_name = "TravelGuide"
+description = "A travel guide of places to visit before you die."
+icon = ExtResource("1_a8evf")
+metadata/_custom_type_script = "uid://dnklen65k5hx0"

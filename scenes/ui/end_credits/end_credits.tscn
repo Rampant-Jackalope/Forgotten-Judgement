@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bk40yvcmla7ap"]
+
+[ext_resource type="Script" uid="uid://eh58ev5b4mia" path="res://scenes/ui/end_credits/end_credits.gd" id="1_t3lot"]
+[ext_resource type="AudioStream" uid="uid://b72lm8y5qfc3" path="res://assets/sounds/endingmusic.wav" id="2_1f407"]
+
+[sub_resource type="Theme" id="Theme_0udck"]
+default_font_size = 25
+
+[sub_resource type="Theme" id="Theme_1f407"]
+default_font_size = 25
+
+[node name="EndCredits" type="Control" unique_id=616829216]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_t3lot")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1886202545]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0.22780283, 1)
+
+[node name="EndingTitleLabel" type="Label" parent="." unique_id=1589646433]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 65.0
+offset_right = 76.48995
+offset_bottom = 100.0
+theme = SubResource("Theme_0udck")
+
+[node name="CreditsLabel" type="Label" parent="." unique_id=149531020]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 819.0
+offset_top = 1100.0
+offset_right = 1090.0
+offset_bottom = 2159.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_1f407")
+text = "Forgotten Judgement
+
+A game by:
+
+Zarina Aibekkyzy
+Thomas Andringa
+Julius Schutte
+Bryan Gerritsen
+Xander van der Vuurst
+Tom Peck
+Bohdan Zagnitko
+Diederick Constancia
+Daniel Murray"
+horizontal_alignment = 1
+
+[node name="QuitButton" type="Button" parent="." unique_id=257847376]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 23.0
+offset_right = 145.0
+offset_bottom = 54.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Back to menu"
+
+[node name="EndingTheme" type="AudioStreamPlayer" parent="." unique_id=1118477661]
+stream = ExtResource("2_1f407")
+volume_db = -8.0
+autoplay = true
+bus = &"Music"
+
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

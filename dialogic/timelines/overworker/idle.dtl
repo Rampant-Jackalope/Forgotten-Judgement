@@ -3,10 +3,9 @@ join overworker left
 overworker: <Go away[pause=0.4], I'm busy[pause=0.6]./You can stay[pause=0.5] if you don't [speed=0.5]touch[speed=1] anything./Go do something else[pause=0.4] besides bothering me[pause=0.6].>
 leave overworker
 if {OVERWORKER.UNLOCKED_TALK} == true:
-	- nevermind
+	- Actually, never mind.
 	- You never told me what's really going on.
-		INSERT ACTUAL DIALOGUE
-		do DialogicFlags.set_is_happy_ending("OVERWORKER", true)
+		jump overworker/dump_lore/
 [end_timeline]
 label annoyed
 join overworker left

@@ -1,0 +1,17 @@
+do Inventory.remove("vinyl")
+main_player: I actually found something that might interest you.
+when_event: The player shows Velvet the old vinyl record.
+join singer left
+singer: My first song[pause].[pause].[pause]. I always thought it deserved more than it got.
+singer: It reminds me of when I first started.[pause=0.5] Back when all I cared about was making music.
+leave singer
+main_player: Sounds like you were [shake]happier[/shake] then.
+join singer left
+singer: Maybe I was.[pause=0.5] Thank you for reminding me, [rainbow=0.5]darlin'[/rainbow].
+singer: Oh, and here. [pause=0.5]A fan gave me this old travel guide years ago.
+leave singer
+main_player: Why don't you keep it?
+join singer left
+singer: Never really had any use for it, [rainbow=0.5]sugar[/rainbow]. Maybe someone else around here does. Try asking around.
+when_event: [b]Item obtained\:[/b] Old Travel Guide.
+do Inventory.grant_item("travel_guide")

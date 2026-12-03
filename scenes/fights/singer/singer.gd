@@ -63,6 +63,7 @@ func _spawn_projectile() -> void:
 
 func _on_player_death() -> void:
 	DialogicFlags.set_fought(DialogicFlags.Npc.SINGER, false)
+	_set_fought_location()
 	PlayerPositionMarkers.transition("Generic_Player_Death")
 	WorldManager.set_world_to_3d()
 
@@ -73,4 +74,8 @@ func _on_michael_health_changed(old: int, new: int) -> void:
 # Connected to signal
 func _on_michael_died() -> void:
 	DialogicFlags.set_fought(DialogicFlags.Npc.SINGER, true)
+	_set_fought_location()
 	WorldManager.set_world_to_3d()
+
+func _set_fought_location() -> void:
+	Dialogic.VAR.SINGER.HAS_FOUGHT_IN_ROOM = true if Dialogic.VAR.SINGER.INTRO_DONE else false

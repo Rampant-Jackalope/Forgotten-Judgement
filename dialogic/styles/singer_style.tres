@@ -15,6 +15,9 @@
 [sub_resource type="Resource" id="Resource_itbt4"]
 script = ExtResource("2_osdtx")
 scene = ExtResource("1_a2pp2")
+overrides = {
+"global_bg_color": "Color(0.4392157, 0, 0, 0.9019608)"
+}
 
 [sub_resource type="Resource" id="Resource_kj0k7"]
 script = ExtResource("2_osdtx")
@@ -32,24 +35,19 @@ scene = ExtResource("5_mb7nt")
 script = ExtResource("2_osdtx")
 scene = ExtResource("6_mrq2e")
 overrides = {
-"bold_font": "\"res://assets/fonts/Ananias Bold.ttf\"",
-"box_color_custom": "Color(0.19999999, 0.19937499, 0.19937499, 1)",
+"box_color_custom": "Color(0.19687498, 0.025839845, 0.025839845, 1)",
 "box_color_use_global": "false",
 "box_panel": "\"res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Textbox/vn_textbox_name_label_panel.tres\"",
 "name_label_custom_color": "Color(0.6305133, 0.3899609, 0.8375, 1)",
-"name_label_font": "\"res://assets/fonts/Ananias.ttf\"",
 "name_label_use_character_color": "false",
-"name_label_use_global_color": "false",
-"normal_font": "\"res://assets/fonts/Ananias.ttf\"",
-"text_custom_color": "Color(0.10947263, 0.49473572, 0.921875, 1)",
-"text_use_global_color": "false"
+"text_custom_color": "Color(0.340625, 0.03299805, 0.03299805, 1)",
+"text_use_global_font": "false"
 }
 
 [sub_resource type="Resource" id="Resource_gfxk3"]
 script = ExtResource("2_osdtx")
 scene = ExtResource("7_xuk04")
 overrides = {
-"font_custom": "\"res://assets/fonts/Ananias.ttf\"",
 "title_custom_color": "Color(0.11407021, 0.01993163, 0.49062502, 1)"
 }
 
@@ -57,7 +55,7 @@ overrides = {
 script = ExtResource("2_osdtx")
 scene = ExtResource("8_ff0ne")
 overrides = {
-"font_custom": "\"res://assets/fonts/Ananias.ttf\"",
+"font_use_global": "false",
 "text_color_custom": "Color(0.70719725, 0.946875, 0.946875, 1)",
 "text_color_focused": "Color(0.003125012, 0.40187484, 1, 1)",
 "text_color_pressed": "Color(0.07363281, 0.6601085, 0.8125, 1)",
@@ -87,4 +85,4 @@ layer_info = {
 "16": SubResource("Resource_5xsr6"),
 "17": SubResource("Resource_nnv8n")
 }
-metadata/_latest_layer = "13"
+metadata/_latest_layer = "10"

@@ -1,5 +1,6 @@
 join singer left
-singer: Well how did you find my performance?
+singer: Well, well. A new face in the audience.
+singer: So, sugar. What'd you think? Was I worth the price of admission?
 leave singer
 - Absolute Trash
 	jump trash_talk
@@ -7,13 +8,19 @@ leave singer
 	jump compliment
 - Criticise
 	jump criticise
+- Give her the Vinyl | [if Inventory.has_item("vinyl") == true]
+	jump singer/getting_happy_ending/
 label trash_talk
 join main_player center
-main_player: That's [pause=0.5]he worst singing I've [b]ever[/b] heard
+main_player: Honestly? [pause=0.5]That was [b]terrible[/b].
 leave main_player
 join singer left
-singer: [INSERT ANGRY RESONSE]
+Her smile slowly disappears. She tilts her head, looking at the player with amusement.
+singer: Oh, honey. That's a mighty big opinion for someone who couldn't carry a tune if it had handles.
 leave singer
+singer: She takes a step closer.
+join singer center
+singer: You wanna say that again?[pause=0.5] Go on.[pause=0.5] [b]Give me a reason.[/b].
 do PlayerStats.add_apathy()
 do DialogicFlags.set_feels("SINGER", "ANGRY")
 [end_timeline]
@@ -22,7 +29,9 @@ join main_player center
 main_player: Oh it[pause=0.5] was[pause=0.5] [b]great[/b]!
 leave main_player
 join singer left
-singer: [INSERT SATISFIED NOISES]
+when_event: Velvet gives a quiet laugh,[pause=0.5] clearly pleased with herself.
+singer: Well, aren't you a [rainbow=0.5]sweetheart[/rainbow]?
+when_event: She [shake]adjusts[/shake] her dress and looks the player over.
 singer: I have had my fill of [rainbow=0.1]praise[/rainbow] im retiring to my chambers.
 leave singer
 do NpcPositionMarkers.npc_transition("Singer_Room", "SINGER")
@@ -31,22 +40,36 @@ set {SINGER.INTRO_DONE} = true
 [end_timeline]
 label criticise
 join main_player center
-main_player: It's not my [i]type[/i] of music.
+main_player: You seemed a little[pause=0.5] [shake]out of touch[/shake] with the audience.
 leave main_player
 join singer left
-singer: Well the [i]audiance liked it[/i].
+when_event: Velvet raises an eyebrow.
+singer: [shake]Out of touch?[/shake] [rainbow=0.5]Honey[/rainbow], I saw plenty of smiles out there.
+when_event: She gestures towards the empty audience.
+singer: They seemed to enjoy every second of it.
 leave singer
 do PlayerStats.add_apathy()
-- Question her sanity
+- Question her
 	join main_player center
-	main_player: Oh don't fool yourself
+	main_player: Are you sure they weren't just being polite?
 	leave main_player
+	when_event: Velvet lets out a short laugh.
+	join singer left
+	singer: Oh, you really don't know when to keep your mouth shut, do you?
+	when_event: She glances towards the audience.
+	singer: But you're not entirely wrong,[pause=0.5][rainbow=0.5] sugar[/rainbow].[pause=0.5] That crowd wouldn't know good music if it slapped 'em across the face.
+	leave singer
 - Agree, to shut her up
 	join main_player center
-	main_player: Sure [b]bud[/b]
+	main_player: I [b]suppose[b] they did.
 	leave main_player
+	join singer left
+	singer: See? At least somebody in this room has taste.
+	leave singer
+	when_event: She looks towards the empty audience.
 join singer left
-singer: The audiance is fake anyway. My talent is truly wasted on these literal [shake=1]nobodies[/shake]. I'm done[pause=0.5]...bye.
+singer: Though, between you and me,[pause=0.5] they're all fake anyway.
+singer: But enough about those miserable people. Tell me something.[pause].[pause].[pause=0.5] i'm in room 102.
 leave singer
 do NpcPositionMarkers.npc_transition("Singer_Room", "SINGER")
 set {SINGER.INTRO_DONE} = true

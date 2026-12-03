@@ -1,0 +1,24 @@
+join overworker left
+overworker: Oh... It's you again. Did you forget something?
+leave overworker
+- Just checking if you're still alive.
+	join overworker left
+	overworker: Unfortunately, yes. Now, do you mind?
+	leave overworker
+	do PlayerStats.add_apathy()
+	jump overworker/lockout/
+- I just wanted to check how you're doing.
+	overworker: I've spent so much time getting where I am.[pause] I can't just stop now.
+	main_player: Doesn't that get exhausting?
+	overworker: Sometimes[pause] I suppose I don't even remember the last time I did something for myself.
+	do PlayerStats.add_empathy()
+	- Encourage Richard to take a break and rediscover his old hobbies.
+		main_player: You deserve a break. [pause=0.5] Maybe it's time to enjoy the things you used to love.
+		overworker: I suppose[pause].[pause].[pause]. I haven't thought about those things in years.
+		do PlayerStats.add_empathy()
+		jump overworker/gaining_happy_ending/
+	- Mock Richard for wasting his life working.
+		main_player: You've [b]wasted[b] your life working. Was it really worth it?
+		overworker: You don't understand[pause].[pause].[pause]. Just leave me [b]alone.[b]
+		do PlayerStats.add_apathy()
+		jump overworker/lockout/

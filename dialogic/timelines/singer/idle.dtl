@@ -1,3 +1,7 @@
 join singer left
 singer: <Hello [rainbow=0.1]sugar[/rainbow] I'm busy admiring myself come back when I'm done./You can look but no touching./You don't look half bad, come back when you are a bit older.>
 leave singer
+- Give her the vinyl | [if Inventory.has_item("vinyl") == true]
+	jump singer/getting_happy_ending/
+	[end_timeline]
+- Never mind, actually
