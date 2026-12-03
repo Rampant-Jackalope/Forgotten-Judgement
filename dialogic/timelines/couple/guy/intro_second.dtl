@@ -7,9 +7,7 @@ do DialogicFlags.set_talked("COUPLE_GUY", true)
 	jump couple/guy/direct_route/
 - Beatrice is trying to rely on you
 	set {COUPLE.INFER_ROUTE} = true
-	jump infer
+	jump couple/infer_route/
 - Beatrice says that you are his slave and should work harder for her
 	set {COUPLE.DIRECT_ROUTE} = true
 	jump couple/guy/direct_route/
-label infer
-[end_timeline]

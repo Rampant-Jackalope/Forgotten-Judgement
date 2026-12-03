@@ -56,10 +56,7 @@ func _on_interaction(interactor: Interactor) -> void:
 		else:
 			interactor.player.run_locked_dialogue(_get_timeline_prefix() + "intro_first")
 
-	if !_has_route_been_selected() || _has_an_ending_been_reached():
-		interactor.player.run_locked_dialogue(_get_timeline_prefix() + "idle")
-	
-	if Dialogic.VAR.COUPLE.INFER_ROUTE: # NOTE: placeholder and reminder
-			_run_infer_route(interactor.player)
-
-@abstract func _run_infer_route(player: Player3D) -> void
+	if Dialogic.VAR.COUPLE.INFER_ROUTE && !_has_an_ending_been_reached():
+		await interactor.player.run_locked_dialogue(_get_timeline_prefix() + "idle", "infer")
+	else:
+		await interactor.player.run_locked_dialogue(_get_timeline_prefix() + "idle")

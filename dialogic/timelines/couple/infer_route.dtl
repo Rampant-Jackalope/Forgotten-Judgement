@@ -1,0 +1,32 @@
+join main_player center
+main_player: Ya'll both think more about eachother than yourselves
+main_player: If you only think about eachother you will never work on your own flaws.
+leave 
+Beatrice and Edward look at eachother and begin to realise their mistakes.
+join beatrice left
+beatrice: Well what do you suggest we do?
+leave beatrice
+- split up
+	set {COUPLE.SPLITTING_UP} = true
+	jump split_up
+- stay together
+	set {COUPLE.SPLITTING_UP} = false
+	jump stay_together
+label split_up
+join beatrice left
+beatrice: ...[pause=0.5]Maybe its for the best. I have sacrificed too much. But im not sure if I really want to split up
+leave beatrice
+join edward left
+edward: It hurts too much to make a decision as of now
+leave edward
+[end_timeline]
+label stay_together
+join edward left
+edward: I agree we have come too far to give up on this relationship
+leave edward
+join beatrice left
+beatrice: Yes, I hope we can stay together even longer. There is no need to get hung up on the past.
+leave beatrice
+do DialogicFlags.set_is_happy_ending("COUPLE_GIRL", true)
+do DialogicFlags.set_is_happy_ending("COUPLE_GUY", true)
+[end_timeline]

@@ -7,6 +7,3 @@ func _ready() -> void:
 
 func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void:
 	self._on_interaction(interactor)
-
-func _run_infer_route(player: Player3D) -> void:
-	pass

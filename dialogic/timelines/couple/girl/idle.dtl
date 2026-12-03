@@ -1,0 +1,22 @@
+join beatrice left
+beatrice: <You are not my hustband, [pause=0.5] so what do you want/It will take a long time to trust you like I trust edward>
+leave beatrice
+[end_timeline]
+label infer
+join beatrice left
+beatrice: I'm still not sure about splitting up
+leave beatrice
+- Hand over Family Letter | [if Inventory.has_item("family_letter") == true]
+	do Inventory.remove("family_letters")
+	You hand beatrice the letter and you see her eyes widen with surprise
+	join beatrice left
+	beatrice: hmm I think I made my descision about my relationship with Edward
+	if {COUPLE.GUY.HANDED_END_UNLOCK_ITEM} == true:
+		beatrice: Edward I think its time we split up
+		leave beatrice
+		join edward left
+		edward: I agree, I will move on to greater things
+		leave edward
+		do DialogicFlags.set_is_happy_ending("COUPLE_GIRL", true)
+		do DialogicFlags.set_is_happy_ending("COUPLE_GUY", true)
+[end_timeline]
