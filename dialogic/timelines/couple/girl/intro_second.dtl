@@ -8,5 +8,8 @@ do DialogicFlags.set_talked("COUPLE_GIRL", true)
 - Edward doesn't know how to convey that he wants to make up
 	set {COUPLE.LIE_ROUTE} = true
 	jump infer
+- Edward says you should stop thinking for yourself and just listen
+	set {COUPLE.DIRECT_ROUTE} = true
+	jump couple/girl/direct_route/
 label infer
 [end_timeline]
