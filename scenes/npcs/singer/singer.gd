@@ -1,23 +1,28 @@
 @tool
-extends ScaffoldedNpc 
+extends ScaffoldedNpc
 
 func _ready() -> void:
-	WorldManager.instance.world_changed.connect(_on_world_change)
+	if Engine.is_editor_hint(): return
+	if WorldManager.instance:
+		WorldManager.instance.world_changed.connect(_on_world_change)
 
 func _is_on_stage() -> bool:
 	return global_position == NpcPositionMarkers.get_marker("singer_on_stage").global_position
 
+func _set_fought_location() -> void:
+	Dialogic.VAR.SINGER.HAS_FOUGHT_IN_ROOM = bool(Dialogic.VAR.SINGER.INTRO_DONE)
+
 func _on_world_change(in_2d: bool) -> void:
 	if in_2d: return
-	
+
 	await get_tree().process_frame
-	if DialogicFlags.has_fought(DialogicFlags.Npc.SINGER): 
+	if DialogicFlags.has_fought(DialogicFlags.Npc.SINGER):
 		DialogicFlags.set_door_locked(DialogicFlags.Npc.SINGER, true)
 		if !Dialogic.VAR.SINGER.INTRO_DONE:
 			await Util.get_player().run_locked_dialogue("singer/post_fight_stage")
 			NpcPositionMarkers.transition("Singer_Room", DialogicFlags.Npc.SINGER)
 			Dialogic.VAR.SINGER.INTRO_DONE = true
-		elif !_is_on_stage() && Dialogic.VAR.SINGER.HAS_FOUGHT_IN_ROOM: 
+		elif !_is_on_stage() && Dialogic.VAR.SINGER.HAS_FOUGHT_IN_ROOM:
 			await Util.get_player().run_locked_dialogue("singer/post_fight_room")
 			PlayerPositionMarkers.transition("Singer_Outside")
 			Dialogic.VAR.SINGER.HAS_FOUGHT_IN_ROOM = false
