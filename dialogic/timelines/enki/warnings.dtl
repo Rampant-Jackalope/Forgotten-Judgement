@@ -1,0 +1,25 @@
+set {ENKI.TOUCH_COUNT} += 1.0
+if {ENKI.TOUCH_COUNT} <= 1:
+	jump one
+elif {ENKI.TOUCH_COUNT} == 2:
+	jump two
+elif {ENKI.TOUCH_COUNT} >= 3:
+	jump three
+
+label one
+join enki left
+enki: [i]Hey![/i][pause=0.5] Don't touch that!
+leave enki
+[end_timeline]
+
+label two
+join enki left
+enki: I thought I [i]told you[/i]... [pause=1][b]Not[/b] to touch that...
+leave enki
+[end_timeline]
+
+label three
+join enki left
+enki: Thief!![pause=0.5] Guards, get him!
+leave enki
+[end_timeline]

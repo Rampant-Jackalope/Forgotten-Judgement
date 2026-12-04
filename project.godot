@@ -49,6 +49,7 @@ directories/dtl_directory={
 "bartender/intro": "res://dialogic/timelines/bartender/intro.dtl",
 "enki/intro": "res://dialogic/timelines/enki/intro.dtl",
 "enki/main": "res://dialogic/timelines/enki/main.dtl",
+"enki/warnings": "res://dialogic/timelines/enki/warnings.dtl",
 "misc-popups": "res://dialogic/timelines/misc-popups.dtl",
 "overworker/idle": "res://dialogic/timelines/overworker/idle.dtl",
 "overworker/intro": "res://dialogic/timelines/overworker/intro.dtl",
@@ -74,7 +75,8 @@ variables={
 "GUY": {}
 },
 "ENKI": {
-"TALKED_TO": false
+"TALKED_TO": false,
+"TOUCH_COUNT": 0
 },
 "GLOBAL": {
 "APATHY": 0,

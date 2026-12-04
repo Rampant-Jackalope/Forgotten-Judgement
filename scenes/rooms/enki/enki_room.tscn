@@ -5,13 +5,34 @@
 [ext_resource type="PackedScene" uid="uid://cavheknj1vny7" path="res://scenes/rooms/enki/enki's_sanctum_of_aurafarming.tscn" id="2_hv6gu"]
 [ext_resource type="Script" uid="uid://cpfvjpn4c0gfh" path="res://scripts/PlayerMarker.gd" id="4_hv6gu"]
 [ext_resource type="PackedScene" uid="uid://ccl4mqvsxq024" path="res://assets/environment/Enki/Brazier1.gltf" id="5_ndu0x"]
+[ext_resource type="Script" uid="uid://cup6iqwrfy16d" path="res://scenes/rooms/enki/treasure_interactions.gd" id="6_h5xga"]
 [ext_resource type="PackedScene" uid="uid://bmtd7rs666jv4" path="res://assets/environment/Enki/Brazier2.gltf" id="6_h83d0"]
 [ext_resource type="PackedScene" uid="uid://0jhr3bjqjn4b" path="res://assets/environment/Enki/Treasure1.gltf" id="7_h5xga"]
+[ext_resource type="Shader" uid="uid://5ewx8mb5hngu" path="res://shaders/interactable_highlight.gdshader" id="7_xdwfs"]
+[ext_resource type="Script" uid="uid://f2gpkkmmd74h" path="res://scripts/Interactable.gd" id="7_yfse2"]
 [ext_resource type="PackedScene" uid="uid://d1pr7t0cl0iul" path="res://assets/environment/Enki/Treasure2.gltf" id="8_yfse2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h5xga"]
+render_priority = 0
+shader = ExtResource("7_xdwfs")
+shader_parameter/visible_fill = 0.01
+shader_parameter/hidden_fill = 0.45
+shader_parameter/stripe_size = 2.0
+shader_parameter/stripe_strength = 0.0
+shader_parameter/stripe_scroll = 0.0
+shader_parameter/sweep_speed = 1.0
+shader_parameter/sweep_strength = 0.05
+shader_parameter/pulse_amount = 0.5
+shader_parameter/glow = 1.0
+shader_parameter/bias = 0.1
+shader_parameter/bias_per_meter = 0.02
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_seols"]
 height = 1.005249
 radius = 0.44726563
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_r3odp"]
+radius = 0.83154297
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_seols"]
 size = Vector3(3.3000183, 1.6491089, 1.7539063)
@@ -33,35 +54,75 @@ metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
 
 [node name="Treasures" type="Node3D" parent="." unique_id=2143931918]
 
-[node name="Brazier12" parent="Treasures" unique_id=951986421 instance=ExtResource("5_ndu0x")]
+[node name="BrazierLeft" parent="Treasures" unique_id=951986421 instance=ExtResource("5_ndu0x")]
+script = ExtResource("6_h5xga")
+highlight_material = SubResource("ShaderMaterial_h5xga")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Treasures/Brazier12" unique_id=1759323555]
+[node name="StaticBody3D" type="StaticBody3D" parent="Treasures/BrazierLeft" unique_id=1759323555]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Treasures/Brazier12/StaticBody3D" unique_id=561274529]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Treasures/BrazierLeft/StaticBody3D" unique_id=561274529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.437562, 0.47149658, 2.6264246)
 shape = SubResource("CylinderShape3D_seols")
 
-[node name="Brazier22" parent="Treasures" unique_id=1128087965 instance=ExtResource("6_h83d0")]
+[node name="Interactable" type="Area3D" parent="Treasures/BrazierLeft" unique_id=1731602734]
+script = ExtResource("7_yfse2")
+metadata/_custom_type_script = "uid://f2gpkkmmd74h"
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Treasures/Brazier22" unique_id=78613537]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Treasures/BrazierLeft/Interactable" unique_id=952053280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.437562, 0.47149658, 2.6264246)
+shape = SubResource("CylinderShape3D_r3odp")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Treasures/Brazier22/StaticBody3D" unique_id=1575569012]
+[node name="BrazierRight" parent="Treasures" unique_id=1128087965 instance=ExtResource("6_h83d0")]
+script = ExtResource("6_h5xga")
+highlight_material = SubResource("ShaderMaterial_h5xga")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Treasures/BrazierRight" unique_id=78613537]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Treasures/BrazierRight/StaticBody3D" unique_id=1575569012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.438, 0.471, -2.8185437)
 shape = SubResource("CylinderShape3D_seols")
 
-[node name="Treasure12" parent="Treasures" unique_id=1760796339 instance=ExtResource("7_h5xga")]
+[node name="Interactable" type="Area3D" parent="Treasures/BrazierRight" unique_id=452480236]
+script = ExtResource("7_yfse2")
+metadata/_custom_type_script = "uid://f2gpkkmmd74h"
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Treasures/Treasure12" unique_id=353046373]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Treasures/BrazierRight/Interactable" unique_id=996823609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.438, 0.471, -2.819)
+shape = SubResource("CylinderShape3D_r3odp")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Treasures/Treasure12/StaticBody3D" unique_id=1507841216]
+[node name="TreasureLeft" parent="Treasures" unique_id=1760796339 instance=ExtResource("7_h5xga")]
+script = ExtResource("6_h5xga")
+highlight_material = SubResource("ShaderMaterial_h5xga")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Treasures/TreasureLeft" unique_id=353046373]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Treasures/TreasureLeft/StaticBody3D" unique_id=1507841216]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.948821, 0.7885437, 3.2265782)
 shape = SubResource("BoxShape3D_seols")
 
-[node name="Treasure22" parent="Treasures" unique_id=1524609153 instance=ExtResource("8_yfse2")]
+[node name="Interactable" type="Area3D" parent="Treasures/TreasureLeft" unique_id=1301369472]
+script = ExtResource("7_yfse2")
+metadata/_custom_type_script = "uid://f2gpkkmmd74h"
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Treasures/Treasure22" unique_id=1790601772]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Treasures/TreasureLeft/Interactable" unique_id=558579698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.948821, 0.7885437, 3.2265782)
+shape = SubResource("BoxShape3D_seols")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Treasures/Treasure22/StaticBody3D" unique_id=1160038458]
+[node name="TreasureRight" parent="Treasures" unique_id=1524609153 instance=ExtResource("8_yfse2")]
+script = ExtResource("6_h5xga")
+highlight_material = SubResource("ShaderMaterial_h5xga")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Treasures/TreasureRight" unique_id=1790601772]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Treasures/TreasureRight/StaticBody3D" unique_id=1160038458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.949, 0.789, -3.227)
+shape = SubResource("BoxShape3D_seols")
+
+[node name="Interactable" type="Area3D" parent="Treasures/TreasureRight" unique_id=1962482923]
+script = ExtResource("7_yfse2")
+metadata/_custom_type_script = "uid://f2gpkkmmd74h"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Treasures/TreasureRight/Interactable" unique_id=985130863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.949, 0.789, -3.227)
 shape = SubResource("BoxShape3D_seols")
 
@@ -72,3 +133,15 @@ ambient_mode = 2
 ambient_color = Color(0.1728327, 0.17283267, 0.17283267, 1)
 
 [connection signal="interacted" from="ExitDoor" to="." method="_on_exit_door_interacted"]
+[connection signal="highlight_off" from="Treasures/BrazierLeft/Interactable" to="Treasures/BrazierLeft" method="_highlight_off"]
+[connection signal="highlight_on" from="Treasures/BrazierLeft/Interactable" to="Treasures/BrazierLeft" method="_highlight_on"]
+[connection signal="interacted" from="Treasures/BrazierLeft/Interactable" to="Treasures/BrazierLeft" method="_on_interactable_interacted"]
+[connection signal="highlight_off" from="Treasures/BrazierRight/Interactable" to="Treasures/BrazierRight" method="_highlight_off"]
+[connection signal="highlight_on" from="Treasures/BrazierRight/Interactable" to="Treasures/BrazierRight" method="_highlight_on"]
+[connection signal="interacted" from="Treasures/BrazierRight/Interactable" to="Treasures/BrazierRight" method="_on_interactable_interacted"]
+[connection signal="highlight_off" from="Treasures/TreasureLeft/Interactable" to="Treasures/TreasureLeft" method="_highlight_off"]
+[connection signal="highlight_on" from="Treasures/TreasureLeft/Interactable" to="Treasures/TreasureLeft" method="_highlight_on"]
+[connection signal="interacted" from="Treasures/TreasureLeft/Interactable" to="Treasures/TreasureLeft" method="_on_interactable_interacted"]
+[connection signal="highlight_off" from="Treasures/TreasureRight/Interactable" to="Treasures/TreasureRight" method="_highlight_off"]
+[connection signal="highlight_on" from="Treasures/TreasureRight/Interactable" to="Treasures/TreasureRight" method="_highlight_on"]
+[connection signal="interacted" from="Treasures/TreasureRight/Interactable" to="Treasures/TreasureRight" method="_on_interactable_interacted"]
