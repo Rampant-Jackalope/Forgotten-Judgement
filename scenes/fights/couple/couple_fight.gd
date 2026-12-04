@@ -27,7 +27,6 @@ var _attack_running := false
 
 func _ready() -> void:
 	attack_cooldown_timer = Timer.new()
-	couple_damage_timer = Timer.new()
 
 	attack_cooldown_timer.timeout.connect(_spawn_projectile)
 	attack_cooldown_timer.one_shot = true
@@ -59,6 +58,7 @@ func _ready() -> void:
 
 	# Take 1 damage per tick, spaced so health reaches 0 exactly at survival_time_seconds.
 	# couple_health._health is set in its own _ready, but max_health is an export so it's safe to read here.
+	couple_damage_timer = Timer.new()
 	couple_damage_timer.wait_time = survival_time_seconds / float(couple_health.max_health)
 	couple_damage_timer.one_shot = false
 	couple_damage_timer.timeout.connect(_on_couple_damage_tick)
