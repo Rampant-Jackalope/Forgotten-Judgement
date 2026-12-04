@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://p5yd7nllsjb3"]
+
+[ext_resource type="Script" uid="uid://c8vhipayw0vox" path="res://scenes/rooms/enki/enki_room.gd" id="1_6tok2"]
+[ext_resource type="PackedScene" uid="uid://xauhy31ki4gg" path="res://scenes/interactables/callback_door.tscn" id="2_hr7ma"]
+[ext_resource type="PackedScene" uid="uid://cavheknj1vny7" path="res://scenes/rooms/enki/enki's_sanctum_of_aurafarming.tscn" id="2_hv6gu"]
+[ext_resource type="Script" uid="uid://cpfvjpn4c0gfh" path="res://scripts/PlayerMarker.gd" id="4_hv6gu"]
+
+[node name="EnkiRoom" type="Node3D" unique_id=1366107037]
+script = ExtResource("1_6tok2")
+
+[node name="Room" parent="." unique_id=456819841 instance=ExtResource("2_hv6gu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.051, 0, 0)
+
+[node name="ExitDoor" parent="." unique_id=1742132657 instance=ExtResource("2_hr7ma")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="EntrancePlayerMarker" type="Marker3D" parent="." unique_id=1444646225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8944818, 0, 0)
+script = ExtResource("4_hv6gu")
+identifier = &"Enki_Inside"
+metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
+
+[connection signal="interacted" from="ExitDoor" to="." method="_on_exit_door_interacted"]

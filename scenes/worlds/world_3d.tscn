@@ -50,7 +50,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.743, 0.825, 33.885)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.743, 0.9, 24.799)
 
 [node name="Enki" parent="Npc" unique_id=795028295 instance=ExtResource("9_yn0ly")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.192, 0.86, 74.149)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.341735, 0.86, 85.14697)
 
 [node name="PlayerDeathMarker" type="Marker3D" parent="." unique_id=228367663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8034594, 0.057750702, 11.355218)
