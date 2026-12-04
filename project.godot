@@ -32,11 +32,15 @@ SaveIndicator="*uid://bs3y8jwx7423p"
 ActionHints="*uid://dqegbt18xpehy"
 DialogicFlags="*uid://dolrwg35li60j"
 Inventory="*uid://ccye0650xd08j"
+Utility="*uid://dqm8qa50h7h6i"
 
 [dialogic]
 
 directories/dch_directory={
 "bartender": "res://dialogic/characters/bartender.dch",
+"bb": "res://dialogic/characters/bb.dch",
+"beatrice": "res://dialogic/characters/beatrice.dch",
+"edward": "res://dialogic/characters/edward.dch",
 "main_player": "res://dialogic/characters/main_player.dch",
 "overworker": "res://dialogic/characters/overworker.dch",
 "rat": "res://dialogic/characters/rat.dch",
@@ -46,6 +50,18 @@ directories/dch_directory={
 directories/dtl_directory={
 "bartender/idle": "res://dialogic/timelines/bartender/idle.dtl",
 "bartender/intro": "res://dialogic/timelines/bartender/intro.dtl",
+"couple/girl/direct_route": "res://dialogic/timelines/couple/girl/direct_route.dtl",
+"couple/girl/idle": "res://dialogic/timelines/couple/girl/idle.dtl",
+"couple/girl/intro_first": "res://dialogic/timelines/couple/girl/intro_first.dtl",
+"couple/girl/intro_second": "res://dialogic/timelines/couple/girl/intro_second.dtl",
+"couple/girl/lie_route": "res://dialogic/timelines/couple/girl/lie_route.dtl",
+"couple/guy/direct_route": "res://dialogic/timelines/couple/guy/direct_route.dtl",
+"couple/guy/idle": "res://dialogic/timelines/couple/guy/idle.dtl",
+"couple/guy/intro_first": "res://dialogic/timelines/couple/guy/intro_first.dtl",
+"couple/guy/intro_second": "res://dialogic/timelines/couple/guy/intro_second.dtl",
+"couple/guy/lie_route": "res://dialogic/timelines/couple/guy/lie_route.dtl",
+"couple/infer_route": "res://dialogic/timelines/couple/infer_route.dtl",
+"couple/post_fight": "res://dialogic/timelines/couple/post_fight.dtl",
 "misc-popups": "res://dialogic/timelines/misc-popups.dtl",
 "overworker/dump_lore": "res://dialogic/timelines/overworker/dump_lore.dtl",
 "overworker/gaining_happy_ending": "res://dialogic/timelines/overworker/gaining_happy_ending.dtl",
@@ -73,8 +89,18 @@ variables={
 "BARTENDER": {},
 "CHILD": {},
 "COUPLE": {
-"GIRL": {},
-"GUY": {}
+"DIRECT_ROUTE": false,
+"ENDED": false,
+"FIGHT_IN_PROGRESS": "",
+"GIRL": {
+"HANDED_END_UNLOCK_ITEM": false
+},
+"GUY": {
+"HANDED_END_UNLOCK_ITEM": false
+},
+"INFER_ROUTE": false,
+"LIE_ROUTE": false,
+"SPLITTING_UP": false
 },
 "ENKI": {},
 "GLOBAL": {

@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://2sd0o1svj76a"]
 
 [ext_resource type="PackedScene" uid="uid://3a5hixcngubi" path="res://assets/environment/Layout.gltf" id="1_81n4i"]
+[ext_resource type="PackedScene" uid="uid://bvb56ju26y0rt" path="res://scenes/rooms/PlaceholderRoom.tscn" id="1_fikje"]
 [ext_resource type="PackedScene" uid="uid://bwna8f5x58t1x" path="res://scenes/rooms/overworker/overworker_room.tscn" id="2_hmils"]
 [ext_resource type="PackedScene" uid="uid://xauhy31ki4gg" path="res://scenes/interactables/callback_door.tscn" id="3_aks2q"]
 [ext_resource type="Script" uid="uid://dholpp4cvpoeg" path="res://scenes/main_area/exit_doors.gd" id="3_hmils"]
 [ext_resource type="PackedScene" uid="uid://i8r1xowofjce" path="res://scenes/rooms/singer/singer_room.tscn" id="3_q0nb6"]
+[ext_resource type="PackedScene" uid="uid://hkjkwn1k3y4f" path="res://scenes/rooms/Couple/couple_room.tscn" id="4_oklbc"]
 [ext_resource type="PackedScene" uid="uid://02q2ligg823" path="res://scenes/interactables/open_close_door.tscn" id="5_aks2q"]
 [ext_resource type="PackedScene" uid="uid://c57wi3vh6c2m1" path="res://scenes/interactables/side_dependant_callback_door.tscn" id="7_1nckv"]
 [ext_resource type="Script" uid="uid://cpfvjpn4c0gfh" path="res://scripts/PlayerMarker.gd" id="9_2wd05"]
@@ -203,6 +205,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.254303, 0, 0)
 [node name="SingerRoom" parent="Rooms" unique_id=423231224 instance=ExtResource("3_q0nb6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.745575, 0, 78.35421)
 
+[node name="Enki" parent="Rooms" unique_id=2008712447 instance=ExtResource("1_fikje")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.303696, 0, 73.94203)
+room_color = Color(1, 1, 0.38431373, 1)
+exit_teleport_target = &"Enki_Outside"
+entrance_teleport_target_id = &"Enki_Inside"
+
+[node name="CoupleRoom" parent="Rooms" unique_id=1790509280 instance=ExtResource("4_oklbc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.28803, 0, 29.42532)
+
 [node name="Layout" parent="." unique_id=965524540 instance=ExtResource("1_81n4i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8146973e-05, 0.0005904436, -0.001231432)
 
@@ -211,29 +222,43 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8146973e-05, 0.0005904436, 
 [node name="Overworker_Outside" type="Marker3D" parent="PlayerMarkers" unique_id=715485044]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.3775306, 3.9, 13.357)
 script = ExtResource("9_2wd05")
-identifier = "Overworker_Outside"
+identifier = &"Overworker_Outside"
 look_direction = Vector3(-1, 0, 0)
 metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
 
 [node name="Singer_Outside" type="Marker3D" parent="PlayerMarkers" unique_id=1610517025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.9, 13.357)
 script = ExtResource("9_2wd05")
-identifier = "Singer_Outside"
+identifier = &"Singer_Outside"
 look_direction = Vector3(1, 0, 0)
 metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
 
 [node name="Backstage" type="Marker3D" parent="PlayerMarkers" unique_id=1020277924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.993343, 0, 17.384228)
 script = ExtResource("9_2wd05")
-identifier = "Backstage"
+identifier = &"Backstage"
 look_direction = Vector3(0, 0, 1)
 metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
 
 [node name="PersonneRoom" type="Marker3D" parent="PlayerMarkers" unique_id=1186788133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.993343, 0, 15.565807)
 script = ExtResource("9_2wd05")
-identifier = "Personnel_Room"
+identifier = &"Personnel_Room"
 look_direction = Vector3(0, 0, -1)
+metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
+
+[node name="Couple_Outside" type="Marker3D" parent="PlayerMarkers" unique_id=607096398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5116818, 3.9, 23.357)
+script = ExtResource("9_2wd05")
+identifier = &"Couple_Outside"
+look_direction = Vector3(-1, 0, 0)
+metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
+
+[node name="PlayerMarker" type="Marker3D" parent="PlayerMarkers" unique_id=1178516773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5116818, 3.9, 18.399942)
+script = ExtResource("9_2wd05")
+identifier = &"Enki_Outside"
+look_direction = Vector3(-1, 0, 0)
 metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
 
 [node name="Decorations" type="Node3D" parent="." unique_id=1254379724]
@@ -300,7 +325,6 @@ player_marker_id = "Hobo_Inside"
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.75, 3.9, 18.357)
 script = ExtResource("9_4gj5b")
 resident = 6
-locked = true
 callback_door = NodePath("callback_door")
 player_marker_id = "Enki_Inside"
 
@@ -320,7 +344,6 @@ player_marker_id = "Child_Inside"
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.75, 3.9, 23.357)
 script = ExtResource("9_4gj5b")
 resident = 5
-locked = true
 callback_door = NodePath("callback_door")
 player_marker_id = "Couple_Inside"
 
@@ -353,7 +376,7 @@ transform = Transform3D(0.4970601, 0, -0.86771613, 0, 1, 0, 0.86771613, 0, 0.497
 script = ExtResource("18_1nckv")
 mesh = NodePath("ShortLiquorBottle")
 
-[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=1285661267]
+[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=746647639]
 material_overlay = SubResource("ShaderMaterial_bc6i3")
 
 [node name="Interactable" type="Area3D" parent="Interactables/lethebottle" unique_id=491090495 node_paths=PackedStringArray("look_target")]

@@ -1,0 +1,13 @@
+join beatrice left
+beatrice: [b]HIS[/b] lover?? Just because we are in a relationship doesn't mean that he can decide how I act.
+beatrice: [shake=0.5]What about my life, what about my hobbies, my paintings my ambtions??[/shake]
+leave beatrice
+join edward left
+edward: AMBITION! YOU WAN"T TO TALK ABOUT AMBITION? WHAT ABOUT MINE?
+edward: I THREW IT ALL AWAY FOR YOU! I WAS TIED DOWN TO PROTECT YOU TO SERVE YOU TO KEEP YOU SAFE!
+leave edward
+join main_player left
+main_player: ehm guys lets calm down and be civil about this
+leave main_player
+Beatrict and Edward look at you [color=red]furiously[/color]
+do Utility.start_fight("couple_fight")

@@ -1,0 +1,22 @@
+join edward left
+edward: <You are not here to steal my wife are you?/I am curious to as what is out there>
+leave edward
+[end_timeline]
+label infer
+join edward left
+edward: I'm still not sure about splitting up
+leave edward
+- Hand over travel guide | [if Inventory.has_item("travel_guide") == true]
+	do Inventory.remove("travel_guide")
+	You hand edward the travel guide and you see his eyes light up
+	join edward left
+	edward: Hmm I think I made my decision about my relationship with Beatrice
+	if {COUPLE.GUY.HANDED_END_UNLOCK_ITEM} == true:
+		edward: Beatrice, I think its time we split up
+		leave edward
+		join beatrice left
+		beatrice: I agree, I will move on to greater things
+		leave beatrice
+		do DialogicFlags.set_is_happy_ending("COUPLE_GIRL", true)
+		do DialogicFlags.set_is_happy_ending("COUPLE_GUY", true)
+[end_timeline]

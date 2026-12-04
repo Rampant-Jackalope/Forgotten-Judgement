@@ -3,6 +3,16 @@ class_name ScreenFader
 
 static var _is_transitioning = false
 
+static var _post_transition_callbacks: Array[Callable] = []
+
+static func register_after_transition_callback(callable: Callable) -> void:
+	_post_transition_callbacks.push_back(callable)
+
+static func _do_callbacks() -> void:
+	for callback in _post_transition_callbacks:
+		callback.call()
+	_post_transition_callbacks.clear()
+
 ##For moving npcs around with a marker as destination, alongside a screen transition.
 static func transition_npc(npc: Node3D, destination: Vector3) -> void:
 	#A guard to prevent multiple transitions at once, which would probably cause issues...
@@ -20,6 +30,7 @@ static func transition_npc(npc: Node3D, destination: Vector3) -> void:
 	await EffectScreen.fade_out(0.5)
 	player.dialogue_unlock()
 	_is_transitioning = false
+	_do_callbacks()
 
 static func transition_player(destination: Vector3, look_direction: Vector3) -> void:
 	if _is_transitioning:
@@ -41,3 +52,4 @@ static func transition_player(destination: Vector3, look_direction: Vector3) -> 
 
 	player.dialogue_locked = false
 	_is_transitioning = false
+	_do_callbacks()

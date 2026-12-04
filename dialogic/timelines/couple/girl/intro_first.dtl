@@ -1,0 +1,19 @@
+do DialogicFlags.set_talked("COUPLE_GIRL", true)
+join beatrice left
+beatrice: How [shake=1]annoying[/shake] of you to barge into our room.
+leave beatrice
+join main_player center
+main_player: [b]Wow[/b], [pause=0.5]calm down. What did [b]I[/b] do to you?
+leave main_player
+join beatrice left
+beatrice: ...[pause=0.5]I'm sorry. You're right and I should not have snapped at you. It's just[pause=1]...[pause=1] I am really annoyed at the moment.
+leave beatrice
+join main_player center
+main_player: [i]Oh?[/i] Did something happen?
+leave main_player
+join beatrice left
+beatrice: I got into a fight with that [b]moron[/b] over there. Maybe you can help me resolve this issue.
+beatrice: [b]He[/b] always knew what to do.
+leave beatrice
+main_player: ...[pause=1]I will see what I can do.
+leave main_player

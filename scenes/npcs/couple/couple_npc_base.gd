@@ -1,0 +1,41 @@
+@tool
+@abstract
+extends ScaffoldedNpc
+
+var _self: DialogicFlags.Npc
+
+func _ready() -> void:
+	assert(_self != null, "child has not assigned `_self` value")
+	WorldManager.instance.world_changed.connect(_on_world_changed)
+
+func _on_world_changed(in_2d: bool) -> void:
+	if in_2d: return
+
+	if Dialogic.VAR.COUPLE.ENDED && DialogicFlags.has_won_fight(DialogicFlags.Npc.COUPLE_GIRL):
+		await Util.get_player().run_locked_dialogue("couple/post_fight")
+
+# runtime check to avoid timing issues
+@abstract func _get_timeline_prefix() -> String
+# runtime check to avoid timing issues
+@abstract func _partner() -> DialogicFlags.Npc
+
+func _has_route_been_selected() -> bool:
+	return Dialogic.VAR.COUPLE.INFER_ROUTE || Dialogic.VAR.COUPLE.DIRECT_ROUTE || Dialogic.VAR.COUPLE.LIE_ROUTE
+
+# TODO: refactor this into DialogicFlags function instead
+# GOOD_ENDING && BAD_ENDING && ENDING_TYPE_CHECKING
+# I'm not inlining it because it will be a function later on anyway and the comment in the middle of the function would be annoying
+func _has_an_ending_been_reached() -> bool:
+	return Dialogic.VAR.COUPLE.ENDED || DialogicFlags.has_reached_happy_ending(_self)
+
+func _on_interaction(interactor: Interactor) -> void:
+	if !DialogicFlags.has_talked_to(_self):
+		if DialogicFlags.has_talked_to(_partner()):
+			interactor.player.run_locked_dialogue(_get_timeline_prefix() + "intro_second")
+		else:
+			interactor.player.run_locked_dialogue(_get_timeline_prefix() + "intro_first")
+
+	if Dialogic.VAR.COUPLE.INFER_ROUTE && !_has_an_ending_been_reached():
+		await interactor.player.run_locked_dialogue(_get_timeline_prefix() + "idle", "infer")
+	else:
+		await interactor.player.run_locked_dialogue(_get_timeline_prefix() + "idle")

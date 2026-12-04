@@ -1,0 +1,208 @@
+[gd_scene format=3 uid="uid://c5tn8f3c0qoer"]
+
+[ext_resource type="Script" uid="uid://ccfkx3rwyag7" path="res://scenes/fights/couple/couple_fight.gd" id="1_sj57s"]
+[ext_resource type="Texture2D" uid="uid://bgrcj6sfirwlr" path="res://assets/combat/couple/background.png" id="2_cn42i"]
+[ext_resource type="Script" uid="uid://pehdx3t13aap" path="res://scripts/combat/attack/DropItemAttack.gd" id="2_nwf84"]
+[ext_resource type="PackedScene" uid="uid://dtw6swrpfrg3x" path="res://scenes/fights/overworker/falling_stapler.tscn" id="2_wwu1u"]
+[ext_resource type="PackedScene" uid="uid://e2mcw2ier03v" path="res://scenes/fights/introduction_fight/poison_drop.tscn" id="3_nwf84"]
+[ext_resource type="PackedScene" uid="uid://ssoj8xu5iorp" path="res://scenes/fights/singer/falling_hat.tscn" id="4_6tj6v"]
+[ext_resource type="Texture2D" uid="uid://nqxav8ujtkdu" path="res://assets/npc-billboards/couple/Beatrice_idle.png" id="5_g4kug"]
+[ext_resource type="Texture2D" uid="uid://dmghuc6f5yq33" path="res://assets/npc-billboards/couple/Edward_angry.png" id="6_ad304"]
+[ext_resource type="Script" uid="uid://c4wgug1cjgt2b" path="res://scripts/combat/Health.gd" id="6_jvtek"]
+[ext_resource type="PackedScene" uid="uid://caucfym3vffpc" path="res://scenes/ui/stats/healthbar.tscn" id="7_kfl35"]
+[ext_resource type="PackedScene" uid="uid://cg84nkjveypkf" path="res://scenes/player/2d/player2d.tscn" id="10_heq4i"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xecjp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}],
+"loop": 1,
+"name": &"ciggy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}],
+"loop": 1,
+"name": &"snot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g4kug")
+}],
+"loop": 1,
+"name": &"stapler",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cn42i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ad304")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ad304")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ad304")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ad304")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="World" type="Node2D" unique_id=2023541201 node_paths=PackedStringArray("couple_health")]
+script = ExtResource("1_sj57s")
+initial_attack_delay = 0.25
+survival_time_seconds = 20.0
+couple_health = NodePath("NPCs/Health")
+min_attack_interval = 0.5
+max_attack_interval = 2.0
+
+[node name="MichaelHatDropAttack" type="Node2D" parent="." unique_id=203959459 node_paths=PackedStringArray("animator")]
+script = ExtResource("2_nwf84")
+scene = ExtResource("4_6tj6v")
+animator = NodePath("../NPCs/Beatrice")
+animation_name = &"ciggy"
+trigger_frame = 2
+
+[node name="OverworkerStaplerAttack" type="Node2D" parent="." unique_id=1145718204 node_paths=PackedStringArray("animator")]
+script = ExtResource("2_nwf84")
+scene = ExtResource("2_wwu1u")
+animator = NodePath("../NPCs/Beatrice")
+animation_name = &"stapler"
+trigger_frame = 2
+
+[node name="RatDropPoison" type="Node2D" parent="." unique_id=861102695 node_paths=PackedStringArray("animator")]
+script = ExtResource("2_nwf84")
+scene = ExtResource("3_nwf84")
+animator = NodePath("../NPCs/Beatrice")
+animation_name = &"snot"
+trigger_frame = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2129020474]
+layer = -1
+
+[node name="Label" type="RichTextLabel" parent="CanvasLayer" unique_id=801854756]
+visible = false
+z_index = 100
+custom_minimum_size = Vector2(500, 20)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "[color=red] THIS IS A PLACEHOLDER FIGHT PLEASE WAIT [/color]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OverworkerFightBackground" type="TextureRect" parent="CanvasLayer" unique_id=489841130]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_cn42i")
+expand_mode = 1
+stretch_mode = 6
+metadata/_edit_use_anchors_ = true
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1488245177]
+
+[node name="Health" type="Node" parent="NPCs" unique_id=1274381542]
+script = ExtResource("6_jvtek")
+max_health = 100
+metadata/_custom_type_script = "uid://c4wgug1cjgt2b"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="NPCs" unique_id=768933520]
+
+[node name="Healthbar" parent="NPCs/CanvasLayer" unique_id=1386320540 node_paths=PackedStringArray("health") instance=ExtResource("7_kfl35")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -254.0
+offset_top = 20.0
+offset_right = -254.0
+offset_bottom = 20.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+health = NodePath("../../Health")
+normal_color = Color(0.20165655, 0.00037007735, 0.32843593, 1)
+subtitle_text = "Boss Health"
+label_placement = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Beatrice" type="AnimatedSprite2D" parent="NPCs" unique_id=1037248583]
+position = Vector2(1655, 582)
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_xecjp")
+animation = &"stapler"
+autoplay = "default"
+
+[node name="Edward" type="AnimatedSprite2D" parent="NPCs" unique_id=1417432344]
+position = Vector2(324, 554)
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_cn42i")
+autoplay = "default"
+
+[node name="Player2D" parent="." unique_id=1303601657 instance=ExtResource("10_heq4i")]
