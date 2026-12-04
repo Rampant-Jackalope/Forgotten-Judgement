@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dxfwnogo10lw7"]
 
 [ext_resource type="Script" uid="uid://c51o75vmfghe4" path="res://scenes/ui/main_menu/user_interface.gd" id="1_i7dvk"]
-[ext_resource type="VideoStream" uid="uid://bk4swagfai82g" path="res://assets/introscreen/mainmenu-screen-concept1.ogv" id="2_s3fax"]
+[ext_resource type="VideoStream" uid="uid://c47cqx6ow07il" path="res://assets/introscreen/FJ_main_menu_video_version2.ogv" id="2_wt15o"]
 [ext_resource type="AudioStream" uid="uid://bll4hl68sy287" path="res://assets/menuscreen_features/MenuScroll.mp3" id="3_r3lf1"]
 [ext_resource type="FontFile" uid="uid://bmstmuk0h33yw" path="res://assets/fonts/Ananias.otf" id="3_s3fax"]
 [ext_resource type="AudioStream" uid="uid://dyw3aicylxcct" path="res://assets/menuscreen_features/MenuCancel.mp3" id="4_hsgek"]
@@ -77,7 +77,7 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
-stream = ExtResource("2_s3fax")
+stream = ExtResource("2_wt15o")
 autoplay = true
 expand = true
 loop = true
