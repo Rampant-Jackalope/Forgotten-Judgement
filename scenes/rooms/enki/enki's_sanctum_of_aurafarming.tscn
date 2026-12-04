@@ -29,28 +29,47 @@ data = PackedVector3Array(0, 0, 4, -10, 3.5, 4, -10, 0, 4, 0, 0, 4, 0, 3.5, 4, -
 
 [node name="Enki\'s_sanctum_of_aurafarming" unique_id=456819841 instance=ExtResource("1_536ta")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="ceiling" parent_id_path=PackedInt32Array(317684322) index="0" unique_id=1059109024]
+[node name="StaticBody3D" type="StaticBody3D" parent="ceiling" parent_id_path=PackedInt32Array(1660149464) index="0" unique_id=1059109024]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ceiling/StaticBody3D" index="0" unique_id=1377503346]
 shape = SubResource("ConcavePolygonShape3D_u6fw4")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="decrative_tappestry" parent_id_path=PackedInt32Array(294680761) index="0" unique_id=1370313041]
+[node name="chandelier" parent="." index="1" unique_id=1665746171]
+layers = 2
+
+[node name="StaticBody3D" type="StaticBody3D" parent="decrative_tappestry" parent_id_path=PackedInt32Array(308261143) index="0" unique_id=1370313041]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="decrative_tappestry/StaticBody3D" index="0" unique_id=390702343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.649, 1.9, 0)
 shape = SubResource("BoxShape3D_seols")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Floor" parent_id_path=PackedInt32Array(1600318228) index="0" unique_id=2006345312]
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" parent_id_path=PackedInt32Array(187807062) index="0" unique_id=2006345312]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" index="0" unique_id=1494518636]
 shape = SubResource("ConcavePolygonShape3D_3vta2")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorLining" parent_id_path=PackedInt32Array(248528940) index="0" unique_id=183793321]
+[node name="StaticBody3D" type="StaticBody3D" parent="FloorLining" parent_id_path=PackedInt32Array(481864971) index="0" unique_id=183793321]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FloorLining/StaticBody3D" index="0" unique_id=417495397]
 shape = SubResource("ConcavePolygonShape3D_25wx4")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="pillars" parent_id_path=PackedInt32Array(87048158) index="0" unique_id=862922269]
+[node name="lamp" parent="." index="5" unique_id=1790420360]
+layers = 2
+
+[node name="OmniLight3D" type="OmniLight3D" parent="lamp" index="0" unique_id=2035701033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.854, 3.8605247, 0)
+light_color = Color(1, 1, 0.83, 1)
+light_energy = 1.264
+light_cull_mask = 4294967293
+shadow_enabled = true
+shadow_caster_mask = 4294967293
+distance_fade_enabled = true
+distance_fade_begin = 10.0
+distance_fade_length = 0.0
+omni_range = 9.958149
+omni_attenuation = 1.4
+
+[node name="StaticBody3D" type="StaticBody3D" parent="pillars" parent_id_path=PackedInt32Array(1177991866) index="0" unique_id=862922269]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="pillars/StaticBody3D" index="0" unique_id=20888390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.954954, 2.9523017, -2.8791597)
@@ -68,17 +87,17 @@ shape = SubResource("CylinderShape3D_seols")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6382568, 2.952, 2.879)
 shape = SubResource("CylinderShape3D_seols")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="table" parent_id_path=PackedInt32Array(2085205781) index="0" unique_id=431896641]
+[node name="StaticBody3D" type="StaticBody3D" parent="table" parent_id_path=PackedInt32Array(1300413768) index="0" unique_id=431896641]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="table/StaticBody3D" index="0" unique_id=501432247]
 shape = SubResource("ConcavePolygonShape3D_smtjy")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Wallbutcurvy" parent_id_path=PackedInt32Array(1137814325) index="0" unique_id=1996605975]
+[node name="StaticBody3D" type="StaticBody3D" parent="Wallbutcurvy" parent_id_path=PackedInt32Array(1236934964) index="0" unique_id=1996605975]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wallbutcurvy/StaticBody3D" index="0" unique_id=481003758]
 shape = SubResource("ConcavePolygonShape3D_vwi2n")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Walls" parent_id_path=PackedInt32Array(2050677537) index="0" unique_id=1167009192]
+[node name="StaticBody3D" type="StaticBody3D" parent="Walls" parent_id_path=PackedInt32Array(142220056) index="0" unique_id=1167009192]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/StaticBody3D" index="0" unique_id=1509356348]
 shape = SubResource("ConcavePolygonShape3D_bthvn")
