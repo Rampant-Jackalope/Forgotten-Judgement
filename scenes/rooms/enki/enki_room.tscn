@@ -129,6 +129,7 @@ shape = SubResource("BoxShape3D_seols")
 [node name="ReflectionProbe" type="ReflectionProbe" parent="." unique_id=1121869206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9137726, 3.2552862, 0)
 size = Vector3(16.06128, 8.580263, 10.158752)
+origin_offset = Vector3(1, -1, 0)
 ambient_mode = 2
 ambient_color = Color(0.1728327, 0.17283267, 0.17283267, 1)
 
