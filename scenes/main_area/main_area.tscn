@@ -353,7 +353,7 @@ transform = Transform3D(0.4970601, 0, -0.86771613, 0, 1, 0, 0.86771613, 0, 0.497
 script = ExtResource("18_1nckv")
 mesh = NodePath("ShortLiquorBottle")
 
-[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=1285661267]
+[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=94952441]
 material_overlay = SubResource("ShaderMaterial_bc6i3")
 
 [node name="Interactable" type="Area3D" parent="Interactables/lethebottle" unique_id=491090495 node_paths=PackedStringArray("look_target")]

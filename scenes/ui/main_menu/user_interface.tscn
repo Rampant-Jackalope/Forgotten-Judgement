@@ -9,28 +9,6 @@
 [ext_resource type="AudioStream" uid="uid://h5cyxtd1vb6h" path="res://assets/menuscreen_features/SelectConfirm.mp3" id="6_q287o"]
 [ext_resource type="AudioStream" uid="uid://csto3fwcc32ag" path="res://assets/menuscreen_features/MainMenuMusic.mp3" id="7_hsgek"]
 
-[sub_resource type="FontFile" id="FontFile_gi4ia"]
-subpixel_positioning = 0
-msdf_pixel_range = 14
-msdf_size = 128
-cache/0/variation_coordinates = {}
-cache/0/face_index = 0
-cache/0/embolden = 0.0
-cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
-cache/0/spacing_top = 0
-cache/0/spacing_bottom = 0
-cache/0/spacing_space = 0
-cache/0/spacing_glyph = 0
-cache/0/baseline_offset = 0.0
-cache/0/16/0/ascent = 0.0
-cache/0/16/0/descent = 0.0
-cache/0/16/0/underline_position = 0.0
-cache/0/16/0/underline_thickness = 0.0
-cache/0/16/0/scale = 1.0
-
-[sub_resource type="Theme" id="Theme_246eg"]
-default_font = SubResource("FontFile_gi4ia")
-
 [sub_resource type="Theme" id="Theme_2g6bq"]
 default_font = ExtResource("3_s3fax")
 
@@ -43,7 +21,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_246eg")
 script = ExtResource("1_i7dvk")
 main_buttons = NodePath("MainMenu/MarginContainer/MainButtons")
 start_button = NodePath("MainMenu/MarginContainer/MainButtons/StartButton")
