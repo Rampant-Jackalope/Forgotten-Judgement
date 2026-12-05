@@ -6,6 +6,7 @@ func _ready() -> void:
 		WorldManager.instance.world_changed.connect(_on_world_changed)
 
 func _on_world_changed(in_2d: bool) -> void:
+	if in_2d or WorldManager.previous_2d_world != "overworker_fight": return
 	if in_2d and WorldManager.previous_2d_world == "overworker_fight":
 		WorldManager.previous_2d_world = ""
 		return
