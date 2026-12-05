@@ -1,0 +1,48 @@
+join enki left
+enki: Ah! A wandering soul has crept into my eternal domain! Do you wish to ogle my boundless treasure?
+leave enki
+- Question treasure
+	join main_player left
+	main_player: Why is your treasure just a bunch of metal ingots and such?
+	leave main_player
+	enki: Well, I-! Have you no discerning taste or sense of worth!? This is a cornucopia! My prize! My eternal glory!
+	leave enki
+	join main_player left
+	main_player: Looks more like an antique shop to me.
+	do DialogicFlags.set_feels("ENKI", "ANGRY")
+	do PlayerStats.add_apathy()
+	leave main_player
+	join enki left
+	enki: You WOULD think that, wouldn’t you!? Get out of my sight you scoundrelous pauper!
+	leave enki
+	join main_player left
+	main_player: Oh, so you can get back to standing around in your glorified storage locker?
+	leave main_player
+	join enki left
+	enki: That’s it! I’ll teach you never to speak to me like that!
+	leave enki
+	do WorldManager.set_world_to_2d("enki_fight")
+- Question "eternal domain"
+	join main_player left
+	main_player: Err- well your treasure is nice but what was that about your “eternal domain”?
+	leave main_player
+	join enki left
+	enki: Isn’t it obvious? This is heaven! I had it in my will that I was to be buried with my treasures. That way I may bask in its glory for eternity!
+	leave enki
+	join main_player left
+	main_player: This must all mean a lot to you, huh? You don’t ever think there’s more to life? Or un-life as the case may be.
+	leave main_player
+	join enki left
+	enki: Well I um- hm. Now you mention it there was ONE thing worth a great deal to me but um… Well, it’s nothing. Nothing compared to my riches!
+	leave enki
+	join main_player left
+	main_player: Are you sure?
+	leave main_player
+	join enki left
+	enki: Well, it’s embarrassing, but when I was little my mother got me this one… trinket shall we say? It’s long gone by now of course; I wasn’t buried with it, but…
+	leave enki
+	join main_player left
+	main_player: Say no more. I’ll find it and bring it to you.
+	do PlayerStats.add_empathy()
+	leave main_player
+do DialogicFlags.set_talked_to(DialogicFlags.Npc.ENKI, true)

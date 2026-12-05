@@ -1,5 +1,5 @@
 @tool
-extends ScaffoldedNpc 
+extends ScaffoldedNpc
 
 func _ready() -> void:
 	if WorldManager.instance:
@@ -11,7 +11,7 @@ func _on_world_changed(in_2d: bool) -> void:
 	await get_tree().process_frame
 	if DialogicFlags.has_won_fight(DialogicFlags.Npc.OVERWORKER):
 		Util.get_player().run_locked_dialogue("overworker/post_fight_win")
-	else: 
+	else:
 		Util.get_player().run_locked_dialogue("overworker/post_fight_loss")
 	
 func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void:

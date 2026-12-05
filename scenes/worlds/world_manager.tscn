@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bn0f3xw3pqjbi" path="res://scenes/fights/overworker/overworker_fight.tscn" id="3_wkitm"]
 [ext_resource type="PackedScene" uid="uid://cchxdo7x5w8ob" path="res://scenes/fights/introduction_fight/rat_introduction_fight.tscn" id="4_crjy8"]
 [ext_resource type="PackedScene" uid="uid://c5tn8f3c0qoer" path="res://scenes/fights/couple/couple_fight.tscn" id="5_27y51"]
+[ext_resource type="PackedScene" uid="uid://btyoov2u1jqgx" path="res://scenes/fights/enki/enki_fight.tscn" id="5_27y51"]
 [ext_resource type="PackedScene" uid="uid://cvvl42y4mgaaq" path="res://scenes/ui/pause/pause_menu.tscn" id="5_wkitm"]
 
 [node name="WorldManager" type="Node" unique_id=678106708 node_paths=PackedStringArray("world_3d")]
@@ -13,6 +14,7 @@ script = ExtResource("1_7ihvj")
 world_3d = NodePath("World3D")
 worlds_2d = Dictionary[String, PackedScene]({
 "couple_fight": ExtResource("5_27y51"),
+"enki_fight": ExtResource("5_27y51"),
 "overworker_fight": ExtResource("3_wkitm"),
 "rat_fight": ExtResource("4_crjy8"),
 "singer_fight": ExtResource("3_3nnpc")

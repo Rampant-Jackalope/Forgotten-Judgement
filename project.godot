@@ -40,6 +40,8 @@ directories/dch_directory={
 "bartender": "res://dialogic/characters/bartender.dch",
 "beatrice": "res://dialogic/characters/beatrice.dch",
 "edward": "res://dialogic/characters/edward.dch",
+"bb": "res://dialogic/characters/bb.dch",
+"enki": "res://dialogic/characters/enki.dch",
 "main_player": "res://dialogic/characters/main_player.dch",
 "overworker": "res://dialogic/characters/overworker.dch",
 "rat": "res://dialogic/characters/rat.dch",
@@ -61,6 +63,9 @@ directories/dtl_directory={
 "couple/guy/lie_route": "res://dialogic/timelines/couple/guy/lie_route.dtl",
 "couple/infer_route": "res://dialogic/timelines/couple/infer_route.dtl",
 "couple/post_fight": "res://dialogic/timelines/couple/post_fight.dtl",
+"enki/intro": "res://dialogic/timelines/enki/intro.dtl",
+"enki/main": "res://dialogic/timelines/enki/main.dtl",
+"enki/warnings": "res://dialogic/timelines/enki/warnings.dtl",
 "misc-popups": "res://dialogic/timelines/misc-popups.dtl",
 "overworker/dump_lore": "res://dialogic/timelines/overworker/dump_lore.dtl",
 "overworker/gaining_happy_ending": "res://dialogic/timelines/overworker/gaining_happy_ending.dtl",
@@ -101,7 +106,9 @@ variables={
 "LIE_ROUTE": false,
 "SPLITTING_UP": false
 },
-"ENKI": {},
+"ENKI": {
+"TOUCH_COUNT": 0
+},
 "GLOBAL": {
 "APATHY": 0,
 "BARTENDER_STATE": "",
@@ -263,6 +270,7 @@ move_right={
 
 3d_physics/layer_1="collision"
 3d_physics/layer_2="interaction"
+3d_physics/layer_3="Player"
 2d_physics/layer_7="Fight opponent Hitbox"
 
 [physics]

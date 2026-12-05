@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dholpp4cvpoeg" path="res://scenes/main_area/exit_doors.gd" id="3_hmils"]
 [ext_resource type="PackedScene" uid="uid://i8r1xowofjce" path="res://scenes/rooms/singer/singer_room.tscn" id="3_q0nb6"]
 [ext_resource type="PackedScene" uid="uid://hkjkwn1k3y4f" path="res://scenes/rooms/Couple/couple_room.tscn" id="4_oklbc"]
+[ext_resource type="PackedScene" uid="uid://p5yd7nllsjb3" path="res://scenes/rooms/enki/enki_room.tscn" id="4_5qyee"]
 [ext_resource type="PackedScene" uid="uid://02q2ligg823" path="res://scenes/interactables/open_close_door.tscn" id="5_aks2q"]
 [ext_resource type="PackedScene" uid="uid://c57wi3vh6c2m1" path="res://scenes/interactables/side_dependant_callback_door.tscn" id="7_1nckv"]
 [ext_resource type="Script" uid="uid://cpfvjpn4c0gfh" path="res://scripts/PlayerMarker.gd" id="9_2wd05"]
@@ -23,6 +24,7 @@
 [ext_resource type="Script" uid="uid://deghednn86ll0" path="res://scenes/main_area/backstage_door.gd" id="19_bc6i3"]
 [ext_resource type="Script" uid="uid://1xntpv3jgnfb" path="res://scenes/main_area/auditorium_doors.gd" id="20_2vh6m"]
 [ext_resource type="VideoStream" uid="uid://816tp72fqkbw" path="res://assets/animations/dance-moves.ogv" id="21_bc6i3"]
+[ext_resource type="PackedScene" uid="uid://bs225kfwq28ue" path="res://scenes/items/Trinket.tscn" id="23_oklbc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seols"]
 shading_mode = 0
@@ -205,11 +207,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.254303, 0, 0)
 [node name="SingerRoom" parent="Rooms" unique_id=423231224 instance=ExtResource("3_q0nb6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.745575, 0, 78.35421)
 
-[node name="Enki" parent="Rooms" unique_id=2008712447 instance=ExtResource("1_fikje")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.303696, 0, 73.94203)
-room_color = Color(1, 1, 0.38431373, 1)
-exit_teleport_target = &"Enki_Outside"
-entrance_teleport_target_id = &"Enki_Inside"
+[node name="EnkiRoom" parent="Rooms" unique_id=1366107037 instance=ExtResource("4_5qyee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.563387, 3.8146973e-06, 85.17454)
 
 [node name="CoupleRoom" parent="Rooms" unique_id=1790509280 instance=ExtResource("4_oklbc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.28803, 0, 29.42532)
@@ -254,7 +253,7 @@ identifier = &"Couple_Outside"
 look_direction = Vector3(-1, 0, 0)
 metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
 
-[node name="PlayerMarker" type="Marker3D" parent="PlayerMarkers" unique_id=1178516773]
+[node name="Enki_Outside" type="Marker3D" parent="PlayerMarkers" unique_id=1178516773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5116818, 3.9, 18.399942)
 script = ExtResource("9_2wd05")
 identifier = &"Enki_Outside"
@@ -279,6 +278,9 @@ transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -4.1742554, 0, 12)
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -4.1742554, 0, 13)
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1805313374]
+
+[node name="Trinket" parent="Interactables" unique_id=67441525 instance=ExtResource("23_oklbc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.739727, 0.31002074, 26.374088)
 
 [node name="ToiletDoor" parent="Interactables" unique_id=607662324 instance=ExtResource("5_aks2q")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.532651, 0, 2.2477696)
