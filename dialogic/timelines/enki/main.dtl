@@ -12,7 +12,7 @@ enki: <Ah. Glad you're here./Back so soon?>
 	leave main_player
 	join enki left
 	enki: What the-[pause=0.3] YES![pause=0.4] But how is this possible?
-	enki: I was never buried with it, so how can it be here?[pause=0.7]Unless…[pause=0.4] Is this place not eternity?[pause=0.5] Is it true what you say,[pause=0.2] that there is more to un-life?
+	enki: I was never buried with it, so how can it be here?[pause=0.7] Unless…[pause=0.4] Is this place not eternity?[pause=0.5] Is it true what you say,[pause=0.2] that there is more to un-life?
 	do PlayerStats.add_empathy()
 	do DialogicFlags.set_is_happy_ending("ENKI", true)
 - Leave
