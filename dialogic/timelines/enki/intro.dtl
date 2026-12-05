@@ -45,4 +45,4 @@ leave enki
 	main_player: Say no more. I’ll find it and bring it to you.
 	do PlayerStats.add_empathy()
 	leave main_player
-set {ENKI.TALKED_TO} = true
+do DialogicFlags.set_talked_to(DialogicFlags.Npc.ENKI, true)

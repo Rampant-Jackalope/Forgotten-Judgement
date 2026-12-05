@@ -1,4 +1,4 @@
-if {ENKI.TALKED_TO} == false:
+if DialogicFlags.has_talked_to(DialogicFlags.Npc.ENKI) == false:
 	jump enki/intro/
 	[end_timeline]
 

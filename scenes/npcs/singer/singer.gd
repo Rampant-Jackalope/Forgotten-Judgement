@@ -1,5 +1,5 @@
 @tool
-extends ScaffoldedNpc 
+extends ScaffoldedNpc
 
 func _ready() -> void:
 	WorldManager.instance.world_changed.connect(_on_world_change)
