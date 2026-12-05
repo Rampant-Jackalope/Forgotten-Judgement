@@ -1,5 +1,7 @@
 extends Node3D
 
+@onready var interactables = Util.get_descendants_depthfirst(self, func(v): return v is Interactable) as Array[Interactable]
+
 @onready var coffee_machine: MeshInstance3D = $Coffee_machine2/Coffee_machine
 @onready var water_cooler: MeshInstance3D = $Water_cooler2/Water_cooler
 
@@ -11,8 +13,15 @@ extends Node3D
 @onready var printer: MeshInstance3D = $Printer2/Printer
 @onready var keyboard: MeshInstance3D = $ShittyKeyboard2/ShittyKeyboard
 
+func _ready() -> void:
+	Dialogic.timeline_ended.connect(update_enabled)
+	update_enabled()
+
+func update_enabled():
+	if DialogicFlags.has_reached_happy_ending(DialogicFlags.Npc.OVERWORKER): for interactable in interactables:
+		interactable.enabled = false
+
 func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void:
-	if DialogicFlags.has_reached_happy_ending(DialogicFlags.Npc.OVERWORKER): return
 	Dialogic.VAR.OVERWORKER.TOUCH_COUNT += 1
 	var warnings = Dialogic.VAR.OVERWORKER.TOUCH_COUNT
 	if DialogicFlags.has_fought(DialogicFlags.Npc.OVERWORKER) || warnings >= 3:
