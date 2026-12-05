@@ -1,4 +1,4 @@
-join singer leftmost
+join singer left
 singer: Are you a [i]fan[/i] of mine, sugar?
 leave singer
 - Never heard of you
@@ -7,14 +7,14 @@ leave singer
 	singer: Well, I'll be damned. An honest one.
 	singer: Most people would pretend they've heard of me.[pause=0.5] Saves 'em the embarrassment,[pause=0.5] I suppose.
 - Yes (lie)
-	join singer leftmost
+	join singer left
 	singer: Then surely you can name five of my songs.[pause=0.5] Go on, [rainbow=0.5]sugar[/rainbow]. [pause=0.5] I'm listening.
 	leave singer
 	- Act like a jerk
 		do PlayerStats.add_apathy()
 		do DialogicFlags.set_feels("SINGER", "ANGRY")
 		main_player: Uh... you know, the one with the music? And that other one?
-		join singer leftmost
+		join singer left
 		singer: Sweetheart, I've heard better lies from a broken jukebox.
 		main_player: Come on, does it really matter?
 		singer: You know what? I think we're done here.
@@ -22,7 +22,7 @@ leave singer
 		leave singer
 	- Apologise for lying
 		main_player: Alright, you got me.[pause=0.5] I've never actually heard your music.[pause=0.5] [i]Sorry[/i].
-		join singer leftmost
+		join singer left
 		singer: Well,[pause=0.5] look at that. Someone with the courage to admit when they're full of it.
 		when_event: She shakes her head.
 		main_player: I didn't mean to offend you.

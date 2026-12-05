@@ -1,6 +1,7 @@
 class_name Interactable
 extends Area3D
 
+@export var enabled: bool = true
 @export var look_target: Node3D ## Node3D that the player looks at when interacting
 const INTERACTOR_LAYER := 1 << 2
 
@@ -57,7 +58,7 @@ class InteractQueue:
 func _enter_tree() -> void:
 	self.area_entered.connect(
 		func(_area: Area3D) -> void:
-			Interactable.interaction_queue.push(self),
+			if enabled: Interactable.interaction_queue.push(self),
 	)
 	self.area_exited.connect(
 		func(_area: Area3D) -> void:
@@ -84,9 +85,10 @@ func _exit_tree() -> void:
 # boilerplate functions to throw into _process() or wherever, when an item needs custom _process() behavior
 
 func _should_be_highlighted() -> bool:
-	return not Interactable.highlight_suppressed and Interactable.interaction_queue.is_priority(self)
+	return enabled and not Interactable.highlight_suppressed and Interactable.interaction_queue.is_priority(self)
 
 func process_interaction() -> void:
+	if not enabled: return
 	if not Input.is_action_just_pressed("interact"): return
 	if not Interactable.interaction_queue.is_priority(self): return
 	if !_should_be_highlighted(): return

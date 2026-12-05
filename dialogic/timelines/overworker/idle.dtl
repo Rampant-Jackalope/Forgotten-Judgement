@@ -4,7 +4,7 @@ overworker: <Go away[pause=0.4], I'm busy[pause=0.6]./You can stay[pause=0.5] if
 leave overworker
 if {OVERWORKER.UNLOCKED_TALK} == true:
 	- Actually, never mind.
-	- You never told me what's really going on.
+	- You never told me what's really going on. [if DialogicFlags.reached_happy_ending("OVERWORKER") != true] [else=hide]
 		jump overworker/dump_lore/
 [end_timeline]
 label annoyed

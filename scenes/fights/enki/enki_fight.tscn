@@ -10,10 +10,10 @@
 [ext_resource type="Script" uid="uid://in1tag4vt7uf" path="res://scripts/Sprite2DAnchor.gd" id="7_8px47"]
 [ext_resource type="Script" uid="uid://dja725fdmnl25" path="res://scripts/combat/attack/PunchAttack.gd" id="9_fpkjb"]
 [ext_resource type="AudioStream" uid="uid://l7vatlkf11cx" path="res://assets/sounds/OOF.mp3" id="9_lfram"]
-[ext_resource type="PackedScene" uid="uid://ewwgtfmh4xes" path="res://scenes/fights/overworker/punching_fist.tscn" id="11_lfram"]
-[ext_resource type="Script" uid="uid://pehdx3t13aap" path="res://scripts/combat/attack/DropItemAttack.gd" id="12_c52m2"]
+[ext_resource type="PackedScene" uid="uid://ck51rdt6u5ulp" path="res://scenes/fights/enki/CopperBarThrow.tscn" id="11_ene1w"]
 [ext_resource type="AudioStream" uid="uid://dfbxra0pqpkwk" path="res://assets/sounds/strongpunch.mp3" id="12_lfram"]
-[ext_resource type="PackedScene" uid="uid://dtw6swrpfrg3x" path="res://scenes/fights/overworker/falling_stapler.tscn" id="14_lfram"]
+[ext_resource type="Script" uid="uid://ds4x2nvb7aj2x" path="res://scripts/combat/attack/HomingBurstAttack.gd" id="13_ivvbd"]
+[ext_resource type="PackedScene" uid="uid://cqac43mm4vh2s" path="res://scenes/fights/enki/ArrowBurst.tscn" id="14_60tma"]
 [ext_resource type="PackedScene" uid="uid://cg84nkjveypkf" path="res://scenes/player/2d/player2d.tscn" id="14_qkqcx"]
 [ext_resource type="AudioStream" uid="uid://bojpaa361lxrn" path="res://assets/combat/enki/EnkiBattle_Intro.ogg" id="16_ivvbd"]
 [ext_resource type="AudioStream" uid="uid://b18tif0bv6mc3" path="res://assets/combat/enki/EnkiBattle_Loop.ogg" id="17_60tma"]
@@ -24,38 +24,38 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("3_ene1w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_q0dkp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_q0dkp")
+}],
+"loop": 0,
+"name": &"arrow_shoot",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ene1w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_p7oqb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_p7oqb")
+}],
+"loop": 0,
+"name": &"bar_throw",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ene1w")
 }],
 "loop": 1,
 "name": &"default",
 "speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_ene1w")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_q0dkp")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_q0dkp")
-}],
-"loop": 0,
-"name": &"drop_stapler",
-"speed": 2.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_ene1w")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_p7oqb")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_p7oqb")
-}],
-"loop": 0,
-"name": &"punch",
-"speed": 2.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_seols"]
@@ -63,8 +63,8 @@ size = Vector2(34.30794, 46.75325)
 
 [node name="World" type="Node2D" unique_id=2023541201 node_paths=PackedStringArray("hurt_audio_player")]
 script = ExtResource("1_lfram")
-min_attack_interval = 1.0
-max_attack_interval = 1.5
+min_attack_interval = 1.2
+max_attack_interval = 2.0
 hurt_audio_player = NodePath("Enki/HurtAudioPlayer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2129020474]
@@ -85,7 +85,7 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(911, 566)
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_seols")
-animation = &"punch"
+animation = &"arrow_shoot"
 autoplay = "default"
 
 [node name="Health" type="Node" parent="Enki" unique_id=174806862]
@@ -134,30 +134,46 @@ shape = SubResource("RectangleShape2D_seols")
 stream = ExtResource("9_lfram")
 bus = &"SFX"
 
-[node name="OverworkerPunchAttack" type="Node2D" parent="." unique_id=2065515817 node_paths=PackedStringArray("animator", "anchor", "audio_player")]
+[node name="EnkiCopperBarThrow" type="Node2D" parent="." unique_id=2065515817 node_paths=PackedStringArray("animator", "anchor", "audio_player")]
 script = ExtResource("9_fpkjb")
-scene = ExtResource("11_lfram")
+scene = ExtResource("11_ene1w")
 attack_positions = Array[Vector2]([Vector2(0.25, 0.5), Vector2(0.75, 0.5)])
 animator = NodePath("../Enki")
-animation_name = &"punch"
+animation_name = &"bar_throw"
 trigger_frame = 2
 anchor = NodePath("../Enki/Sprite2DAnchor")
 audio_player = NodePath("PunchSound")
 metadata/_custom_type_script = "uid://dja725fdmnl25"
 
-[node name="PunchSound" type="AudioStreamPlayer2D" parent="OverworkerPunchAttack" unique_id=1657204850]
+[node name="PunchSound" type="AudioStreamPlayer2D" parent="EnkiCopperBarThrow" unique_id=1657204850]
 scale = Vector2(0.1, 0.1)
 stream = ExtResource("12_lfram")
 bus = &"SFX"
 
-[node name="OverworkerStaplerAttack" type="Node2D" parent="." unique_id=539482328 node_paths=PackedStringArray("animator")]
-script = ExtResource("12_c52m2")
-scene = ExtResource("14_lfram")
+[node name="HomingArrow" type="Node2D" parent="." unique_id=420728125 node_paths=PackedStringArray("animator", "origin", "waypoints", "target")]
+script = ExtResource("13_ivvbd")
+scene = ExtResource("14_60tma")
 animator = NodePath("../Enki")
-animation_name = &"drop_stapler"
+animation_name = &"arrow_shoot"
 trigger_frame = 2
+waypoint_mode = 1
+origin = NodePath("origin")
+waypoints = [NodePath("waypoint1"), NodePath("waypoint2")]
+target = NodePath("../Player2D/Body")
+
+[node name="waypoint1" type="Marker2D" parent="HomingArrow" unique_id=2124841399]
+position = Vector2(308, 205)
+
+[node name="origin" type="Marker2D" parent="HomingArrow" unique_id=1951024769]
+position = Vector2(913, 566)
+
+[node name="waypoint2" type="Marker2D" parent="HomingArrow" unique_id=797103704]
+position = Vector2(1612, 205)
 
 [node name="Player2D" parent="." unique_id=1303601657 instance=ExtResource("14_qkqcx")]
+
+[node name="Stamina" parent="Player2D" index="3" unique_id=1909390544]
+regen_cooldown = 0.25
 
 [node name="MusicIntro" type="AudioStreamPlayer" parent="." unique_id=1340617994 node_paths=PackedStringArray("start_next")]
 stream = ExtResource("16_ivvbd")
@@ -173,3 +189,5 @@ bus = &"Music"
 
 [connection signal="became_empty" from="Enki/Health" to="." method="_on_enki_died"]
 [connection signal="changed" from="Enki/Health" to="." method="_on_enki_health_changed"]
+
+[editable path="Player2D"]

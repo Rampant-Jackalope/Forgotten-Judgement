@@ -2,7 +2,7 @@ do DialogicFlags.set_talked("COUPLE_GUY", true)
 join edward left
 edward (Angry): [shake=1]WHAT DO YOU WANT[/shake]
 leave edward
-join main_player center
+join main_player left
 main_player: [b]Wow[/b], [pause=0.5]back off big guy. What did [b]I[/b] do to you?
 leave main_player
 Edward lets out a heavy sigh.
@@ -10,7 +10,7 @@ join edward (Idle) left
 edward (Idle): I am sorry...[pause=1] I let my emotions get the better of me.
 edward: [b]MY LOVER[/b] and I got into a [i]little[/i] argument.
 leave edward
-join main_player center
+join main_player left
 main_player: Based on that reaction I don't think it was that small of an argument.
 leave main_player
 join edward left
@@ -18,6 +18,6 @@ edward (Idle): I know I was very rude to you. But could you please try and help 
 edward (Idle): I don't want to talk to her directly right now. Could you tell her that I do not appreciate her attitude?
 edward: She should not be talking to [shake=0.5]her lover[/shake] in such a way.
 leave edward
-join main_player center
+join main_player left
 main_player: ...[pause=1]Fine.[pause=1] I will see what I can do.
 leave main_player

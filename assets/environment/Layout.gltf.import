@@ -65,6 +65,15 @@ _subresources={
 "PATH:MasterChair_004": {
 "generate/physics": true
 },
+"PATH:Planter1": {
+"generate/physics": true
+},
+"PATH:Planter2": {
+"generate/physics": true
+},
+"PATH:Planter3": {
+"generate/physics": true
+},
 "PATH:PodiumStairs": {
 "generate/physics": true
 },

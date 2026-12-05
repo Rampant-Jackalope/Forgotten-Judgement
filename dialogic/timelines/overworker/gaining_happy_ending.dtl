@@ -2,7 +2,7 @@ join overworker left
 overworker: I spent so much time worrying about work that I forgot about everything else.
 leave overworker
 main_player: And what are you going to do now?
-join overworker center
+join overworker left
 overworker: I think it's time to put the work aside. Maybe visit my family... Maybe find something I actually enjoy doing.
 leave overworker
 main_player: Sounds like a good start.
@@ -12,5 +12,5 @@ leave overworker
 overworker: Listen kid, [pause] i got this Vinyl as a gift from my wife, but it's not really my thing. [pause] It might be useful to you here in the mansion.
 main_player: Thank you so much Richard, [pause=0.5] go be with your family now.
 overworker: No thank you for helping me ascend. [pause=0.5] Good luck with the other residents.
-do DialogicFlags.set_happy_ending()
+do DialogicFlags.set_is_happy_ending("OVERWORKER", true)
 do Inventory.grant_item("vinyl")

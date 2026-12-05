@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bcsgcae4j74g"]
 
-[ext_resource type="Texture2D" uid="uid://blr2l7cj02ugm" path="res://assets/npc-billboards/introduction_rat/rat_poison.png" id="1_xe0cf"]
+[ext_resource type="Texture2D" uid="uid://c7tf62wich81p" path="res://assets/items/Trinket.png" id="1_xe0cf"]
 [ext_resource type="Script" uid="uid://dnklen65k5hx0" path="res://scripts/items_data.gd" id="2_k1whj"]
 
 [resource]

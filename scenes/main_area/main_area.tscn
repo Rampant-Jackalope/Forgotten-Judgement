@@ -178,8 +178,8 @@ ambient_mode = 2
 ambient_color = Color(0.1, 0.1, 0.1, 1)
 
 [node name="RoomsReflectionProbe" type="ReflectionProbe" parent="Lighting/Reflection" unique_id=510994978]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2561092, 5.506189, 13.49725)
-size = Vector3(12.527517, 5.6893845, 29.037907)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.138721, 5.598491, 13.49725)
+size = Vector3(12.762294, 5.873989, 29.037907)
 interior = true
 ambient_mode = 2
 ambient_color = Color(0.1, 0.1, 0.1, 1)
@@ -377,7 +377,7 @@ transform = Transform3D(0.4970601, 0, -0.86771613, 0, 1, 0, 0.86771613, 0, 0.497
 script = ExtResource("18_1nckv")
 mesh = NodePath("ShortLiquorBottle")
 
-[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=492821350]
+[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=127445757]
 material_overlay = SubResource("ShaderMaterial_bc6i3")
 
 [node name="Interactable" type="Area3D" parent="Interactables/lethebottle" unique_id=491090495 node_paths=PackedStringArray("look_target")]

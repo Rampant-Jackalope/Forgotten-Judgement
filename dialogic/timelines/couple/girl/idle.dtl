@@ -1,5 +1,5 @@
 join beatrice left
-beatrice: <You are not my hustband, [pause=0.5] so what do you want/It will take a long time to trust you like I trust edward>
+beatrice: <You are not my husband,[pause=0.5] so what do you want/It will take a long time to trust you like I trust edward>
 leave beatrice
 [end_timeline]
 label infer

@@ -1,16 +1,25 @@
 extends Node3D
 
+@onready var interactables = Util.get_descendants_depthfirst(self, func(v): return v is Interactable) as Array[Interactable]
+
 @onready var coffee_machine: MeshInstance3D = $Coffee_machine2/Coffee_machine
 @onready var water_cooler: MeshInstance3D = $Water_cooler2/Water_cooler
 
 # Desk items need to be highlighted at the same time
-@onready var desk: MeshInstance3D = $Cube2/Cube
 @onready var floppy: MeshInstance3D = $FloppyDisk2/FloppyDisk
 @onready var puter: MeshInstance3D = $Macintosh2/Macintosh
 @onready var mouse: MeshInstance3D = $Mouse2/Mouse
 @onready var mouse_cable: MeshInstance3D = $MouseCable2/MouseCable
 @onready var printer: MeshInstance3D = $Printer2/Printer
 @onready var keyboard: MeshInstance3D = $ShittyKeyboard2/ShittyKeyboard
+
+func _ready() -> void:
+	Dialogic.timeline_ended.connect(update_enabled)
+	update_enabled()
+
+func update_enabled():
+	if DialogicFlags.has_reached_happy_ending(DialogicFlags.Npc.OVERWORKER): for interactable in interactables:
+		interactable.enabled = false
 
 func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void:
 	Dialogic.VAR.OVERWORKER.TOUCH_COUNT += 1
@@ -38,7 +47,6 @@ func coffee_machine_highlight_off():
 	coffee_machine.set_instance_shader_parameter("enabled", false)
 
 func desk_highlight_on():
-	desk.set_instance_shader_parameter("enabled", true)
 	floppy.set_instance_shader_parameter("enabled", true)
 	puter.set_instance_shader_parameter("enabled", true)
 	mouse.set_instance_shader_parameter("enabled", true)
@@ -47,7 +55,6 @@ func desk_highlight_on():
 	keyboard.set_instance_shader_parameter("enabled", true)
 
 func desk_highlight_off():
-	desk.set_instance_shader_parameter("enabled", false)
 	floppy.set_instance_shader_parameter("enabled", false)
 	puter.set_instance_shader_parameter("enabled", false)
 	mouse.set_instance_shader_parameter("enabled", false)
