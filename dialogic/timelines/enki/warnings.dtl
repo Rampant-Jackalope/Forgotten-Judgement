@@ -22,4 +22,5 @@ label three
 join enki left
 enki: Thief!![pause=0.5] Guards, get him!
 leave enki
+do WorldManager.set_world_to_2d("enki_fight")
 [end_timeline]
