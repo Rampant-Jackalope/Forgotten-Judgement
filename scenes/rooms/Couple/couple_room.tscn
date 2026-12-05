@@ -5,7 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://xauhy31ki4gg" path="res://scenes/interactables/callback_door.tscn" id="2_wniyq"]
 [ext_resource type="Script" uid="uid://cpfvjpn4c0gfh" path="res://scripts/PlayerMarker.gd" id="4_0tcd5"]
 [ext_resource type="PackedScene" uid="uid://b1nh3uev14gm8" path="res://assets/environment/Couple/CandleFire.gltf" id="5_0tcd5"]
+[ext_resource type="Script" uid="uid://dljy6uvplwk5g" path="res://scenes/rooms/Couple/candle_movement.gd" id="6_1u6yk"]
 [ext_resource type="PackedScene" uid="uid://btfa5w3bcmsgq" path="res://assets/environment/Couple/FirePlaceFire.gltf" id="6_ov34x"]
+[ext_resource type="Script" uid="uid://c446i53p63wu6" path="res://scenes/rooms/Couple/fire_movement.gd" id="8_328dx"]
 
 [sub_resource type="Curve" id="Curve_ov34x"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.65555555, 0.63043475), -1.3043476, -1.3043476, 0, 0, Vector2(0.9416666, 0.11956525), -2.145863, -2.145863, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -61,10 +63,12 @@ metadata/_custom_type_script = "uid://cpfvjpn4c0gfh"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4496765, 1.7568054, 4.9843445)
 size = Vector3(23.98407, 5.430603, 12.05011)
 
-[node name="Fire" type="Node" parent="." unique_id=797377083]
+[node name="Fire" type="Node3D" parent="." unique_id=198198535]
 
-[node name="DeskCandle" parent="Fire" unique_id=396535479 instance=ExtResource("5_0tcd5")]
+[node name="DeskCandle" parent="Fire" unique_id=396535479 node_paths=PackedStringArray("candle_light") instance=ExtResource("5_0tcd5")]
 transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 8.072895, 1.2679485, 4.7687798)
+script = ExtResource("6_1u6yk")
+candle_light = NodePath("OmniLight3D")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Fire/DeskCandle" unique_id=2111114810]
 transform = Transform3D(16.666668, 0, 0, 0, 16.666668, 0, 0, 0, 16.666668, 0, 0.47779655, 0)
@@ -72,16 +76,21 @@ light_color = Color(1, 0.70980394, 0.41960785, 1)
 light_energy = 0.4
 omni_attenuation = 1.5
 
-[node name="TableCandle" parent="Fire" unique_id=537163647 instance=ExtResource("5_0tcd5")]
+[node name="TableCandle" parent="Fire" unique_id=537163647 node_paths=PackedStringArray("candle_light") instance=ExtResource("5_0tcd5")]
 transform = Transform3D(-2.6226832e-09, 0, 0.06, 0, 0.06, 0, -0.06, 0, -2.6226832e-09, -7.0232987, 1.3491753, 4.3111014)
+script = ExtResource("6_1u6yk")
+candle_light = NodePath("OmniLight3D")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Fire/TableCandle" unique_id=731687339]
 light_color = Color(1, 0.70980394, 0.41960785, 1)
 light_energy = 0.4
 omni_attenuation = 1.5
 
-[node name="FirePlaceFire" parent="Fire" unique_id=1766198374 instance=ExtResource("6_ov34x")]
+[node name="FirePlaceFire" parent="Fire" unique_id=1766198374 node_paths=PackedStringArray("flames", "fire_light") instance=ExtResource("6_ov34x")]
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0.088, 0.27344733, 9.729)
+script = ExtResource("8_328dx")
+flames = [NodePath("FlameLeft"), NodePath("FlameCenter"), NodePath("FlameRight")]
+fire_light = NodePath("OmniLight3D")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Fire/FirePlaceFire" unique_id=253883198]
 light_color = Color(1, 0.5882353, 0.24705882, 1)
@@ -97,6 +106,4 @@ draw_pass_1 = SubResource("PrismMesh_1u6yk")
 
 [connection signal="interacted" from="callback_door" to="." method="_on_callback_door_interacted"]
 
-[editable path="Fire/DeskCandle"]
-[editable path="Fire/TableCandle"]
 [editable path="Fire/FirePlaceFire"]
