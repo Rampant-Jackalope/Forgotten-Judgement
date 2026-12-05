@@ -38,9 +38,9 @@ Utility="*uid://dqm8qa50h7h6i"
 
 directories/dch_directory={
 "bartender": "res://dialogic/characters/bartender.dch",
+"bb": "res://dialogic/characters/bb.dch",
 "beatrice": "res://dialogic/characters/beatrice.dch",
 "edward": "res://dialogic/characters/edward.dch",
-"bb": "res://dialogic/characters/bb.dch",
 "enki": "res://dialogic/characters/enki.dch",
 "main_player": "res://dialogic/characters/main_player.dch",
 "overworker": "res://dialogic/characters/overworker.dch",

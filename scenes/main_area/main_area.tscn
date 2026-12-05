@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://2sd0o1svj76a"]
 
 [ext_resource type="PackedScene" uid="uid://3a5hixcngubi" path="res://assets/environment/Layout.gltf" id="1_81n4i"]
-[ext_resource type="PackedScene" uid="uid://bvb56ju26y0rt" path="res://scenes/rooms/PlaceholderRoom.tscn" id="1_fikje"]
 [ext_resource type="PackedScene" uid="uid://bwna8f5x58t1x" path="res://scenes/rooms/overworker/overworker_room.tscn" id="2_hmils"]
 [ext_resource type="PackedScene" uid="uid://xauhy31ki4gg" path="res://scenes/interactables/callback_door.tscn" id="3_aks2q"]
 [ext_resource type="Script" uid="uid://dholpp4cvpoeg" path="res://scenes/main_area/exit_doors.gd" id="3_hmils"]
 [ext_resource type="PackedScene" uid="uid://i8r1xowofjce" path="res://scenes/rooms/singer/singer_room.tscn" id="3_q0nb6"]
-[ext_resource type="PackedScene" uid="uid://hkjkwn1k3y4f" path="res://scenes/rooms/Couple/couple_room.tscn" id="4_oklbc"]
 [ext_resource type="PackedScene" uid="uid://p5yd7nllsjb3" path="res://scenes/rooms/enki/enki_room.tscn" id="4_5qyee"]
+[ext_resource type="PackedScene" uid="uid://hkjkwn1k3y4f" path="res://scenes/rooms/Couple/couple_room.tscn" id="4_oklbc"]
 [ext_resource type="PackedScene" uid="uid://02q2ligg823" path="res://scenes/interactables/open_close_door.tscn" id="5_aks2q"]
 [ext_resource type="PackedScene" uid="uid://c57wi3vh6c2m1" path="res://scenes/interactables/side_dependant_callback_door.tscn" id="7_1nckv"]
 [ext_resource type="Script" uid="uid://cpfvjpn4c0gfh" path="res://scripts/PlayerMarker.gd" id="9_2wd05"]
@@ -378,7 +377,7 @@ transform = Transform3D(0.4970601, 0, -0.86771613, 0, 1, 0, 0.86771613, 0, 0.497
 script = ExtResource("18_1nckv")
 mesh = NodePath("ShortLiquorBottle")
 
-[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=94952441]
+[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=492821350]
 material_overlay = SubResource("ShaderMaterial_bc6i3")
 
 [node name="Interactable" type="Area3D" parent="Interactables/lethebottle" unique_id=491090495 node_paths=PackedStringArray("look_target")]
