@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://btyoov2u1jqgx"]
 
 [ext_resource type="Script" uid="uid://y43ef1dqlol7" path="res://scenes/fights/enki/enki_fight.gd" id="1_lfram"]
-[ext_resource type="Texture2D" uid="uid://caewau86dji17" path="res://assets/combat/enki/enki_fight_background.png" id="2_2gpjm"]
+[ext_resource type="Texture2D" uid="uid://bfr26f8o5tc6r" path="res://assets/combat/enki/enki_fight_background.png" id="2_2gpjm"]
 [ext_resource type="Texture2D" uid="uid://bipovkkai4o5h" path="res://assets/npc-billboards/enki/Enki_idle.png" id="3_ene1w"]
 [ext_resource type="Texture2D" uid="uid://djt1n114qsoe4" path="res://assets/npc-billboards/overworker/Overworker_high_stance.png" id="4_q0dkp"]
 [ext_resource type="Script" uid="uid://c4wgug1cjgt2b" path="res://scripts/combat/Health.gd" id="5_62ms7"]
@@ -15,6 +15,9 @@
 [ext_resource type="AudioStream" uid="uid://dfbxra0pqpkwk" path="res://assets/sounds/strongpunch.mp3" id="12_lfram"]
 [ext_resource type="PackedScene" uid="uid://dtw6swrpfrg3x" path="res://scenes/fights/overworker/falling_stapler.tscn" id="14_lfram"]
 [ext_resource type="PackedScene" uid="uid://cg84nkjveypkf" path="res://scenes/player/2d/player2d.tscn" id="14_qkqcx"]
+[ext_resource type="AudioStream" uid="uid://bojpaa361lxrn" path="res://assets/combat/enki/EnkiBattle_Intro.ogg" id="16_ivvbd"]
+[ext_resource type="AudioStream" uid="uid://b18tif0bv6mc3" path="res://assets/combat/enki/EnkiBattle_Loop.ogg" id="17_60tma"]
+[ext_resource type="Script" uid="uid://cnkj5xd17r7mw" path="res://scripts/music_chainer.gd" id="17_xx30r"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_seols"]
 animations = [{
@@ -155,6 +158,18 @@ animation_name = &"drop_stapler"
 trigger_frame = 2
 
 [node name="Player2D" parent="." unique_id=1303601657 instance=ExtResource("14_qkqcx")]
+
+[node name="MusicIntro" type="AudioStreamPlayer" parent="." unique_id=1340617994 node_paths=PackedStringArray("start_next")]
+stream = ExtResource("16_ivvbd")
+autoplay = true
+bus = &"Music"
+playback_type = 1
+script = ExtResource("17_xx30r")
+start_next = NodePath("../MusicLoop")
+
+[node name="MusicLoop" type="AudioStreamPlayer" parent="." unique_id=1696663418]
+stream = ExtResource("17_60tma")
+bus = &"Music"
 
 [connection signal="became_empty" from="Enki/Health" to="." method="_on_enki_died"]
 [connection signal="changed" from="Enki/Health" to="." method="_on_enki_health_changed"]

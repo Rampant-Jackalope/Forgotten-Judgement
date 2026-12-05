@@ -11,6 +11,8 @@
 [ext_resource type="Shader" uid="uid://5ewx8mb5hngu" path="res://shaders/interactable_highlight.gdshader" id="7_xdwfs"]
 [ext_resource type="Script" uid="uid://f2gpkkmmd74h" path="res://scripts/Interactable.gd" id="7_yfse2"]
 [ext_resource type="PackedScene" uid="uid://d1pr7t0cl0iul" path="res://assets/environment/Enki/Treasure2.gltf" id="8_yfse2"]
+[ext_resource type="AudioStream" uid="uid://dq8g4a68cmu3" path="res://assets/environment/Enki/EnkiRoom.ogg" id="12_xdwfs"]
+[ext_resource type="Script" uid="uid://ekxr7qjrc5js" path="res://scripts/area_music.gd" id="13_ynwul"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h5xga"]
 render_priority = 0
@@ -36,6 +38,9 @@ radius = 0.83154297
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_seols"]
 size = Vector3(3.3000183, 1.6491089, 1.7539063)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r3odp"]
+size = Vector3(14.234604, 6.7891846, 8.290161)
 
 [node name="EnkiRoom" type="Node3D" unique_id=1366107037]
 script = ExtResource("1_6tok2")
@@ -133,6 +138,21 @@ origin_offset = Vector3(1, -1, 0)
 interior = true
 ambient_mode = 2
 ambient_color = Color(0.1728327, 0.17283267, 0.17283267, 1)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1384054982]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Music" type="AudioStreamPlayer" parent="Area3D" unique_id=1864504387 node_paths=PackedStringArray("area")]
+process_mode = 3
+stream = ExtResource("12_xdwfs")
+bus = &"Music"
+script = ExtResource("13_ynwul")
+area = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2135754342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.869, 3.18, 0)
+shape = SubResource("BoxShape3D_r3odp")
 
 [connection signal="interacted" from="ExitDoor" to="." method="_on_exit_door_interacted"]
 [connection signal="highlight_off" from="Treasures/BrazierLeft/Interactable" to="Treasures/BrazierLeft" method="_highlight_off"]
