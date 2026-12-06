@@ -4,7 +4,6 @@ extends Node3D
 @onready var water_cooler: MeshInstance3D = $Water_cooler2/Water_cooler
 
 # Desk items need to be highlighted at the same time
-@onready var desk: MeshInstance3D = $Cube2/Cube
 @onready var floppy: MeshInstance3D = $FloppyDisk2/FloppyDisk
 @onready var puter: MeshInstance3D = $Macintosh2/Macintosh
 @onready var mouse: MeshInstance3D = $Mouse2/Mouse
@@ -38,7 +37,6 @@ func coffee_machine_highlight_off():
 	coffee_machine.set_instance_shader_parameter("enabled", false)
 
 func desk_highlight_on():
-	desk.set_instance_shader_parameter("enabled", true)
 	floppy.set_instance_shader_parameter("enabled", true)
 	puter.set_instance_shader_parameter("enabled", true)
 	mouse.set_instance_shader_parameter("enabled", true)
@@ -47,7 +45,6 @@ func desk_highlight_on():
 	keyboard.set_instance_shader_parameter("enabled", true)
 
 func desk_highlight_off():
-	desk.set_instance_shader_parameter("enabled", false)
 	floppy.set_instance_shader_parameter("enabled", false)
 	puter.set_instance_shader_parameter("enabled", false)
 	mouse.set_instance_shader_parameter("enabled", false)
