@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1itmdgn2d2xg"
-path.s3tc="res://.godot/imported/travel_guide.png-9c41f34b46e6cd81b1e5a72b3df10226.s3tc.ctex"
+uid="uid://c3thdb28uugvg"
+path.s3tc="res://.godot/imported/Book_Highlighted.png-f1eec2f33ffaeeb268f89bfcb195f69f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/items/travel_guide.png"
-dest_files=["res://.godot/imported/travel_guide.png-9c41f34b46e6cd81b1e5a72b3df10226.s3tc.ctex"]
+source_file="res://assets/items/Book_Highlighted.png"
+dest_files=["res://.godot/imported/Book_Highlighted.png-f1eec2f33ffaeeb268f89bfcb195f69f.s3tc.ctex"]
 
 [params]
 
