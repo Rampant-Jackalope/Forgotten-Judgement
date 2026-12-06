@@ -10,6 +10,7 @@ signal world_changed(in_2d: bool)
 
 # recreating singleton pattern bc managing configuration with scene editor is better than keeping path strings up to date in code
 static var instance: WorldManager
+static var previous_2d_world: String
 
 var _mouse_mode_3d: Input.MouseMode = Input.MOUSE_MODE_CAPTURED
 var _in_2d := false
@@ -44,6 +45,7 @@ static func set_world_to_3d() -> void:
 
 static func set_world_to_2d(identifier: String) -> void:
 	var local_instance := WorldManager.instance
+	previous_2d_world = identifier
 	assert(local_instance != null, "WorldManager has not been initialized")
 	assert(local_instance.worlds_2d.has(identifier), "Could not find '%s' 2d world" % identifier)
 

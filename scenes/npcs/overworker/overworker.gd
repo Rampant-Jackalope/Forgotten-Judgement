@@ -6,7 +6,11 @@ func _ready() -> void:
 		WorldManager.instance.world_changed.connect(_on_world_changed)
 
 func _on_world_changed(in_2d: bool) -> void:
-	if in_2d || !DialogicFlags.has_fought(DialogicFlags.Npc.OVERWORKER): return
+	if in_2d and WorldManager.previous_2d_world == "overworker_fight":
+		WorldManager.previous_2d_world = ""
+		return
+
+	if !DialogicFlags.has_fought(DialogicFlags.Npc.OVERWORKER): return
 
 	await get_tree().process_frame
 	if DialogicFlags.has_won_fight(DialogicFlags.Npc.OVERWORKER):
