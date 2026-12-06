@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ckobwu80ihx0p" path="res://scenes/worlds/world_manager.gd" id="1_7ihvj"]
 [ext_resource type="PackedScene" uid="uid://enfbunf4a3i6" path="res://scenes/worlds/world_3d.tscn" id="2_g0w7o"]
+[ext_resource type="PackedScene" uid="uid://c5tn8f3c0qoer" path="res://scenes/fights/couple/couple_fight.tscn" id="2_r4e1i"]
 [ext_resource type="PackedScene" uid="uid://ditqs5s16ngi6" path="res://scenes/fights/singer/singer.tscn" id="3_3nnpc"]
 [ext_resource type="PackedScene" uid="uid://bn0f3xw3pqjbi" path="res://scenes/fights/overworker/overworker_fight.tscn" id="3_wkitm"]
 [ext_resource type="PackedScene" uid="uid://cchxdo7x5w8ob" path="res://scenes/fights/introduction_fight/rat_introduction_fight.tscn" id="4_crjy8"]
-[ext_resource type="PackedScene" uid="uid://c5tn8f3c0qoer" path="res://scenes/fights/couple/couple_fight.tscn" id="5_27y51"]
 [ext_resource type="PackedScene" uid="uid://btyoov2u1jqgx" path="res://scenes/fights/enki/enki_fight.tscn" id="5_27y51"]
 [ext_resource type="PackedScene" uid="uid://cvvl42y4mgaaq" path="res://scenes/ui/pause/pause_menu.tscn" id="5_wkitm"]
 
@@ -13,7 +13,7 @@
 script = ExtResource("1_7ihvj")
 world_3d = NodePath("World3D")
 worlds_2d = Dictionary[String, PackedScene]({
-"couple_fight": ExtResource("5_27y51"),
+"couple_fight": ExtResource("2_r4e1i"),
 "enki_fight": ExtResource("5_27y51"),
 "overworker_fight": ExtResource("3_wkitm"),
 "rat_fight": ExtResource("4_crjy8"),

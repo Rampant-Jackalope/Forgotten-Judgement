@@ -6,8 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://bvyi6x1q7qx3b" path="res://scenes/npcs/singer/singer.tscn" id="5_mm762"]
 [ext_resource type="PackedScene" uid="uid://bwt5padmgwh35" path="res://scenes/npcs/overworker/overworker.tscn" id="6_gsnu6"]
 [ext_resource type="PackedScene" uid="uid://br5vww1hv62jp" path="res://scenes/npcs/bartender/bartender.tscn" id="6_qfnet"]
-[ext_resource type="Script" uid="uid://c0rju7t5tj8d4" path="res://scripts/NpcMarker.gd" id="7_i8noq"]
 [ext_resource type="PackedScene" uid="uid://hvv85erfsgdx" path="res://scenes/npcs/couple/beatrice/beatrice.tscn" id="7_gsnu6"]
+[ext_resource type="Script" uid="uid://c0rju7t5tj8d4" path="res://scripts/NpcMarker.gd" id="7_i8noq"]
 [ext_resource type="PackedScene" uid="uid://bq2dvrnlu2j0m" path="res://scenes/ui/hud/hud.tscn" id="7_i7141"]
 [ext_resource type="Script" uid="uid://c7jo2ec6j6inl" path="res://scenes/introduction_warning.gd" id="8_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://dl05ibvvydu8k" path="res://scenes/npcs/couple/edward/edward.tscn" id="8_fjrd7"]
@@ -42,7 +42,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.872955, 0.875, 0)
 
 [node name="Bartender" parent="Npc" unique_id=158156477 instance=ExtResource("6_qfnet")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.3036423, 0.9, 8.548205)
-npc_name = 0
 
 [node name="SingerOnStage" type="Marker3D" parent="Npc" unique_id=2056168606]
 script = ExtResource("7_i8noq")
