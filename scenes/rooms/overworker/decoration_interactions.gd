@@ -12,6 +12,7 @@ extends Node3D
 @onready var keyboard: MeshInstance3D = $ShittyKeyboard2/ShittyKeyboard
 
 func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void:
+	if DialogicFlags.has_reached_happy_ending(DialogicFlags.Npc.OVERWORKER): return
 	Dialogic.VAR.OVERWORKER.TOUCH_COUNT += 1
 	var warnings = Dialogic.VAR.OVERWORKER.TOUCH_COUNT
 	if DialogicFlags.has_fought(DialogicFlags.Npc.OVERWORKER) || warnings >= 3:
