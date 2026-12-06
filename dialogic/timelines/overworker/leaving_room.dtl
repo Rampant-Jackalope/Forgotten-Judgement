@@ -2,7 +2,7 @@ label leaving_overworker_room
 join overworker left
 overworker: Leaving already?
 leave overworker
-join main_player center
+join main_player left
 main_player: Yeah. I don't want to disturb you.
 leave main_player
 join overworker left

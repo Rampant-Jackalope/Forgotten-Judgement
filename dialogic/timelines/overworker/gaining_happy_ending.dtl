@@ -2,7 +2,7 @@ join overworker left
 overworker: I spent so much time worrying about work that I forgot about everything else.
 leave overworker
 main_player: And what are you going to do now?
-join overworker center
+join overworker left
 overworker: I think it's time to put the work aside. Maybe visit my family... Maybe find something I actually enjoy doing.
 leave overworker
 main_player: Sounds like a good start.

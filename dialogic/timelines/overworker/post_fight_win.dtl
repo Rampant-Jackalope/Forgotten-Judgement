@@ -4,20 +4,20 @@ overworker: [pause=0.5]...Fine.[pause=0.5] You win.
 leave overworker
 label lose_fight_jump
 - Apologise
-	join main_player center
+	join main_player left
 	main_player: Sorry.[pause=0.4] I shouldn't have pushed it.
 	leave main_player
 	do DialogicFlags.feels("OVERWORKER", "SAD")
 	join overworker left
 	overworker: [pause=0.8]...No.[pause=0.5] I overreacted.[pause=0.6] It's just that this is the only thing I have.
 	leave overworker
-	join main_player center
+	join main_player left
 	main_player: What do you mean?
 	leave main_player
 	join overworker left
 	overworker: I've done this for so long that I don't know what I'd even be without it.[pause=0.8] No point,[pause=0.4] no plan.[pause=0.6] Just this.
 	leave overworker
-	join main_player center
+	join main_player left
 	main_player: That sounds exhausting.
 	leave main_player
 	[i]Richard lets out a quiet laugh.[/i][pause=0.8]
@@ -29,7 +29,7 @@ label lose_fight_jump
 	do DialogicFlags.set_is_happy_ending("OVERWORKER", true)
 	jump overworker/gaining_happy_ending/
 - Be mean
-	join main_player center
+	join main_player left
 	main_player: Maybe if you got your life together you wouldn't need to hit people with coffee cups.
 	leave main_player
 	join overworker left
