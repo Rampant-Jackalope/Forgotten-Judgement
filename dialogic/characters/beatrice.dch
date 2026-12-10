@@ -7,7 +7,7 @@
 "prefix": "",
 "sound_mood_default": "",
 "sound_moods": {},
-"style": "",
+"style": "beatrice_style",
 "suffix": ""
 },
 &"default_portrait": "Idle",
