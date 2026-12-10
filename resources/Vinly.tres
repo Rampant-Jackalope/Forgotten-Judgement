@@ -6,7 +6,5 @@
 [resource]
 script = ExtResource("1_n0gva")
 id = &"vinyl"
-item_name = "Vinyl"
-description = "A black disk containing funny waves in a physical form"
 icon = ExtResource("1_n370m")
 metadata/_custom_type_script = "uid://dnklen65k5hx0"

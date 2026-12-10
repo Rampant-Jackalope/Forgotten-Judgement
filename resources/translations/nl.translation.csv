@@ -84,5 +84,17 @@ bar_label.player_health,Speler gezondheid
 bar_label.player_stamina,Speler energie
 bar_label.opponent_health,Vijand gezondheid
 
+item.vinyl.name,Vinyl
+item.vinyl.description,Een zwarte schijf met leuke golfjes in fysieke vorm
+item.travel_guide.name,Reisgids
+item.travel_guide.description,Een reisgids van plekken om te bezoeken voor je overlijden.
+item.enki_trinket.name,Snuisterij
+item.enki_trinket.description,"Een luxe-ogende snuisterij.
+Hij is vooral van koper."
+item.bar_storage_key.name,Bar-opslag deur sleutel
+item.bar_storage_key.description,Een sleutel voor de opslagruimte van de bar
+item.backstage_key.name,Podium-sleutel
+item.backstage_key.description,Een modieuze sleutel om bij de Zangeres op het podium te komen
+
 action_hint,Druk op [{key}] om te {action}
 skip,Overslaan

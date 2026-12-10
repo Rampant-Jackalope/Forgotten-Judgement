@@ -84,5 +84,17 @@ bar_label.player_health,Player health
 bar_label.player_stamina,Player stamina
 bar_label.opponent_health,Enemy health
 
+item.vinyl.name,Vinyl
+item.vinyl.description,A black disk containing funny waves in a physical form
+item.travel_guide.name,TravelGuide
+item.travel_guide.description,A travel guide of places to visit before you die.
+item.enki_trinket.name,Trinket
+item.enki_trinket.description,"A fancy-looking trinket.
+It is mostly made of copper."
+item.bar_storage_key.name,Bar Storage Door Key
+item.bar_storage_key.description,A key to the storage area of the bar
+item.backstage_key.name,Backstage Key
+item.backstage_key.description,A fancy key to get on stage with the Singer
+
 action_hint,Press [{key}] to {action}
 skip,Skip

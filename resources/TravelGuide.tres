@@ -6,7 +6,5 @@
 [resource]
 script = ExtResource("1_xagh2")
 id = &"travel_guide"
-item_name = "TravelGuide"
-description = "A travel guide of places to visit before you die."
 icon = ExtResource("1_a8evf")
 metadata/_custom_type_script = "uid://dnklen65k5hx0"
