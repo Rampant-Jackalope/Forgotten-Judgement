@@ -84,6 +84,10 @@ directories/dtl_directory={
 }
 layout/style_directory={
 "bartender_style": "res://dialogic/styles/bartender_style.tres",
+"beatrice_style": "res://dialogic/styles/beatrice_style.tres",
+"edward_style": "res://dialogic/styles/edward_style.tres",
+"enki_style": "res://dialogic/styles/enki_style.tres",
+"main_player_style": "res://dialogic/styles/main_player_style.tres",
 "mj_ui_style": "res://dialogic/styles/singer_style.tres",
 "overworker_style": "res://dialogic/styles/overworker_style.tres",
 "when_event": "res://styles/when_event.tres"
@@ -166,7 +170,7 @@ audio/channel_defaults={
 "volume": 0.0
 }
 }
-layout/style_list=["res://dialogic/styles/bartender_style.tres", "res://dialogic/styles/overworker_style.tres", "res://dialogic/styles/singer_style.tres", "res://styles/when_event.tres"]
+layout/style_list=["res://dialogic/styles/bartender_style.tres", "res://dialogic/styles/overworker_style.tres", "res://dialogic/styles/singer_style.tres", "res://styles/when_event.tres", "res://dialogic/styles/enki_style.tres", "res://dialogic/styles/beatrice_style.tres", "res://dialogic/styles/edward_style.tres", "res://dialogic/styles/main_player_style.tres"]
 layout/default_style="res://resources/Style_test.tres"
 
 [display]
