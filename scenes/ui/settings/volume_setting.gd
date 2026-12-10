@@ -26,7 +26,7 @@ func _enter_tree() -> void:
 	assert(label)
 
 	_value = roundf(Settings.bus_volumes[bus_name] * 100.0)
-	label.text = bus_name
+	label.text = "audio_bus." + bus_name
 
 	slider.value_changed.connect(func(v): _value = v)
 	spin_box.value_changed.connect(func(v): _value = v)

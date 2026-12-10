@@ -3,3 +3,86 @@ language.self,English
 language.automatic,Automatic
 
 setting.language,Language
+setting.action_hints,Action hints
+setting.save_indicator,Save indicator
+setting.skip_button_mode,Skip button mode
+setting.skip_button_mode.toggle,Toggle
+setting.skip_button_mode.hold,Hold
+setting.skip_button_mode.single,Single
+setting.window_mode,Window mode
+setting.window_mode.windowed,Windowed
+setting.window_mode.exclusive_fullscreen,Fullscreen
+setting.window_mode.borderless_fullscreen,Borderless
+setting.resolution,Resolution
+setting.v-sync,V-sync
+setting.v-sync.disabled,Disabled
+setting.v-sync.normal,Normal
+setting.v-sync.adaptive,Adaptive
+setting.framerate_limit,Framerate limit
+setting.graphics_preset,Preset
+setting.graphics_preset.custom,Custom
+setting.graphics_preset.very_high,Ultra
+setting.graphics_preset.high,High
+setting.graphics_preset.medium,Medium
+setting.graphics_preset.low,Low
+setting.graphics_preset.very_low,Potato
+setting.shadow_quality,Shadow quality
+setting.shadow_quality.very_high,Ultra
+setting.shadow_quality.high,High
+setting.shadow_quality.medium,Medium
+setting.shadow_quality.low,Low
+setting.shadow_quality.very_low,Very low
+setting.shadow_quality.potato,Potato
+setting.anti-aliasing,Anti-aliasing
+setting.anti-aliasing.disabled,Disabled
+setting.anti-aliasing.fxaa,FXAA
+setting.anti-aliasing.smaa,SMAA
+setting.anti-aliasing.msaa2,MSAA x2
+setting.anti-aliasing.msaa4,MSAA x4
+setting.anti-aliasing.msaa8,MSAA x8
+setting.anti-aliasing.taa,TAA
+setting.sensitivity,Sensitivity
+
+settings_category.game,Game
+settings_category.video,Video
+settings_category.graphics,Graphics
+settings_category.audio,Audio
+settings_category.controls,Controls
+
+settings.group.accessability,Accessability
+settings.group.game_flow,Game flow
+settings.group.video_behaviour,Behaviour
+settings.group.frame_timing,Frame timing
+settings.group.volume,Volume
+settings.group.controls_general,General
+settings.group.controls_keys,Keys
+
+audio_bus.Master,Master
+audio_bus.Music,Music
+audio_bus.SFX,SFX
+
+action.dialogic_default_action,Dialogue next
+action.interact,Interact
+action.block,Block
+action.attack,Attack
+action.move_forward,Move forward
+action.move_backward,Move backward
+action.move_left,Move left
+action.move_right,Move right
+
+main_menu.start_game,New game
+main_menu.load_game,Load game
+main_menu.settings,Options
+main_menu.quit_game,Quit
+
+pause_menu.settings,Options
+pause_menu.save,Save
+pause_menu.quit_menu,Back to menu
+pause_menu.quit_desktop,Quit
+
+bar_label.player_health,Player health
+bar_label.player_stamina,Player stamina
+bar_label.opponent_health,Enemy health
+
+action_hint,Press [{key}] to {action}
+skip,Skip

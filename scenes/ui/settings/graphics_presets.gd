@@ -1,7 +1,7 @@
 class_name GraphicsPresetsOptionButton extends OptionButton
 
 class GraphicsSettings extends Resource:
-	@export var label: String
+	@export var label_key: String
 
 	@export var shadow_quality: Settings.ShadowQuality
 	@export var anti_aliasing: Settings.AntiAliasingMode
@@ -15,7 +15,7 @@ class GraphicsSettings extends Resource:
 		assert(shadow_quality != null)
 		assert(anti_aliasing != null)
 
-		self.label = label
+		self.label_key = label
 		self.shadow_quality = shadow_quality
 		self.anti_aliasing = anti_aliasing
 	
@@ -28,23 +28,23 @@ class GraphicsSettings extends Resource:
 		return true
 
 var presets: Array[GraphicsSettings] = [
-	GraphicsSettings.new("Potato",
+	GraphicsSettings.new("very_low",
 		Settings.ShadowQuality.POTATO,
 		Settings.AntiAliasingMode.DISABLED,
 	),
-	GraphicsSettings.new("Low",
+	GraphicsSettings.new("low",
 		Settings.ShadowQuality.LOW,
 		Settings.AntiAliasingMode.FXAA,
 	),
-	GraphicsSettings.new("Medium",
+	GraphicsSettings.new("medium",
 		Settings.ShadowQuality.MEDIUM,
 		Settings.AntiAliasingMode.SMAA,
 	),
-	GraphicsSettings.new("High",
+	GraphicsSettings.new("high",
 		Settings.ShadowQuality.HIGH,
 		Settings.AntiAliasingMode.TAA,
 	),
-	GraphicsSettings.new("Ultra",
+	GraphicsSettings.new("very_high",
 		Settings.ShadowQuality.ULTRA,
 		Settings.AntiAliasingMode.TAA,
 	),
@@ -68,8 +68,8 @@ func _enter_tree() -> void:
 
 	for i in range(presets.size()):
 		var preset = presets[i]
-		self.add_item(preset.label, i)
-	self.add_item("Custom", -1); self.set_item_disabled(-1, true)
+		self.add_item("setting.graphics_preset." + preset.label_key, i)
+	self.add_item("setting.graphics_preset.custom", -1); self.set_item_disabled(-1, true)
 
 	update_current()
 	self.item_selected.connect(_item_selected)

@@ -108,7 +108,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 health = NodePath("../../Health")
 normal_color = Color(0.20165655, 0.00037007735, 0.32843593, 1)
-subtitle_text = "Boss Health"
+subtitle_text = "bar_label.opponent_health"
 label_placement = 1
 metadata/_edit_use_anchors_ = true
 

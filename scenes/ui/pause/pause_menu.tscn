@@ -35,21 +35,21 @@ theme = SubResource("Theme_pause")
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 46
-text = "Back to main menu"
+text = "pause_menu.quit_menu"
 
 [node name="OptionsButton" type="Button" parent="Center/MainButtons" unique_id=163398230]
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 46
-text = "Options"
+text = "pause_menu.settings"
 
 [node name="SaveButton" type="Button" parent="Center/MainButtons" unique_id=1594398401]
 layout_mode = 2
 theme_override_font_sizes/font_size = 46
-text = "Save"
+text = "pause_menu.save"
 
 [node name="QuitButton" type="Button" parent="Center/MainButtons" unique_id=125066079]
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 46
-text = "Quit"
+text = "pause_menu.quit_desktop"

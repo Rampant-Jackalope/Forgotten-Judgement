@@ -28,6 +28,6 @@ func update_items() -> void:
 
 		var label = Util.find_descendant_breadthfirst(instance, func(v): return v is Label) as Label
 		if label:
-			label.text = action
+			label.text = "action." + action
 
 		container.add_child(instance)

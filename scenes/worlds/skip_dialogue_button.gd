@@ -23,7 +23,7 @@ func _ready() -> void:
 		return
 
 	hide()
-	text = "Skip"
+	text = "skip" # Translated
 	toggled.connect(_on_toggled)
 	button_down.connect(_on_button_down)
 	button_up.connect(_on_button_up)

@@ -110,7 +110,7 @@ offset_bottom = 20.0
 grow_horizontal = 2
 health = NodePath("../../Health")
 normal_color = Color(0.20165655, 0.00037007735, 0.32843593, 1)
-subtitle_text = "Boss Health"
+subtitle_text = "bar_label.opponent_health"
 label_placement = 1
 
 [node name="Sprite2DAnchor" type="Node" parent="Singer" unique_id=1105919537 node_paths=PackedStringArray("adornee")]
