@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://gfergxaa3tfq" path="res://scenes/ui/resources/theme.tres" id="1_1m5ku"]
 [ext_resource type="Script" uid="uid://dumnjb3gvyqd0" path="res://scenes/ui/settings/settings.gd" id="2_347px"]
+[ext_resource type="Script" uid="uid://djucmdahg1drr" path="res://scenes/ui/settings/language_setting.gd" id="3_h16bs"]
 [ext_resource type="Script" uid="uid://bx6rlgefgp6x3" path="res://scenes/ui/settings/window_mode_setting.gd" id="3_osa27"]
 [ext_resource type="Script" uid="uid://c5euh10sq7b4l" path="res://scenes/ui/settings/show_action_hints.gd" id="3_q16sk"]
 [ext_resource type="Script" uid="uid://cjp52krtd3aq4" path="res://scenes/ui/settings/show_save_indicator.gd" id="4_oyqcc"]
@@ -61,6 +62,33 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_type_variation = &"SettingsCategoryListVBoxContainer"
+
+[node name="Accessability" type="VBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups" unique_id=256832154]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Accessability" unique_id=1858173197]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Accessability"
+horizontal_alignment = 1
+
+[node name="Language" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Accessability" unique_id=298731785 node_paths=PackedStringArray("input")]
+layout_mode = 2
+script = ExtResource("3_h16bs")
+input = NodePath("OptionButton")
+
+[node name="Label" type="Label" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Accessability/Language" unique_id=1881693048]
+layout_mode = 2
+size_flags_vertical = 1
+text = "setting.language"
+vertical_alignment = 1
+
+[node name="Spacer" type="Container" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Accessability/Language" unique_id=396666275]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OptionButton" type="OptionButton" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Accessability/Language" unique_id=403825596]
+layout_mode = 2
 
 [node name="Flow" type="VBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups" unique_id=215154586]
 layout_mode = 2
