@@ -188,21 +188,26 @@ func save_settings():
 		if controls[action] == null: continue # For some reason the loop *does* do these
 		save_controls[action] = dictionarise_inputevent(controls[action])
 
-	var save_dict = {
-		"locale":              self.locale,
-		"show_action_hints":   self.show_action_hints,
-		"show_save_indicator": self.show_save_indicator,
-		"skip_button_mode":    self.skip_button_mode,
-		"window_mode":         self.window_mode,
-		"resolution_x":        self.resolution.x,
-		"resolution_y":        self.resolution.y,
-		"v_sync":              self.v_sync,
-		"framerate_limit":     self.framerate_limit,
-		"anti_aliasing":       self.anti_aliasing,
-		"volume":              self._bus_volumes,
-		"sensitivity":         self.sensitivity,
-		"controls":            save_controls,
-	}
+	var save_volumes: Dictionary[StringName, float] = {}
+	for bus_name in _bus_volumes.keys():
+		var volume = _bus_volumes[bus_name]
+		if volume != 1.0: save_volumes[bus_name] = volume
+
+	var save_dict = {}
+	if self.locale != self._default_locale: save_dict["locale"] = self.locale
+	if self.show_action_hints != self._default_show_action_hints: save_dict["show_action_hints"] = self.show_action_hints
+	if self.show_save_indicator != self._default_show_save_indicator: save_dict["show_save_indicator"] = self.show_save_indicator
+	if self.skip_button_mode != self._default_skip_button_mode: save_dict["skip_button_mode"] = self.skip_button_mode
+	save_dict["window_mode"] = self.window_mode
+	if self.resolution != DisplayServer.screen_get_size():
+		save_dict["resolution_x"] = self.resolution.x
+		save_dict["resolution_y"] = self.resolution.y
+	if self.v_sync != self._default_v_sync: save_dict["v_sync"] = self.v_sync
+	if self.framerate_limit != self._default_framerate_limit: save_dict["framerate_limit"] = self.framerate_limit
+	if self.anti_aliasing != self._default_anti_aliasing: save_dict["anti_aliasing"] = self.anti_aliasing
+	if not save_volumes.is_empty(): save_dict["volume"] = self._bus_volumes
+	if self.sensitivity != self._default_sensitivity: save_dict["sensitivity"] = self.sensitivity
+	if not save_controls.is_empty(): save_dict["controls"] = save_controls
 
 	var json_string = JSON.stringify(save_dict)
 	save_file.store_string(json_string)
