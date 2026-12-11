@@ -21,7 +21,7 @@ extends Node3D
 func _enter_tree() -> void:
 	if Settings.sensitivity:
 		mouse_sensitivity = deg_to_rad(Settings.sensitivity)
-		Settings.sensitivity_changed.connect(func(): mouse_sensitivity = deg_to_rad(Settings.sensitivity))
+		Settings.sensitivity_changed.connect(func(v): mouse_sensitivity = deg_to_rad(v))
 
 func _ready() -> void:
 	camera.current = true

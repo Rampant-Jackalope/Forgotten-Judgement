@@ -3,14 +3,28 @@ extends Node
 const SETTINGS_FILE_PATH: String = "user://settings.json"
 
 @export_category("Game")
-@export var locale: String = "auto":
+@export var _default_locale: String = "auto"
+var locale: String = _default_locale:
 	set(value):
 		locale = value
 		if value == "auto": value = OS.get_locale_language()
 		TranslationServer.set_locale(value)
-@export var show_action_hints: bool = true
-@export var show_save_indicator: bool = true
-@export var skip_button_mode: SkipButton.Mode = SkipButton.Mode.HOLD:
+		locale_changed.emit(locale)
+signal locale_changed(value: String)
+@export var _default_show_action_hints: bool = true
+var show_action_hints: bool = _default_show_action_hints:
+	set(value):
+		show_action_hints = value
+		show_action_hints_changed.emit(value)
+signal show_action_hints_changed(value: bool)
+@export var _default_show_save_indicator: bool = true
+var show_save_indicator: bool = _default_show_save_indicator:
+	set(value):
+		show_save_indicator = value
+		show_save_indicator_changed.emit(value)
+signal show_save_indicator_changed(value: bool)
+@export var _default_skip_button_mode: SkipButton.Mode = SkipButton.Mode.HOLD
+var skip_button_mode: SkipButton.Mode = _default_skip_button_mode:
 	set(value):
 		if value == skip_button_mode: return
 		skip_button_mode = value
@@ -38,7 +52,8 @@ enum WindowMode {WINDOWED, FULLSCREEN, BORDERLESS_FULLSCREEN}
 
 @export_group("Frame timing")
 enum VSyncMode {DISABLED, NORMAL, ADAPTIVE}
-@export var v_sync: VSyncMode = VSyncMode.ADAPTIVE:
+@export var _default_v_sync: VSyncMode = VSyncMode.ADAPTIVE
+var v_sync: VSyncMode = _default_v_sync:
 	set(value):
 		v_sync = value
 		match value:
@@ -46,14 +61,20 @@ enum VSyncMode {DISABLED, NORMAL, ADAPTIVE}
 			VSyncMode.NORMAL:   DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
 			VSyncMode.ADAPTIVE: DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ADAPTIVE)
 			_: assert(false)
-@export_range(0, 1000) var framerate_limit: int = 0:
+		v_sync_changed.emit(value)
+signal v_sync_changed(value: VSyncMode)
+@export_range(0, 1000) var _default_framerate_limit: int = 0
+var framerate_limit: int = _default_framerate_limit:
 	set(value):
 		framerate_limit = value
 		Engine.max_fps = value
+		framerate_limit_changed.emit(value)
+signal framerate_limit_changed(value: int)
 
 @export_category("Graphics")
 enum AntiAliasingMode {DISABLED, FXAA, SMAA, MSAA2, MSAA4, MSAA8, TAA}
-@export var anti_aliasing: AntiAliasingMode = AntiAliasingMode.MSAA4:
+@export var _default_anti_aliasing: AntiAliasingMode = AntiAliasingMode.MSAA4
+var anti_aliasing: AntiAliasingMode = _default_anti_aliasing:
 	set(value):
 		anti_aliasing = value
 		var viewport = get_viewport()
@@ -95,7 +116,8 @@ enum AntiAliasingMode {DISABLED, FXAA, SMAA, MSAA2, MSAA4, MSAA8, TAA}
 				viewport.use_taa         = true
 			_: assert(false)
 enum ShadowQuality {POTATO, VERY_LOW, LOW, MEDIUM, HIGH, ULTRA}
-@export var shadow_quality: ShadowQuality = ShadowQuality.LOW:
+@export var _default_shadow_quality: ShadowQuality = ShadowQuality.LOW
+var shadow_quality: ShadowQuality = _default_shadow_quality:
 	set(value):
 		shadow_quality = value
 		match value:
@@ -151,11 +173,12 @@ func _process(_delta: float) -> void:
 		_prev_window_mode = current_window_mode
 
 @export_group("Controls")
-@export var sensitivity: float = 0.14: ## Sensitivity in °/px
+@export var _default_sensitivity: float = 0.14
+var sensitivity: float = _default_sensitivity: ## Sensitivity in °/px
 	set(value):
 		sensitivity = value
-		sensitivity_changed.emit()
-signal sensitivity_changed()
+		sensitivity_changed.emit(value)
+signal sensitivity_changed(value: float)
 var controls: Dictionary[StringName, InputEvent] = {}
 
 func _ready() -> void:
@@ -179,21 +202,26 @@ func save_settings():
 		if controls[action] == null: continue # For some reason the loop *does* do these
 		save_controls[action] = dictionarise_inputevent(controls[action])
 
-	var save_dict = {
-		"locale":              self.locale,
-		"show_action_hints":   self.show_action_hints,
-		"show_save_indicator": self.show_save_indicator,
-		"skip_button_mode":    self.skip_button_mode,
-		"window_mode":         self.window_mode,
-		"resolution_x":        self.resolution.x,
-		"resolution_y":        self.resolution.y,
-		"v_sync":              self.v_sync,
-		"framerate_limit":     self.framerate_limit,
-		"anti_aliasing":       self.anti_aliasing,
-		"volume":              self._bus_volumes,
-		"sensitivity":         self.sensitivity,
-		"controls":            save_controls,
-	}
+	var save_volumes: Dictionary[StringName, float] = {}
+	for bus_name in _bus_volumes.keys():
+		var volume = _bus_volumes[bus_name]
+		if volume != 1.0: save_volumes[bus_name] = volume
+
+	var save_dict = {}
+	if self.locale != self._default_locale: save_dict["locale"] = self.locale
+	if self.show_action_hints != self._default_show_action_hints: save_dict["show_action_hints"] = self.show_action_hints
+	if self.show_save_indicator != self._default_show_save_indicator: save_dict["show_save_indicator"] = self.show_save_indicator
+	if self.skip_button_mode != self._default_skip_button_mode: save_dict["skip_button_mode"] = self.skip_button_mode
+	save_dict["window_mode"] = self.window_mode
+	if self.resolution != DisplayServer.screen_get_size():
+		save_dict["resolution_x"] = self.resolution.x
+		save_dict["resolution_y"] = self.resolution.y
+	if self.v_sync != self._default_v_sync: save_dict["v_sync"] = self.v_sync
+	if self.framerate_limit != self._default_framerate_limit: save_dict["framerate_limit"] = self.framerate_limit
+	if self.anti_aliasing != self._default_anti_aliasing: save_dict["anti_aliasing"] = self.anti_aliasing
+	if not save_volumes.is_empty(): save_dict["volume"] = self._bus_volumes
+	if self.sensitivity != self._default_sensitivity: save_dict["sensitivity"] = self.sensitivity
+	if not save_controls.is_empty(): save_dict["controls"] = save_controls
 
 	var json_string = JSON.stringify(save_dict)
 	save_file.store_string(json_string)
