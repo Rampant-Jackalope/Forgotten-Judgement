@@ -9,10 +9,20 @@ var locale: String = _default_locale:
 		locale = value
 		if value == "auto": value = OS.get_locale_language()
 		TranslationServer.set_locale(value)
+		locale_changed.emit(locale)
+signal locale_changed(value: String)
 @export var _default_show_action_hints: bool = true
-var show_action_hints: bool = _default_show_action_hints
+var show_action_hints: bool = _default_show_action_hints:
+	set(value):
+		show_action_hints = value
+		show_action_hints_changed.emit(value)
+signal show_action_hints_changed(value: bool)
 @export var _default_show_save_indicator: bool = true
-var show_save_indicator: bool = _default_show_save_indicator
+var show_save_indicator: bool = _default_show_save_indicator:
+	set(value):
+		show_save_indicator = value
+		show_save_indicator_changed.emit(value)
+signal show_save_indicator_changed(value: bool)
 @export var _default_skip_button_mode: SkipButton.Mode = SkipButton.Mode.HOLD
 var skip_button_mode: SkipButton.Mode = _default_skip_button_mode:
 	set(value):
@@ -51,11 +61,15 @@ var v_sync: VSyncMode = _default_v_sync:
 			VSyncMode.NORMAL:   DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
 			VSyncMode.ADAPTIVE: DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ADAPTIVE)
 			_: assert(false)
+		v_sync_changed.emit(value)
+signal v_sync_changed(value: VSyncMode)
 @export_range(0, 1000) var _default_framerate_limit: int = 0
 var framerate_limit: int = _default_framerate_limit:
 	set(value):
 		framerate_limit = value
 		Engine.max_fps = value
+		framerate_limit_changed.emit(value)
+signal framerate_limit_changed(value: int)
 
 @export_category("Graphics")
 enum AntiAliasingMode {DISABLED, FXAA, SMAA, MSAA2, MSAA4, MSAA8, TAA}
@@ -163,8 +177,8 @@ func _process(_delta: float) -> void:
 var sensitivity: float = _default_sensitivity: ## Sensitivity in °/px
 	set(value):
 		sensitivity = value
-		sensitivity_changed.emit()
-signal sensitivity_changed()
+		sensitivity_changed.emit(value)
+signal sensitivity_changed(value: float)
 var controls: Dictionary[StringName, InputEvent] = {}
 
 func _ready() -> void:
