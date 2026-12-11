@@ -3,14 +3,18 @@ extends Node
 const SETTINGS_FILE_PATH: String = "user://settings.json"
 
 @export_category("Game")
-@export var locale: String = "auto":
+@export var _default_locale: String = "auto"
+var locale: String = _default_locale:
 	set(value):
 		locale = value
 		if value == "auto": value = OS.get_locale_language()
 		TranslationServer.set_locale(value)
-@export var show_action_hints: bool = true
-@export var show_save_indicator: bool = true
-@export var skip_button_mode: SkipButton.Mode = SkipButton.Mode.HOLD:
+@export var _default_show_action_hints: bool = true
+var show_action_hints: bool = _default_show_action_hints
+@export var _default_show_save_indicator: bool = true
+var show_save_indicator: bool = _default_show_save_indicator
+@export var _default_skip_button_mode: SkipButton.Mode = SkipButton.Mode.HOLD
+var skip_button_mode: SkipButton.Mode = _default_skip_button_mode:
 	set(value):
 		if value == skip_button_mode: return
 		skip_button_mode = value
@@ -38,7 +42,8 @@ enum WindowMode {WINDOWED, FULLSCREEN, BORDERLESS_FULLSCREEN}
 
 @export_group("Frame timing")
 enum VSyncMode {DISABLED, NORMAL, ADAPTIVE}
-@export var v_sync: VSyncMode = VSyncMode.ADAPTIVE:
+@export var _default_v_sync: VSyncMode = VSyncMode.ADAPTIVE
+var v_sync: VSyncMode = _default_v_sync:
 	set(value):
 		v_sync = value
 		match value:
@@ -46,14 +51,16 @@ enum VSyncMode {DISABLED, NORMAL, ADAPTIVE}
 			VSyncMode.NORMAL:   DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
 			VSyncMode.ADAPTIVE: DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ADAPTIVE)
 			_: assert(false)
-@export_range(0, 1000) var framerate_limit: int = 0:
+@export_range(0, 1000) var _default_framerate_limit: int = 0
+var framerate_limit: int = _default_framerate_limit:
 	set(value):
 		framerate_limit = value
 		Engine.max_fps = value
 
 @export_category("Graphics")
 enum AntiAliasingMode {DISABLED, FXAA, SMAA, MSAA2, MSAA4, MSAA8, TAA}
-@export var anti_aliasing: AntiAliasingMode = AntiAliasingMode.MSAA4:
+@export var _default_anti_aliasing: AntiAliasingMode = AntiAliasingMode.MSAA4
+var anti_aliasing: AntiAliasingMode = _default_anti_aliasing:
 	set(value):
 		anti_aliasing = value
 		var viewport = get_viewport()
@@ -95,7 +102,8 @@ enum AntiAliasingMode {DISABLED, FXAA, SMAA, MSAA2, MSAA4, MSAA8, TAA}
 				viewport.use_taa         = true
 			_: assert(false)
 enum ShadowQuality {POTATO, VERY_LOW, LOW, MEDIUM, HIGH, ULTRA}
-@export var shadow_quality: ShadowQuality = ShadowQuality.LOW:
+@export var _default_shadow_quality: ShadowQuality = ShadowQuality.LOW
+var shadow_quality: ShadowQuality = _default_shadow_quality:
 	set(value):
 		shadow_quality = value
 		match value:
@@ -151,7 +159,8 @@ func _process(_delta: float) -> void:
 		_prev_window_mode = current_window_mode
 
 @export_group("Controls")
-@export var sensitivity: float = 0.14: ## Sensitivity in °/px
+@export var _default_sensitivity: float = 0.14
+var sensitivity: float = _default_sensitivity: ## Sensitivity in °/px
 	set(value):
 		sensitivity = value
 		sensitivity_changed.emit()
