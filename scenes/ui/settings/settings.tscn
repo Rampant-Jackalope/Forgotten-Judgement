@@ -79,10 +79,11 @@ theme_type_variation = &"HeaderSmall"
 text = "settings.group.accessability"
 horizontal_alignment = 1
 
-[node name="Language" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Accessability" unique_id=298731785 node_paths=PackedStringArray("input")]
+[node name="Language" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Accessability" unique_id=298731785 node_paths=PackedStringArray("input", "reset_button")]
 layout_mode = 2
 script = ExtResource("3_h16bs")
 input = NodePath("OptionButton")
+reset_button = NodePath("AspectRatioContainer/ResetButton")
 
 [node name="Label" type="Label" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Accessability/Language" unique_id=1881693048]
 layout_mode = 2
@@ -90,9 +91,16 @@ size_flags_vertical = 1
 text = "setting.language"
 vertical_alignment = 1
 
-[node name="Spacer" type="Container" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Accessability/Language" unique_id=396666275]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Accessability/Language" unique_id=62021080]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment_horizontal = 2
+
+[node name="ResetButton" type="Button" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Accessability/Language/AspectRatioContainer" unique_id=1871203157]
+layout_mode = 2
+icon = ExtResource("11_ifayw")
+icon_alignment = 1
+expand_icon = true
 
 [node name="OptionButton" type="OptionButton" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Accessability/Language" unique_id=403825596]
 layout_mode = 2
@@ -106,10 +114,11 @@ theme_type_variation = &"HeaderSmall"
 text = "settings.group.game_flow"
 horizontal_alignment = 1
 
-[node name="ActionHints" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow" unique_id=643861039 node_paths=PackedStringArray("input")]
+[node name="ActionHints" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow" unique_id=643861039 node_paths=PackedStringArray("input", "reset_button")]
 layout_mode = 2
 script = ExtResource("3_q16sk")
 input = NodePath("CheckButton")
+reset_button = NodePath("AspectRatioContainer/ResetButton")
 
 [node name="Label" type="Label" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/ActionHints" unique_id=1253781524]
 layout_mode = 2
@@ -117,34 +126,50 @@ size_flags_vertical = 1
 text = "setting.action_hints"
 vertical_alignment = 1
 
-[node name="Spacer" type="Container" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/ActionHints" unique_id=2067079876]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/ActionHints" unique_id=86588670]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment_horizontal = 2
+
+[node name="ResetButton" type="Button" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/ActionHints/AspectRatioContainer" unique_id=974771637]
+layout_mode = 2
+icon = ExtResource("11_ifayw")
+icon_alignment = 1
+expand_icon = true
 
 [node name="CheckButton" type="CheckButton" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/ActionHints" unique_id=331100954]
 layout_mode = 2
 
-[node name="SaveIndicator" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow" unique_id=420629539 node_paths=PackedStringArray("input")]
+[node name="SaveIndicator" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow" unique_id=420629539 node_paths=PackedStringArray("input", "reset_button")]
 layout_mode = 2
 script = ExtResource("4_oyqcc")
 input = NodePath("CheckButton")
+reset_button = NodePath("AspectRatioContainer/ResetButton")
 
 [node name="Label" type="Label" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/SaveIndicator" unique_id=1930014305]
 layout_mode = 2
 size_flags_vertical = 1
 text = "setting.save_indicator"
 
-[node name="Container" type="Container" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/SaveIndicator" unique_id=1442995062]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/SaveIndicator" unique_id=1502632705]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment_horizontal = 2
+
+[node name="ResetButton" type="Button" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/SaveIndicator/AspectRatioContainer" unique_id=157357925]
+layout_mode = 2
+icon = ExtResource("11_ifayw")
+icon_alignment = 1
+expand_icon = true
 
 [node name="CheckButton" type="CheckButton" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/SaveIndicator" unique_id=1406176764]
 layout_mode = 2
 
-[node name="SkipMode" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow" unique_id=1327344724 node_paths=PackedStringArray("input")]
+[node name="SkipMode" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow" unique_id=1327344724 node_paths=PackedStringArray("input", "reset_button")]
 layout_mode = 2
 script = ExtResource("5_e1qeu")
 input = NodePath("OptionButton")
+reset_button = NodePath("AspectRatioContainer/ResetButton")
 
 [node name="Label" type="Label" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/SkipMode" unique_id=405411414]
 layout_mode = 2
@@ -152,9 +177,16 @@ size_flags_vertical = 1
 text = "setting.skip_button_mode"
 vertical_alignment = 1
 
-[node name="Spacer" type="Container" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/SkipMode" unique_id=1535322001]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/SkipMode" unique_id=207414997]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment_horizontal = 2
+
+[node name="ResetButton" type="Button" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/SkipMode/AspectRatioContainer" unique_id=1239759811]
+layout_mode = 2
+icon = ExtResource("11_ifayw")
+icon_alignment = 1
+expand_icon = true
 
 [node name="OptionButton" type="OptionButton" parent="AspectRatioContainer/Panel/TabContainer/Game/MarginContainer/Groups/Flow/SkipMode" unique_id=308538646]
 layout_mode = 2
@@ -265,10 +297,11 @@ theme_type_variation = &"HeaderSmall"
 text = "settings.group.frame_timing"
 horizontal_alignment = 1
 
-[node name="VSync" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing" unique_id=1567801575 node_paths=PackedStringArray("input")]
+[node name="VSync" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing" unique_id=1567801575 node_paths=PackedStringArray("input", "reset_button")]
 layout_mode = 2
 script = ExtResource("5_8e5ad")
 input = NodePath("OptionButton")
+reset_button = NodePath("AspectRatioContainer/ResetButton")
 
 [node name="Label" type="Label" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing/VSync" unique_id=896011574]
 layout_mode = 2
@@ -276,9 +309,16 @@ size_flags_vertical = 1
 text = "setting.v-sync"
 vertical_alignment = 1
 
-[node name="Spacer" type="Container" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing/VSync" unique_id=1873236278]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing/VSync" unique_id=1686815053]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment_horizontal = 2
+
+[node name="ResetButton" type="Button" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing/VSync/AspectRatioContainer" unique_id=2135480546]
+layout_mode = 2
+icon = ExtResource("11_ifayw")
+icon_alignment = 1
+expand_icon = true
 
 [node name="OptionButton" type="OptionButton" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing/VSync" unique_id=1260367542]
 layout_mode = 2
@@ -290,10 +330,11 @@ popup/item_1/id = 1
 popup/item_2/text = "setting.v-sync.adaptive"
 popup/item_2/id = 2
 
-[node name="FramerateLimit" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing" unique_id=892415843 node_paths=PackedStringArray("input")]
+[node name="FramerateLimit" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing" unique_id=892415843 node_paths=PackedStringArray("input", "reset_button")]
 layout_mode = 2
 script = ExtResource("6_7e8uy")
 input = NodePath("SpinBox")
+reset_button = NodePath("AspectRatioContainer/ResetButton")
 
 [node name="Label" type="Label" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing/FramerateLimit" unique_id=186141867]
 layout_mode = 2
@@ -301,9 +342,16 @@ size_flags_vertical = 1
 text = "setting.framerate_limit"
 vertical_alignment = 1
 
-[node name="Spacer" type="Container" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing/FramerateLimit" unique_id=28860945]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing/FramerateLimit" unique_id=486017696]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment_horizontal = 2
+
+[node name="ResetButton" type="Button" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing/FramerateLimit/AspectRatioContainer" unique_id=1598209036]
+layout_mode = 2
+icon = ExtResource("11_ifayw")
+icon_alignment = 1
+expand_icon = true
 
 [node name="SpinBox" type="SpinBox" parent="AspectRatioContainer/Panel/TabContainer/Video/MarginContainer/Groups/FramePacing/FramerateLimit" unique_id=808127528]
 layout_mode = 2
@@ -504,10 +552,11 @@ theme_type_variation = &"HeaderSmall"
 text = "settings.group.controls_general"
 horizontal_alignment = 1
 
-[node name="Sensitivity" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Controls/MarginContainer/Groups/General" unique_id=500038259 node_paths=PackedStringArray("input")]
+[node name="Sensitivity" type="HBoxContainer" parent="AspectRatioContainer/Panel/TabContainer/Controls/MarginContainer/Groups/General" unique_id=500038259 node_paths=PackedStringArray("input", "reset_button")]
 layout_mode = 2
 script = ExtResource("10_ifayw")
 input = NodePath("SpinBox")
+reset_button = NodePath("AspectRatioContainer/ResetButton")
 
 [node name="Label" type="Label" parent="AspectRatioContainer/Panel/TabContainer/Controls/MarginContainer/Groups/General/Sensitivity" unique_id=2000553177]
 layout_mode = 2
@@ -515,9 +564,16 @@ size_flags_vertical = 1
 text = "setting.sensitivity"
 vertical_alignment = 1
 
-[node name="Spacer" type="Container" parent="AspectRatioContainer/Panel/TabContainer/Controls/MarginContainer/Groups/General/Sensitivity" unique_id=1121422305]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="AspectRatioContainer/Panel/TabContainer/Controls/MarginContainer/Groups/General/Sensitivity" unique_id=1199203155]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment_horizontal = 2
+
+[node name="ResetButton" type="Button" parent="AspectRatioContainer/Panel/TabContainer/Controls/MarginContainer/Groups/General/Sensitivity/AspectRatioContainer" unique_id=1410891646]
+layout_mode = 2
+icon = ExtResource("11_ifayw")
+icon_alignment = 1
+expand_icon = true
 
 [node name="SpinBox" type="SpinBox" parent="AspectRatioContainer/Panel/TabContainer/Controls/MarginContainer/Groups/General/Sensitivity" unique_id=1956934661]
 layout_mode = 2
