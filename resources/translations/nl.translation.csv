@@ -1,0 +1,100 @@
+keys,nl
+language.self,Nederlands
+language.automatic,Automatisch
+
+setting.language,Taal
+setting.action_hints,Actie-hints
+setting.save_indicator,Opslaan-indicator
+setting.skip_button_mode,Overslaan-knop modus
+setting.skip_button_mode.toggle,Omschakelen
+setting.skip_button_mode.hold,Ingedrukt houden
+setting.skip_button_mode.single,Enkel
+setting.window_mode,Venster-modus
+setting.window_mode.windowed,Venster
+setting.window_mode.exclusive_fullscreen,Volledig scherm
+setting.window_mode.borderless_fullscreen,Randloos volledig scherm
+setting.resolution,Resolutie
+setting.v-sync,V-sync
+setting.v-sync.disabled,Uitgeschakeld
+setting.v-sync.normal,Normaal
+setting.v-sync.adaptive,Adaptief
+setting.framerate_limit,Framerate limiet
+setting.graphics_preset,Voorinstelling
+setting.graphics_preset.custom,Eigen
+setting.graphics_preset.very_high,Ultra
+setting.graphics_preset.high,Hoog
+setting.graphics_preset.medium,Gemiddeld
+setting.graphics_preset.low,Laag
+setting.graphics_preset.very_low,Gebakken aardappel
+setting.shadow_quality,Schaduw-kwaliteit
+setting.shadow_quality.very_high,Ultra
+setting.shadow_quality.high,Hoog
+setting.shadow_quality.medium,Gemiddeld
+setting.shadow_quality.low,Laag
+setting.shadow_quality.very_low,Heel laag
+setting.shadow_quality.potato,Gebakken aardappel
+setting.anti-aliasing,Anti-aliasing
+setting.anti-aliasing.disabled,Uitgeschakeld
+setting.anti-aliasing.fxaa,FXAA
+setting.anti-aliasing.smaa,SMAA
+setting.anti-aliasing.msaa2,MSAA x2
+setting.anti-aliasing.msaa4,MSAA x4
+setting.anti-aliasing.msaa8,MSAA x8
+setting.anti-aliasing.taa,TAA
+setting.sensitivity,Muisgevoeligheid
+
+settings_category.game,Spel
+settings_category.video,Beeld
+settings_category.graphics,Grafisch
+settings_category.audio,Geluid
+settings_category.controls,Besturing
+
+settings.group.accessability,Toegankelijkheid
+settings.group.game_flow,Spelverloop
+settings.group.video_behaviour,Gedrag
+settings.group.frame_timing,Frame timing
+settings.group.volume,Volume
+settings.group.controls_general,Algemeen
+settings.group.controls_keys,Toetsen
+
+audio_bus.Master,Hoofdvolume
+audio_bus.Music,Muziek
+audio_bus.SFX,Geluidseffecten
+
+action.dialogic_default_action,Dialoog volgende
+action.interact,Gebruiken
+action.block,Blokkeren
+action.attack,Aanvallen
+action.move_forward,Naar voren bewegen
+action.move_backward,Naar achteren bewegen
+action.move_left,Naar links bewegen
+action.move_right,Naar rechts bewegen
+
+main_menu.start_game,Nieuw spel
+main_menu.load_game,Spel laden
+main_menu.settings,Instellingen
+main_menu.quit_game,Spel sluiten
+
+pause_menu.settings,Instellingen
+pause_menu.save,Opslaan
+pause_menu.quit_menu,Terug naar menu
+pause_menu.quit_desktop,Spel verlaten
+
+bar_label.player_health,Speler gezondheid
+bar_label.player_stamina,Speler energie
+bar_label.opponent_health,Vijand gezondheid
+
+item.vinyl.name,Vinyl
+item.vinyl.description,Een zwarte schijf met leuke golfjes in fysieke vorm
+item.travel_guide.name,Reisgids
+item.travel_guide.description,Een reisgids van plekken om te bezoeken voor je overlijden.
+item.enki_trinket.name,Snuisterij
+item.enki_trinket.description,"Een luxe-ogende snuisterij.
+Hij is vooral van koper."
+item.bar_storage_key.name,Bar-opslag deur sleutel
+item.bar_storage_key.description,Een sleutel voor de opslagruimte van de bar
+item.backstage_key.name,Podium-sleutel
+item.backstage_key.description,Een modieuze sleutel om bij de Zangeres op het podium te komen
+
+action_hint,Druk op [{key}] om te {action}
+skip,Overslaan

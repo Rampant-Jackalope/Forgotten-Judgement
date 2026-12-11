@@ -5,6 +5,4 @@
 [resource]
 script = ExtResource("1_36fcb")
 id = &"bar_storage_key"
-item_name = "Bar Storage Door Key"
-description = "A key to the storage area of the bar"
 metadata/_custom_type_script = "uid://dnklen65k5hx0"

@@ -89,26 +89,26 @@ theme = SubResource("Theme_2g6bq")
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 46
-text = "Start Game"
+text = "main_menu.start_game"
 
 [node name="LoadButton" type="Button" parent="MainMenu/MarginContainer/MainButtons" unique_id=494367331]
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 46
-text = "Load Game"
+text = "main_menu.load_game"
 
 [node name="OptionsButton" type="Button" parent="MainMenu/MarginContainer/MainButtons" unique_id=770804574]
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 46
-text = "Options"
+text = "main_menu.settings"
 
 [node name="QuitButton" type="Button" parent="MainMenu/MarginContainer/MainButtons" unique_id=1381577824]
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 theme = SubResource("Theme_fnnle")
 theme_override_font_sizes/font_size = 46
-text = "Quit"
+text = "main_menu.quit_game"
 
 [node name="OptionsMenu" type="VBoxContainer" parent="MainMenu/MarginContainer" unique_id=756848892]
 visible = false

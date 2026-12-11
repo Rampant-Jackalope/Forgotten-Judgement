@@ -3,6 +3,11 @@ extends Node
 const SETTINGS_FILE_PATH: String = "user://settings.json"
 
 @export_category("Game")
+@export var locale: String = "auto":
+	set(value):
+		locale = value
+		if value == "auto": value = OS.get_locale_language()
+		TranslationServer.set_locale(value)
 @export var show_action_hints: bool = true
 @export var show_save_indicator: bool = true
 @export var skip_button_mode: SkipButton.Mode = SkipButton.Mode.HOLD:
@@ -175,6 +180,7 @@ func save_settings():
 		save_controls[action] = dictionarise_inputevent(controls[action])
 
 	var save_dict = {
+		"locale":              self.locale,
 		"show_action_hints":   self.show_action_hints,
 		"show_save_indicator": self.show_save_indicator,
 		"skip_button_mode":    self.skip_button_mode,
@@ -210,6 +216,7 @@ func load_settings() -> bool:
 		push_error("Tried to load empty/corrupt settings")
 		return false
 
+	if save_dict.has("locale"):                                         self.locale              = save_dict.locale
 	if save_dict.has("show_action_hints"):                              self.show_action_hints   = save_dict.show_action_hints
 	if save_dict.has("show_save_indicator"):                            self.show_save_indicator = save_dict.show_save_indicator
 	if save_dict.has("skip_button_mode"):                               self.skip_button_mode    = save_dict.skip_button_mode

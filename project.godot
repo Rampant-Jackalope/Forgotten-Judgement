@@ -265,6 +265,10 @@ move_right={
 ]
 }
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://resources/translations/en.translation.en.translation", "res://resources/translations/nl.translation.nl.translation")
+
 [layer_names]
 
 3d_physics/layer_1="collision"

@@ -6,8 +6,5 @@
 [resource]
 script = ExtResource("2_k1whj")
 id = &"enki_trinket"
-item_name = "Trinket"
-description = "A fancy-looking trinket.
-Is mostly made of copper."
 icon = ExtResource("1_xe0cf")
 metadata/_custom_type_script = "uid://dnklen65k5hx0"
