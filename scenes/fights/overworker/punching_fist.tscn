@@ -16,10 +16,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_finy2"]
-size = Vector2(20, 70.8684)
+size = Vector2(12.6753435, 67.06299)
 
 [node name="LinearProjectile" type="AnimatedSprite2D" unique_id=1291350163]
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.158, 0.158)
 sprite_frames = SubResource("SpriteFrames_1kpxu")
 autoplay = "default"
 frame_progress = 0.41394928
@@ -32,8 +32,8 @@ metadata/_custom_type_script = "uid://dhtts2yjk8fal"
 [node name="Area2D" type="Area2D" parent="." unique_id=1011188696]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1382708429]
-position = Vector2(0, 1054.3535)
-scale = Vector2(20.512262, 37.129276)
+position = Vector2(0, 1124.9994)
+scale = Vector2(20.512262, 37.12926)
 shape = SubResource("RectangleShape2D_finy2")
 
 [node name="PunchModifier" type="Node" parent="." unique_id=1782377362]

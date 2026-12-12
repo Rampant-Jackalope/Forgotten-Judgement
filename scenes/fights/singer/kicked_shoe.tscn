@@ -16,10 +16,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_finy2"]
-size = Vector2(20, 70.8684)
+size = Vector2(12.6753435, 67.06299)
 
 [node name="LinearProjectile" type="AnimatedSprite2D" unique_id=1291350163]
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.158, 0.158)
 sprite_frames = SubResource("SpriteFrames_1kpxu")
 autoplay = "default"
 frame_progress = 0.41394928
