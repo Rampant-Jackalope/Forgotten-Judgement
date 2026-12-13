@@ -16,7 +16,7 @@
 script = ExtResource("2_p18fb")
 scene = ExtResource("1_cduln")
 overrides = {
-"global_bg_color": "Color(0.971875, 0.75624025, 0.9705272, 0.9019608)",
+"global_bg_color": "Color(0.48828125, 0.41389465, 0.48692876, 0.9019608)",
 "global_font_size": "20.0"
 }
 
@@ -36,7 +36,7 @@ scene = ExtResource("4_sr6ws")
 script = ExtResource("2_p18fb")
 scene = ExtResource("6_7gsyt")
 overrides = {
-"box_color_custom": "Color(0.66875, 0.3406445, 0.5621158, 1)",
+"box_color_custom": "Color(0.3125, 0.28808594, 0.304988, 1)",
 "box_color_use_global": "false",
 "box_margin_bottom": "50.0",
 "text_size": "25.0"
