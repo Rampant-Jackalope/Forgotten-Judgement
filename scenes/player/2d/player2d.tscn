@@ -60,8 +60,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_seols"]
-size = Vector2(13.240242, 15.282152)
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_2oi0r"]
+points = PackedVector2Array(-5.9902453, 7.3391542, -5.7845716, -6.270788, -5.553189, -7.7571983, 4.2677283, -5.155981, 6.298756, 1.9509172, 6.8386493, 7.3391542)
 
 [node name="Player2D" type="Node2D" unique_id=1303601657]
 
@@ -104,9 +104,9 @@ animation = &"moving"
 offset = Vector2(0, -180)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=1344663957]
-position = Vector2(0, -551.667)
+position = Vector2(0, -526.66693)
 scale = Vector2(129.65523, 71.76125)
-shape = SubResource("RectangleShape2D_seols")
+shape = SubResource("ConvexPolygonShape2D_2oi0r")
 
 [node name="Health" type="Node" parent="." unique_id=1567942799]
 script = ExtResource("6_uomm1")
