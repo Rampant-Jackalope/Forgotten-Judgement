@@ -1,48 +1,68 @@
 join enki left
 enki: Ah! A wandering soul has crept into my eternal domain! Do you wish to ogle my boundless treasure?
 leave enki
-- Question treasure
+- Compliment his treasures.
 	join main_player left
-	main_player: Why is your treasure just a bunch of metal ingots and such?
+	main_player: Wow, you certainly have an impressive collection here.
 	leave main_player
-	enki: Well, I-! Have you no discerning taste or sense of worth!? This is a cornucopia! My prize! My eternal glory!
+	join enki left
+	enki: Obviously! A lifetime of hard work, dedication and superior taste! Everything you see here is a testament to my greatness!
+	leave enki
+	join main_player left
+	main_player: You must have spent a fortune collecting all of this.
+	do PlayerStats.get_empathy()
+	leave main_player
+	join enki left
+	enki: Several fortunes, actually! But money was never an issue. I always knew how to get what I wanted.
+	leave enki
+	- Ask about his past
+		main_player: So, what were you like before all this? Before you ended up here?
+		join enki left
+		enki: Oh, where do I even begin? I was born into an ordinary family, but even as a child, I knew I was destined for greatness!
+		leave enki
+		join main_player center
+		main_player: Sounds like quite the ego.
+		leave main_player
+		join enki left
+		enki: It's called confidence! Something you clearly lack.
+		leave enki
+	- Mock him anyway
+		main_player: Come on, even a pawn shop would turn most of this down.
+		enki: THAT'S IT! I've had quite enough of your insolence!
+		main_player: I'll teach you never to speak to me like that!
+		do DialogicFlags.set_feels("ENKI", "ANGRY")
+		do WorldManager.set_world_to_2d("enki_fight")
+		do DialogicFlags.set_talked_to(DialogicFlags.Npc.ENKI, true)
+- Mock his treasures.
+	join main_player left
+	main_player: Why is your treasure just a bunch of metal ingots and old trinkets?
+	leave main_player
+	join enki left
+	enki: Metal ingots?! Have you no discerning taste or sense of worth!? This is a cornucopia! My prize! My eternal glory!
 	leave enki
 	join main_player left
 	main_player: Looks more like an antique shop to me.
-	do DialogicFlags.set_feels("ENKI", "ANGRY")
-	do PlayerStats.add_apathy()
 	leave main_player
 	join enki left
-	enki: You WOULD think that, wouldn’t you!? Get out of my sight you scoundrelous pauper!
+	enki: You WOULD think that, wouldn't you!? Clearly, you wouldn't recognise greatness if it slapped you in the face!
 	leave enki
 	join main_player left
 	main_player: Oh, so you can get back to standing around in your glorified storage locker?
 	leave main_player
 	join enki left
-	enki: That’s it! I’ll teach you never to speak to me like that!
+	do PlayerStats.get_apathy()
+	enki: I've brought peace, freedom, justice and prosperity to my eternal domain!
 	leave enki
+	join main_player left
+	main_player: Your eternal domain?
+	leave main_player
+	join enki left
+	enki: Don't make me regret letting you in here.
+	do DialogicFlags.set_feels("ENKI", "ANGRY")
+	join main_player left
+	main_player: Bit defensive, aren't we?
+	join enki left
+	enki: THAT'S IT! I'll teach you never to speak to me like that!
+	leave main_player
 	do WorldManager.set_world_to_2d("enki_fight")
-- Question "eternal domain"
-	join main_player left
-	main_player: Err- well your treasure is nice but what was that about your “eternal domain”?
-	leave main_player
-	join enki left
-	enki: Isn’t it obvious? This is heaven! I had it in my will that I was to be buried with my treasures. That way I may bask in its glory for eternity!
-	leave enki
-	join main_player left
-	main_player: This must all mean a lot to you, huh? You don’t ever think there’s more to life? Or un-life as the case may be.
-	leave main_player
-	join enki left
-	enki: Well I um- hm. Now you mention it there was ONE thing worth a great deal to me but um… Well, it’s nothing. Nothing compared to my riches!
-	leave enki
-	join main_player left
-	main_player: Are you sure?
-	leave main_player
-	join enki left
-	enki: Well, it’s embarrassing, but when I was little my mother got me this one… trinket shall we say? It’s long gone by now of course; I wasn’t buried with it, but…
-	leave enki
-	join main_player left
-	main_player: Say no more. I’ll find it and bring it to you.
-	do PlayerStats.add_empathy()
-	leave main_player
-do DialogicFlags.set_talked_to(DialogicFlags.Npc.ENKI, true)
+	do DialogicFlags.set_talked_to(DialogicFlags.Npc.ENKI, true)

@@ -27,5 +27,10 @@ func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void
 	var label = "neutral"
 	if DialogicFlags.is_current_emotional_state(DialogicFlags.Npc.OVERWORKER, DialogicFlags.EmotionalState.ANNOYED):
 		label = "annoyed"
+	if DialogicFlags.has_reached_happy_ending(DialogicFlags.Npc.OVERWORKER):
+		label = "downstairs"
 
 	interactor.player.run_locked_dialogue("overworker/idle", label)
+	
+func is_downstairs() -> bool:
+	return global_position == NpcPositionMarkers.get_marker("ow_happy_ending").global_position

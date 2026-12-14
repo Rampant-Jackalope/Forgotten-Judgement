@@ -4,7 +4,7 @@ overworker: <Go away[pause=0.4], I'm busy[pause=0.6]./You can stay[pause=0.5] if
 leave overworker
 if {OVERWORKER.UNLOCKED_TALK} == true:
 	- Actually, never mind.
-	- You never told me what's really going on. [if DialogicFlags.reached_happy_ending("OVERWORKER") != true] [else=hide]
+	- You never told me what's really going on. | [if DialogicFlags.reached_happy_ending("OVERWORKER") != true]
 		jump overworker/dump_lore/
 [end_timeline]
 label annoyed
@@ -23,4 +23,9 @@ leave overworker
 	leave overworker
 	do DialogicFlags.set_feels("OVERWORKER", "NEUTRAL")
 	do PlayerStats.add_empathy()
+[end_timeline]
+label downstairs
+join overworker left
+overworker: <Thanks again pal[pause=0.4], go explore the mansion for a bit[pause=0.6]./Once you're done here i am ready to ascend,[pause=0.4] thanks again kid[pause=0.6].>
+leave overworker
 [end_timeline]
