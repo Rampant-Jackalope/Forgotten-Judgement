@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://c4wgug1cjgt2b" path="res://scripts/combat/Health.gd" id="5_62ms7"]
 [ext_resource type="Texture2D" uid="uid://dhw5dhkg7o3j" path="res://assets/npc-billboards/overworker/Overworker_low_stance.png" id="5_p7oqb"]
 [ext_resource type="PackedScene" uid="uid://caucfym3vffpc" path="res://scenes/ui/stats/healthbar.tscn" id="6_txjsj"]
+[ext_resource type="Script" uid="uid://dapybq7axtgqu" path="res://scripts/DamageFlash.gd" id="6_xx30r"]
 [ext_resource type="Script" uid="uid://in1tag4vt7uf" path="res://scripts/Sprite2DAnchor.gd" id="7_8px47"]
 [ext_resource type="Script" uid="uid://dja725fdmnl25" path="res://scripts/combat/attack/PunchAttack.gd" id="9_fpkjb"]
 [ext_resource type="AudioStream" uid="uid://l7vatlkf11cx" path="res://assets/sounds/OOF.mp3" id="9_lfram"]
@@ -81,12 +82,14 @@ expand_mode = 1
 stretch_mode = 6
 metadata/_edit_use_anchors_ = true
 
-[node name="Enki" type="AnimatedSprite2D" parent="." unique_id=213536300]
+[node name="Enki" type="AnimatedSprite2D" parent="." unique_id=213536300 node_paths=PackedStringArray("health")]
 position = Vector2(911, 566)
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_seols")
 animation = &"arrow_shoot"
 autoplay = "default"
+script = ExtResource("6_xx30r")
+health = NodePath("Health")
 
 [node name="Health" type="Node" parent="Enki" unique_id=174806862]
 script = ExtResource("5_62ms7")
