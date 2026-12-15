@@ -80,7 +80,9 @@ func scan_hits():
 
 func _on_projectile_hit(hit_body: Node2D):
 	var controller = Util.find_most_related(hit_body, func(v): return v is PlayerController2D) as PlayerController2D
-	if controller and controller.is_blocking(): return
+	if controller and controller.is_blocking():
+		if controller.has_method("play_block_audio"): controller.play_block_audio()
+		return
 
 	var hit_health = Util.find_most_related(hit_body, func(v): return v is Health) as Health
 	if hit_health: hit_health.damage(damage)
