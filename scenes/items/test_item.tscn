@@ -8,7 +8,7 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_x1sto"]
 
-[node name="BackstageKey" type="Node3D" unique_id=67441525 node_paths=PackedStringArray("interactable", "highlight_sprite")]
+[node name="RoomKey" type="Node3D" unique_id=67441525 node_paths=PackedStringArray("interactable", "highlight_sprite")]
 script = ExtResource("1_qfcfe")
 data = ExtResource("2_x1sto")
 interactable = NodePath("Area3D")
