@@ -62,6 +62,8 @@ directories/dtl_directory={
 "couple/guy/lie_route": "res://dialogic/timelines/couple/guy/lie_route.dtl",
 "couple/infer_route": "res://dialogic/timelines/couple/infer_route.dtl",
 "couple/post_fight": "res://dialogic/timelines/couple/post_fight.dtl",
+"enki/fight_lose": "res://dialogic/timelines/enki/fight_lose.dtl",
+"enki/fight_win": "res://dialogic/timelines/enki/fight_win.dtl",
 "enki/intro": "res://dialogic/timelines/enki/intro.dtl",
 "enki/main": "res://dialogic/timelines/enki/main.dtl",
 "enki/warnings": "res://dialogic/timelines/enki/warnings.dtl",
@@ -106,6 +108,7 @@ variables={
 "SPLITTING_UP": false
 },
 "ENKI": {
+"ENKI_CHOICE": "",
 "TOUCH_COUNT": 0
 },
 "GLOBAL": {

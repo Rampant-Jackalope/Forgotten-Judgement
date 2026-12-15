@@ -18,14 +18,41 @@ leave enki
 	- Ask about his past
 		main_player: So, what were you like before all this? Before you ended up here?
 		join enki left
-		enki: Oh, where do I even begin? I was born into an ordinary family, but even as a child, I knew I was destined for greatness!
+		enki: Oh! Now THAT is a story worth telling! You see, I was born into a rather ordinary family, but even as a child, I knew I was destined for greatness!
 		leave enki
 		join main_player center
-		main_player: Sounds like quite the ego.
+		main_player: Really?
+		label enki_lore_dump
 		leave main_player
 		join enki left
-		enki: It's called confidence! Something you clearly lack.
+		enki: Absolutely! When other children played with their toys, I was already fascinated by the finer things in life! My mother, bless her heart, never quite understood my ambitions.
+		enki: Then came my teenage years! I started my first business, made my first fortune and quickly learned that the world belonged to those who knew how to take advantage of an opportunity!
+		enki: Of course, there were setbacks. Rivals, investments gone wrong, people who simply couldn't appreciate my brilliance...
+		enki: But I persevered! Eventually, I built an empire! I owned properties, businesses, jewellery, gold...
+		enki: And when the time finally came, I made absolutely certain that I would take my wealth with me! I even had it written into my will!
+		enki: And then... well... here I am! Surrounded by everything I've ever worked for!
+		main_player: [pause=1].[pause=1].[pause=1].
+		enki: And that, my friend, is how one becomes a truly successful individual! Now, what do you think?
+		when_event: The player appeares to have fallen asleep and Enki notices this.
+		enki: ...Hello?
+		enki: Are you listening?
+		enki: HELLO?!
+		enki: You've fallen asleep?! During MY life story?!
 		leave enki
+		- The smell in here is surprisingly soothing.
+			main_player: Sorry! The smell in here is surprisingly soothing. I guess I got a little too comfortable.
+		- It's been a long day.
+			main_player: Sorry, it's been a long day. I wasn't really paying attention.
+			enki: Hmph. Well, I suppose I can't expect everyone to appreciate a good story.
+			main_player: Maybe we can talk another time?
+			enki: Perhaps. Though next time, I expect you to stay awake!
+		- You're really boring, bro.
+			main_player: Honestly? You're really boring, bro.
+			enki: EXCUSE ME?!
+			main_player: You could've just told me you were rich. Would've saved us both some time.
+			enki: HOW DARE YOU! Get out of my sight, you insolent scoundrel!
+			do DialogicFlags.lock_door("ENKI", true)
+			do PlayerPositionMarkers.transition("Enki_Outside")
 	- Mock him anyway
 		main_player: Come on, even a pawn shop would turn most of this down.
 		enki: THAT'S IT! I've had quite enough of your insolence!
@@ -46,23 +73,36 @@ leave enki
 	join enki left
 	enki: You WOULD think that, wouldn't you!? Clearly, you wouldn't recognise greatness if it slapped you in the face!
 	leave enki
-	join main_player left
-	main_player: Oh, so you can get back to standing around in your glorified storage locker?
-	leave main_player
-	join enki left
-	do PlayerStats.get_apathy()
-	enki: I've brought peace, freedom, justice and prosperity to my eternal domain!
-	leave enki
-	join main_player left
-	main_player: Your eternal domain?
-	leave main_player
-	join enki left
-	enki: Don't make me regret letting you in here.
-	do DialogicFlags.set_feels("ENKI", "ANGRY")
-	join main_player left
-	main_player: Bit defensive, aren't we?
-	join enki left
-	enki: THAT'S IT! I'll teach you never to speak to me like that!
-	leave main_player
-	do WorldManager.set_world_to_2d("enki_fight")
-	do DialogicFlags.set_talked_to(DialogicFlags.Npc.ENKI, true)
+	- Apologize to him.
+		set {ENKI.ENKI_CHOICE} = "apologize"
+		main_player: Alright, alright. I'm sorry. I didn't mean to insult your collection.
+		enki: Hmph! You'd better be! Do you have any idea how much effort went into collecting all of this?
+		main_player: I can imagine.
+		enki: No, you can't! But perhaps I can forgive your ignorance.
+		main_player: So we're good?
+		enki: Don't get ahead of yourself! I still haven't decided whether you're worth my time.
+		main_player: What does that mean?
+		enki: It means you still have a lot to learn about respect!
+		do WorldManager.set_world_to_2d("enki_fight")
+		do DialogicFlags.set_talked_to(DialogicFlags.Npc.ENKI, true)
+	- Mock him even more.
+		set {ENKI.ENKI_CHOICE} = "mock"
+		join main_player left
+		main_player: Oh, so you can get back to standing around in your glorified storage locker?
+		leave main_player
+		join enki left
+		do PlayerStats.get_apathy()
+		enki: I've brought peace, freedom, justice and prosperity to my eternal domain!
+		leave enki
+		join main_player left
+		main_player: Your eternal domain?
+		join enki left
+		enki: Don't make me regret letting you in here.
+		do DialogicFlags.set_feels("ENKI", "ANGRY")
+		join main_player left
+		main_player: Bit defensive, aren't we?
+		join enki left
+		enki: THAT'S IT! I'll teach you never to speak to me like that!
+		leave main_player
+		do WorldManager.set_world_to_2d("enki_fight")
+		do DialogicFlags.set_talked_to(DialogicFlags.Npc.ENKI, true)

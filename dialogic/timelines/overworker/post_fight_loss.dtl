@@ -1,4 +1,4 @@
-[i]Richard straightens his tie.[/i][pause=0.8]
+when_event: [i]Richard straightens his tie.[/i][pause=0.8]
 join overworker left
 overworker: Told you not to touch anything.
 leave overworker
