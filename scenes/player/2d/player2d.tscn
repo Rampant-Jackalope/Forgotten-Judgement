@@ -122,6 +122,7 @@ metadata/_custom_type_script = "uid://cwcs3ksl166ko"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Body/PlayerController2D" unique_id=2078044201]
 stream = SubResource("AudioStreamRandomizer_1kpxu")
+bus = &"SFX"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Body" unique_id=447231792 node_paths=PackedStringArray("health")]
 scale = Vector2(4, 4)
