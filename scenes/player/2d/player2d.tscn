@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://bx4g1ae71clpj" path="res://scenes/ui/stats/staminabar.tscn" id="10_finy2"]
 [ext_resource type="AudioStream" uid="uid://b4dply84748di" path="res://assets/sounds/mc-hurt.mp3" id="10_jqwqw"]
 [ext_resource type="AudioStream" uid="uid://df2xtd3fedguq" path="res://assets/sounds/denied.mp3" id="12_2oi0r"]
+[ext_resource type="Shader" uid="uid://b3i7smsgq1838" path="res://shaders/low_hp.gdshader" id="17_q13w4"]
+[ext_resource type="Script" uid="uid://b8cejdd6u58yt" path="res://scenes/player/2d/low_hp_overlay.gd" id="18_3thxx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_0owmy"]
 animations = [{
@@ -75,6 +77,13 @@ animations = [{
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_2oi0r"]
 points = PackedVector2Array(-5.9902453, 7.3391542, -5.7845716, -6.270788, -5.553189, -7.7571983, 4.2677283, -5.155981, 6.298756, 1.9509172, 6.8386493, 7.3391542)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bjgq8"]
+shader = ExtResource("17_q13w4")
+shader_parameter/vignette_color = Color(0.8, 0, 0, 1)
+shader_parameter/intensity = 0.0
+shader_parameter/inner_radius = 0.3
+shader_parameter/softness = 0.6
+
 [node name="Player2D" type="Node2D" unique_id=1303601657]
 
 [node name="Cursor" type="Node2D" parent="." unique_id=1349354803]
@@ -99,7 +108,7 @@ scale = Vector2(0.3, 0.3)
 script = ExtResource("4_m651b")
 health = NodePath("../Health")
 
-[node name="PlayerController2D" type="Node2D" parent="Body" unique_id=1352938218 node_paths=PackedStringArray("body", "cursor", "sprite", "collision_shape", "attack_hitbox", "stamina")]
+[node name="PlayerController2D" type="Node2D" parent="Body" unique_id=1352938218 node_paths=PackedStringArray("body", "cursor", "sprite", "collision_shape", "attack_hitbox", "stamina", "block_audio_stream_player")]
 script = ExtResource("5_p4ibx")
 body = NodePath("..")
 cursor = NodePath("../../Cursor")
@@ -107,6 +116,7 @@ sprite = NodePath("../../Cursor/AnimatedSprite2D")
 collision_shape = NodePath("../CollisionShape2D")
 attack_hitbox = NodePath("../../Cursor/AttackHitboxArea2D")
 stamina = NodePath("../../Stamina")
+block_audio_stream_player = NodePath("AudioStreamPlayer")
 metadata/_custom_type_script = "uid://cwcs3ksl166ko"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Body/PlayerController2D" unique_id=2078044201]
@@ -156,3 +166,14 @@ grow_horizontal = 0
 stamina = NodePath("../../Stamina")
 fail_sound = ExtResource("12_2oi0r")
 subtitle_text = "bar_label.player_stamina"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=82919688 node_paths=PackedStringArray("health")]
+material = SubResource("ShaderMaterial_bjgq8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 1)
+script = ExtResource("18_3thxx")
+health = NodePath("../../Health")
