@@ -16,7 +16,8 @@
 script = ExtResource("2_osdtx")
 scene = ExtResource("1_a2pp2")
 overrides = {
-"global_bg_color": "Color(0.4392157, 0, 0, 0.9019608)"
+"global_bg_color": "Color(0.4392157, 0, 0, 0.9019608)",
+"global_font_size": "20.0"
 }
 
 [sub_resource type="Resource" id="Resource_kj0k7"]
@@ -37,6 +38,7 @@ scene = ExtResource("6_mrq2e")
 overrides = {
 "box_color_custom": "Color(0.19687498, 0.025839845, 0.025839845, 1)",
 "box_color_use_global": "false",
+"box_margin_bottom": "50.0",
 "box_panel": "\"res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Textbox/vn_textbox_name_label_panel.tres\"",
 "name_label_custom_color": "Color(0.6305133, 0.3899609, 0.8375, 1)",
 "name_label_use_character_color": "false",
@@ -85,4 +87,4 @@ layer_info = {
 "16": SubResource("Resource_5xsr6"),
 "17": SubResource("Resource_nnv8n")
 }
-metadata/_latest_layer = "10"
+metadata/_latest_layer = "13"

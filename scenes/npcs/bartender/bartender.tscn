@@ -10,7 +10,7 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_i7141"]
 radius = 1.2
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gtqqn"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d1v5y"]
 render_priority = 0
 shader = ExtResource("3_alpou")
 shader_parameter/tex = ExtResource("3_qblmu")
@@ -41,7 +41,7 @@ transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 shape = SubResource("SphereShape3D_i7141")
 
 [node name="ScaledSprite3D" type="Sprite3D" parent="." unique_id=1969721173]
-material_override = SubResource("ShaderMaterial_gtqqn")
+material_override = SubResource("ShaderMaterial_d1v5y")
 pixel_size = 0.0009375
 billboard = 2
 texture_filter = 0

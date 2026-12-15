@@ -5,4 +5,4 @@ She gestures towards the door.
 join singer left
 singer: Now get out of my sight, sugar. I don't entertain hecklers.
 leave singer
-when_event: You got kicked out before you even got a word in.
+when_event: She left and locked her room, making you unable to interact with her further.
