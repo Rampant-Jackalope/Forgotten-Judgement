@@ -175,6 +175,9 @@ position = Vector2(1612, 205)
 [node name="Stamina" parent="Player2D" index="3" unique_id=1909390544]
 regen_cooldown = 0.25
 
+[node name="Healthbar" parent="Player2D/CanvasLayer" parent_id_path=PackedInt32Array(1303601657, 1773186473) index="0" unique_id=1386320540]
+metadata/_edit_use_anchors_ = true
+
 [node name="MusicIntro" type="AudioStreamPlayer" parent="." unique_id=1340617994 node_paths=PackedStringArray("start_next")]
 stream = ExtResource("16_ivvbd")
 autoplay = true

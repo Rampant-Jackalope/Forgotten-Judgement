@@ -66,8 +66,9 @@ signal health_is_low()
 
 func _ready() -> void:
 	assert(health != null, "No health component assigned to Healthbar!")
-	if low_hp_audio_player != null:
-		low_hp_audio_player.stream = low_health_audio
+	assert(low_hp_audio_player != null)
+	assert(low_health_audio != null)
+	low_hp_audio_player.stream = low_health_audio
 	
 	if progress_bar == null:
 		push_error("TextureProgressBar node not found under Healthbar!")
@@ -106,9 +107,9 @@ func _update_bar_color() -> void:
 	
 	if self.is_health_low():
 		progress_bar.tint_progress = warning_color
-		if low_hp_audio_player != null: low_hp_audio_player.play()
+		low_hp_audio_player.play()
 	else:
-		if low_hp_audio_player != null: low_hp_audio_player.stop()
+		low_hp_audio_player.stop()
 		progress_bar.tint_progress = normal_color
 
 func flash(duration: float = 0.35, color: Color = Color(3, 3, 3)) -> void:
