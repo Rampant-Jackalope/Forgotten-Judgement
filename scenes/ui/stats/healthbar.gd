@@ -62,8 +62,6 @@ enum LabelPlacement {
 
 var _flash_tween: Tween
 
-signal health_is_low()
-
 func _ready() -> void:
 	assert(health != null, "No health component assigned to Healthbar!")
 	assert(low_hp_audio_player != null)
@@ -99,7 +97,6 @@ func _on_health_changed(old: int, new: int) -> void:
 	if new < old:
 		flash()
 		audio_player.play()
-	if is_health_low(): health_is_low.emit() 
 
 func _update_bar_color() -> void:
 	if _flash_tween and _flash_tween.is_running():
