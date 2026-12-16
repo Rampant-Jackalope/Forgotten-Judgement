@@ -8,6 +8,7 @@ if {ENKI.ENKI_CHOICE} == "mock":
 	main_player: So, I should leave?
 	enki: No! Just... stop talking to me! I don't want to hear another word!
 	when_event: Looks like you hit a brick wall with Enki here, [pause=0.4]ask the bartender what to do next.
+	do DialogicFlags.has_talked_to(DialogicFlags.Npc.ENKI, true)
 	[end_timeline]
 if {ENKI.ENKI_CHOICE} == "apologize":
 	label win_fight_apologize

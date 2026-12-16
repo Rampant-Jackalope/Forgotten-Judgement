@@ -18,11 +18,17 @@ func _on_world_changed(in_2d: bool) -> void:
 
 	await get_tree().process_frame
 	if DialogicFlags.has_won_fight(DialogicFlags.Npc.ENKI):
-		# Runs enki/fight_win, which jumps to win_fight_mock or win_fight_lose (apologize) via ENKI.ENKI_CHOICE
+		# Runs enki/fight_win, which jumps to win_fight_mock or win_fight_lose via ENKI.ENKI_CHOICE
 		Util.get_player().run_locked_dialogue("enki/fight_win")
 	else:
 		# Runs enki/fight_lose, which jumps to lose_fight_mock or lose_fight_apologize via ENKI.ENKI_CHOICE
 		Util.get_player().run_locked_dialogue("enki/fight_lose")
 
 func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void:
+	# Play enki/intro on the first interaction, then default to enki/main afterwards
+	if !DialogicFlags.has_talked_to(DialogicFlags.Npc.ENKI):
+		DialogicFlags.set_talked_to(DialogicFlags.Npc.ENKI, true)
+		interactor.player.run_locked_dialogue("enki/intro")
+		return
+
 	interactor.player.run_locked_dialogue("enki/main")

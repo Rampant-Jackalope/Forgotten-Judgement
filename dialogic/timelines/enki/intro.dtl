@@ -1,5 +1,11 @@
 join enki left
 enki: Ah! A wandering soul has crept into my eternal domain! Do you wish to ogle my boundless treasure?
+main_player: Before that, do you happen to have a key to one of the rooms here?
+enki: A key? Hah! Do I look like some kind of hotel concierge to you?
+main_player: Well, you do seem to own quite a lot of things.
+enki: Naturally! Everything in this room belongs to me. Though I fail to see why I should hand out my possessions to strangers.
+main_player: I was just asking.
+enki: Then ask something worth my time!
 leave enki
 - Compliment his treasures.
 	join main_player left
@@ -41,11 +47,22 @@ leave enki
 		leave enki
 		- The smell in here is surprisingly soothing.
 			main_player: Sorry! The smell in here is surprisingly soothing. I guess I got a little too comfortable.
+			enki: Hm? Well... I suppose it is rather pleasant, isn't it?
+			main_player: Yeah, it's actually quite relaxing.
+			enki: Hah! Finally, someone with a little appreciation! Though I must admit, I may have gotten carried away with my story.
+			main_player: It was nice hearing about your past, Enki.
+			enki: Hmph[pause].[pause].[pause]. Don't get sentimental on me.[pause] But[pause].[pause].[pause]. thank you.[pause] It's been a long time since I've had someone to talk to.
+			jump enki/main/happy_ending_enki_jump
+			[end_timeline]
 		- It's been a long day.
-			main_player: Sorry, it's been a long day. I wasn't really paying attention.
-			enki: Hmph. Well, I suppose I can't expect everyone to appreciate a good story.
-			main_player: Maybe we can talk another time?
-			enki: Perhaps. Though next time, I expect you to stay awake!
+			main_player: Sorry,[pause] it's been a long day. I wasn't really paying attention.
+			enki: Oh? Well, I suppose I can't expect everyone to appreciate a good story.
+			main_player: Maybe we can talk another time.
+			enki: Perhaps. Though I wouldn't count on me repeating the whole thing.
+			main_player: Fair enough.
+			enki: Now, if you'll excuse me, I'd like to enjoy some peace and quiet.
+			when_event: Looks like you hit a brick wall with Enki here, [pause=0.4]ask the bartender what to do next.
+			do DialogicFlags.has_talked_to(DialogicFlags.Npc.ENKI, true)
 		- You're really boring, bro.
 			main_player: Honestly? You're really boring, bro.
 			enki: EXCUSE ME?!

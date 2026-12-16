@@ -109,6 +109,7 @@ variables={
 },
 "ENKI": {
 "ENKI_CHOICE": "",
+"HAS_ROOM_KEY": false,
 "TOUCH_COUNT": 0
 },
 "GLOBAL": {
