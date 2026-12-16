@@ -26,10 +26,6 @@ enum LabelPlacement {
 	set(value):
 		damage_sound = value
 		_update_damage_audio()
-@export var low_health_audio: AudioStream:
-	set(value):
-		low_health_audio = value
-
 @export_group("Subtitle")
 ## Subtitle text displayed below or on the health bar.
 @export var subtitle_text: String = "":
@@ -65,8 +61,6 @@ var _flash_tween: Tween
 func _ready() -> void:
 	assert(health != null, "No health component assigned to Healthbar!")
 	assert(low_hp_audio_player != null)
-	assert(low_health_audio != null)
-	low_hp_audio_player.stream = low_health_audio
 	
 	if progress_bar == null:
 		push_error("TextureProgressBar node not found under Healthbar!")

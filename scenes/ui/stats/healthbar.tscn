@@ -13,7 +13,6 @@ offset_right = 1.0
 offset_bottom = 9.0
 mouse_filter = 2
 script = ExtResource("1_dalnd")
-low_health_audio = ExtResource("5_mwo5v")
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=999517243]
 layout_mode = 0
