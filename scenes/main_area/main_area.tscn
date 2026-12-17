@@ -303,9 +303,11 @@ shape = SubResource("BoxShape3D_n043b")
 
 [node name="HurtAudioStream" type="AudioStreamPlayer" parent="Layout" unique_id=1121297271]
 stream = SubResource("AudioStreamRandomizer_17c66")
+bus = &"SFX"
 
 [node name="DeathAudioStream" type="AudioStreamPlayer" parent="Layout" unique_id=1463002036]
 stream = SubResource("AudioStreamRandomizer_45q2e")
+bus = &"SFX"
 
 [node name="PlayerMarkers" type="Node3D" parent="." unique_id=2129746180]
 
@@ -469,7 +471,7 @@ transform = Transform3D(0.4970601, 0, -0.86771613, 0, 1, 0, 0.86771613, 0, 0.497
 script = ExtResource("18_1nckv")
 mesh = NodePath("ShortLiquorBottle")
 
-[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=492821350]
+[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=1818281215]
 material_overlay = SubResource("ShaderMaterial_bc6i3")
 
 [node name="Interactable" type="Area3D" parent="Interactables/lethebottle" unique_id=491090495 node_paths=PackedStringArray("look_target")]
