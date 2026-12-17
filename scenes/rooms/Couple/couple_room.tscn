@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://dljy6uvplwk5g" path="res://scenes/rooms/Couple/candle_movement.gd" id="6_1u6yk"]
 [ext_resource type="PackedScene" uid="uid://btfa5w3bcmsgq" path="res://assets/environment/Couple/FirePlaceFire.gltf" id="6_ov34x"]
 [ext_resource type="Script" uid="uid://c446i53p63wu6" path="res://scenes/rooms/Couple/fire_movement.gd" id="8_328dx"]
+[ext_resource type="Script" uid="uid://ctgugt2cr0dw6" path="res://scripts/InspectableCollection.gd" id="9_fst3b"]
+[ext_resource type="Script" uid="uid://dk5a5fes34s6i" path="res://scripts/Inspectable.gd" id="9_ttjt1"]
 
 [sub_resource type="Curve" id="Curve_ov34x"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.65555555, 0.63043475), -1.3043476, -1.3043476, 0, 0, Vector2(0.9416666, 0.11956525), -2.145863, -2.145863, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -41,6 +43,29 @@ emission_energy_multiplier = 1.5
 material = SubResource("StandardMaterial3D_ov34x")
 size = Vector3(0.015, 0.025, 0.01)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ttjt1"]
+size = Vector3(0.9642334, 1.3671875, 0.30682373)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fst3b"]
+size = Vector3(0.9180908, 1.3343506, 0.38864136)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4ibil"]
+size = Vector3(0.9180908, 1.3343506, 0.37350464)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1vyga"]
+size = Vector3(0.4883499, 2.4919052, 0.48190308)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nvuay"]
+size = Vector3(1.287384, 1.8684998, 0.4242859)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_838bd"]
+size = Vector3(1.287384, 1.8684998, 0.41207886)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mu1k6"]
+size = Vector3(1.7614212, 1.1977158, 0.42819214)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4ibil"]
+
 [node name="CoupleRoom" type="Node3D" unique_id=1790509280]
 script = ExtResource("1_46pq2")
 
@@ -49,6 +74,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008865356, 2.6024628, 4.739
 omni_range = 11.431307
 
 [node name="CoupleRoom" parent="." unique_id=202098966 instance=ExtResource("1_effsx")]
+
+[node name="DeskFrameBeat" parent="CoupleRoom" index="14" unique_id=199589276]
+visible = false
 
 [node name="callback_door" parent="." unique_id=1742132657 instance=ExtResource("2_wniyq")]
 
@@ -104,6 +132,99 @@ randomness = 0.5
 process_material = SubResource("ParticleProcessMaterial_ov34x")
 draw_pass_1 = SubResource("PrismMesh_1u6yk")
 
+[node name="Inspectables" type="Node3D" parent="." unique_id=755350086 node_paths=PackedStringArray("interactables")]
+script = ExtResource("9_fst3b")
+interactables = {
+NodePath("Inspectable7"): NodePath("../CoupleRoom/MonaLisa"),
+NodePath("Inspectable6"): NodePath("../CoupleRoom/MonaLisaFlowers3"),
+NodePath("Inspectable5"): NodePath("../CoupleRoom/MonaLisaMandy"),
+NodePath("Inspectable4"): NodePath("../CoupleRoom/MonaLisaTameImpala"),
+NodePath("Inspectable3"): NodePath("../CoupleRoom/MonaLisaFlowers1"),
+NodePath("Inspectable2"): NodePath("../CoupleRoom/MonaLisaFlowers2"),
+NodePath("Inspectable"): NodePath("../CoupleRoom/MonaLisaMona_Lisa_thomas_kinkade_ass_painting"),
+NodePath("Inspectable8"): NodePath("../CoupleRoom/DeskFrameCouple")
+}
+
+[node name="Inspectable" type="Area3D" parent="Inspectables" unique_id=956330401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5245512, 2.091104, 10)
+script = ExtResource("9_ttjt1")
+inspect_image = "uid://blbw28djwypnw"
+metadata/_custom_type_script = "uid://dk5a5fes34s6i"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Inspectables/Inspectable" unique_id=1129537314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.054626465, 0.06933594, -0.15682983)
+shape = SubResource("BoxShape3D_ttjt1")
+
+[node name="Inspectable2" type="Area3D" parent="Inspectables" unique_id=1404371735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8918114, 1.5517738, 10)
+script = ExtResource("9_ttjt1")
+inspect_image = "uid://ccjepmmpdbukw"
+metadata/_custom_type_script = "uid://dk5a5fes34s6i"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Inspectables/Inspectable2" unique_id=1493003679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.120666504, -0.09112549, -0.1905365)
+shape = SubResource("BoxShape3D_fst3b")
+
+[node name="Inspectable3" type="Area3D" parent="Inspectables" unique_id=1231776507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2737083, 2.3958616, 10)
+script = ExtResource("9_ttjt1")
+inspect_image = "uid://dk7af53r0pgfe"
+metadata/_custom_type_script = "uid://dk5a5fes34s6i"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Inspectables/Inspectable3" unique_id=1990157652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.120666504, -0.09112549, -0.18296814)
+shape = SubResource("BoxShape3D_4ibil")
+
+[node name="Inspectable4" type="Area3D" parent="Inspectables" unique_id=446651103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.09034, 2.846559, 10)
+script = ExtResource("9_ttjt1")
+inspect_image = "uid://3x4qools1iec"
+metadata/_custom_type_script = "uid://dk5a5fes34s6i"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Inspectables/Inspectable4" unique_id=1583447302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3557701, -0.81721115, -0.23716736)
+shape = SubResource("BoxShape3D_1vyga")
+
+[node name="Inspectable5" type="Area3D" parent="Inspectables" unique_id=302903333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2720218, 2.0215504, 0.22771889)
+script = ExtResource("9_ttjt1")
+inspect_image = "uid://f7emujg3kw50"
+metadata/_custom_type_script = "uid://dk5a5fes34s6i"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Inspectables/Inspectable5" unique_id=1970835096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08879089, -0.076309204, -0.027175903)
+shape = SubResource("BoxShape3D_nvuay")
+
+[node name="Inspectable6" type="Area3D" parent="Inspectables" unique_id=1544212606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4955993, 2.0215504, 0.22771889)
+script = ExtResource("9_ttjt1")
+inspect_image = "uid://dv48dad1obhct"
+metadata/_custom_type_script = "uid://dk5a5fes34s6i"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Inspectables/Inspectable6" unique_id=522028896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08879089, -0.076309204, -0.03327942)
+shape = SubResource("BoxShape3D_838bd")
+
+[node name="Inspectable7" type="Area3D" parent="Inspectables" unique_id=1100661331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8546805, 2.0215504, 0.22771889)
+script = ExtResource("9_ttjt1")
+inspect_image = "uid://boffcabu6moh3"
+metadata/_custom_type_script = "uid://dk5a5fes34s6i"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Inspectables/Inspectable7" unique_id=1881739708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11940384, -0.0047950745, -0.025222778)
+shape = SubResource("BoxShape3D_mu1k6")
+
+[node name="Inspectable8" type="Area3D" parent="Inspectables" unique_id=682204691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.432014, 1.118004, 4.8967896)
+script = ExtResource("9_ttjt1")
+inspect_image = "uid://c7vpgmncixb46"
+metadata/_custom_type_script = "uid://dk5a5fes34s6i"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Inspectables/Inspectable8" unique_id=637424949]
+shape = SubResource("SphereShape3D_4ibil")
+
 [connection signal="interacted" from="callback_door" to="." method="_on_callback_door_interacted"]
 
+[editable path="CoupleRoom"]
 [editable path="Fire/FirePlaceFire"]
