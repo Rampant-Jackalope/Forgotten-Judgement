@@ -1,21 +1,46 @@
 if {ENKI.ENKI_CHOICE} == "mock":
 	label lose_fight_mock
+	join enki left
 	enki: Hah! And here I thought you might actually stand a chance!
+	leave enki
+	join main_player center
 	main_player: Alright, alright! You've made your point!
+	leave main_player
+	join enki left
 	enki: Have I?! Because I seem to recall you calling my collection worthless!
+	leave enki
+	join main_player center
 	main_player: I was just joking!
+	leave main_player
+	join enki left
 	enki: Hmph! Well, perhaps next time you'll think twice before insulting someone of my stature!
+	leave enki
+	join main_player center
 	main_player: So[pause].[pause].[pause]. can we talk?
+	leave main_player
+	join enki left
 	enki: Talk? Oh, now you want to talk? Well, I suppose I've got nothing better to do.
+	leave enki
+	join enki left
 	enki: You know, people never really appreciated my achievements when I was alive either...
 	jump enki/intro/enki_lore_dump
 	[end_timeline]
 if {ENKI.ENKI_CHOICE} == "apologize":
 	label lose_fight_apologize
+	join enki left
 	enki: Pathetic! Is that all you've got?
+	leave enki
+	join main_player center
 	main_player: Okay, okay! I'm sorry! I really didn't mean to upset you!
+	leave main_player
+	join enki left
 	enki: Oh, spare me! First you insult my treasures, then you challenge me, and now you expect me to accept your apology?
+	leave enki
+	join main_player center
 	main_player: I already said I was sorry!
+	leave main_player
+	join enki left
 	enki: And I already said I'm not interested! Now GET OUT OF MY ROOM!
+	leave enki
 	do DialogicFlags.lock_door("ENKI")
 	do PlayerPositionMarkers.transition("Enki_Outside")

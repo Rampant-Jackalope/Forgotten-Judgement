@@ -1,23 +1,27 @@
 do DialogicFlags.set_talked("COUPLE_GUY", true)
 join edward left
-edward (Angry): [shake=1]WHAT DO YOU WANT[/shake]
+edward (Angry): [shake=1]WHAT BUSINESS HAVE YOU HERE?!
 leave edward
 join main_player left
-main_player: [b]Wow[/b], [pause=0.5]back off big guy. What did [b]I[/b] do to you?
+main_player: [b]Wow.[/b] Back off, big guy. What did [b]I[/b] do to you?
 leave main_player
-Edward lets out a heavy sigh.
+when_event: [b]Edward[/b] takes a deep breath and adjusts his waistcoat.
 join edward (Idle) left
-edward (Idle): I am sorry...[pause=1] I let my emotions get the better of me.
-edward: [b]MY LOVER[/b] and I got into a [i]little[/i] argument.
+edward (Idle): ... My apologies.[pause] I fear my temper has rather gotten the better of me.
+edward: My [rainbow]beloved[/rainbow] wife and I have had a rather[pause].[pause].[pause]. [wave]spirited[/wave] disagreement.
 leave edward
 join main_player left
-main_player: Based on that reaction I don't think it was that small of an argument.
+main_player: Based on that reaction,[pause] I doubt it was [b]particularly[/b] [wave]spirited[/wave].
 leave main_player
-join edward left
-edward (Idle): I know I was very rude to you. But could you please try and help me resolve this?
-edward (Idle): I don't want to talk to her directly right now. Could you tell her that I do not appreciate her attitude?
-edward: She should not be talking to [shake=0.5]her lover[/shake] in such a way.
+join edward (Angry) left
+edward (Angry): Hmph.[pause] You have a point.
+edward (Idle): I know I was rude to you.[pause] But could you please help me settle this matter?
 leave edward
 join main_player left
-main_player: ...[pause=1]Fine.[pause=1] I will see what I can do.
+main_player: Why don't you just talk to her yourself?
 leave main_player
+join edward (Idle) left
+edward (Idle): Because I would rather not make things worse by speaking to her right now.
+edward: Because I would rather not make things worse by speaking to her right now.
+edward: A gentleman deserves at least a little respect from his own wife!
+edward: ... [pause=1] Fine. I will see what I can do.

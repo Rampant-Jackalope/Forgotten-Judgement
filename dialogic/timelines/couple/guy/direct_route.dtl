@@ -1,16 +1,14 @@
 join edward left
-edward: SHE WANTS [shake=0.5][b]ME[/b][/shake] TO SOLVE IT?? I'M ALWAYS DOING EVERYTHING.
-edward: [shake=0.5]I PROTECT HER,[pause=0.3] EARN FOR HER,[pause=0.3] LIVE FOR HER[/shake]
-leave edward
-join beatrice left
-beatrice: [shake=0.5]YOU DID ALL THAT OF YOUR OWN FREE WILL[/shake]
-leave beatrice
-join edward left
-edward: [shake=0.5]I WOULD NOT HAVE DONE THAT IF I KNEW THIS WAS GOING TO HAPPEN[/shake]
-edward: [shake=0.5]YOU ONLY HAD TO LISTEN AND DO AS [b]I[/b] SAY AND THEN THIS WOULD NOT HAVE BEEN A PROBLEM[/shake]
-leave edward
-join main_player left
-main_player: Ehm guys lets calm down and be civil about this
-leave main_player
-Beatrict and Edward look at you [shake=0.5][color=red]furiously[/color][/shake]
+edward: [b]MY WIFE?![/b] You dare tell me how I should treat my own wife?!
+edward: [shake=0.5]I GAVE UP MY FUTURE FOR THAT WOMAN!
+edward: My studies![pause] My travels![pause] My chance to become a great scholar!
+edward: All so I could protect her and make sure she was never alone!
+main_player: But did she ever ask you to give all that up?
+edward: [shake=0.5] THAT IS BESIDE THE POINT!
+edward: I have spent years looking after her, and this is the thanks I receive?!
+main_player: Perhaps you both gave up too much.
+edward: [color=red]YOU KNOW NOTHING ABOUT SACRIFICE![/color]
+when_event: Edward turns towards Beatrice, who has been listening to the conversation.
+edward: And YOU! Do you have something to say?!
+beatrice: Oh, I have plenty to say...
 do Utility.start_fight("couple_fight")

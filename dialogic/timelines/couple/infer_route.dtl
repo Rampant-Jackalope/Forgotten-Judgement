@@ -1,9 +1,11 @@
 join main_player left
 main_player: Ya'll both think more about eachother than yourselves
 main_player: If you only think about eachother you will never work on your own flaws.
-leave 
-Beatrice and Edward look at eachother and begin to realise their mistakes.
-join beatrice left
+leave main_player
+join edward left
+join beatrice right
+when_event: Beatrice and Edward look at eachother and begin to realise their mistakes.
+leave edward
 beatrice: Well what do you suggest we do?
 leave beatrice
 - Split up

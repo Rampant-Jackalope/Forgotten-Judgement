@@ -1,28 +1,51 @@
 join enki left
 enki: <Ah. Glad you're here./Back so soon?>
+leave enki
 - Give trinket | [if Inventory.has_item("enki_trinket")] [else="hide"]
 	if {ENKI.HAS_ROOM_KEY} == false:
-		leave enki
 		do Inventory.remove("enki_trinket")
 		join main_player left
 		main_player: I believe this belongs to you. I found it among your belongings.
 		leave main_player
 		join enki left
 		enki: Wait... Is that...?
+		leave enki
+		join main_player center
 		main_player: You mentioned it was something your mother gave you.
+		leave main_player
+		join enki left
 		enki: I... I never thought I'd see this again.
+		leave enki
+		join main_player center
 		main_player: You seemed rather fond of it.
+		leave main_player
+		join enki left
 		enki: Hmph. Sentimental nonsense, really. But... it means more to me than all the gold in this room.
+		leave enki
+		join main_player center
 		main_player: So, even someone like you has something they treasure beyond money?
+		leave enki
+		join enki left
 		enki: Don't get carried away! This doesn't mean you can start touching my other belongings.
+		leave enki
+		join main_player left
 		main_player: Wouldn't dream of it.
+		leave main_player
+		join enki left
 		enki: Still... I suppose I owe you some thanks. It's been a very long time since anyone did something like this for me.
+		leave enki
 		label happy_ending_enki_jump
 		main_player: Does that mean you might help me find a room?
+		join enki left
 		enki: Hah! Always looking for something, aren't you?
 		enki: Very well. Take this. It's the key to one of the rooms here. Consider it a token of my appreciation.
+		leave enki
+		join main_player center
 		main_player: Thanks, Enki.
+		leave main_player
+		join enki left
 		enki: Don't mention it. And do try not to lose it. I won't be handing out another one!
+		leave enki
 		do Inventory.grant_item("room_key")
 		do PlayerStats.add_empathy()
 		do DialogicFlags.set_is_happy_ending("ENKI", true)
@@ -31,20 +54,45 @@ enki: <Ah. Glad you're here./Back so soon?>
 		[end_timeline]
 	else:
 		do Inventory.remove("enki_trinket")
+		join main_player center
 		main_player: I believe this belongs to you. I found it among your belongings.
+		leave main_player
+		join enki left
 		enki: Wait... Is that...?
+		leave enki
 		main_player: You mentioned it was something your mother gave you.
+		join enki left
 		enki: I... I never thought I'd see this again.
+		leave enki
+		join main_player center
 		main_player: You seemed rather fond of it.
+		leave main_player
+		join enki left
 		enki: Hmph. Sentimental nonsense, really. But... it means more to me than all the gold in this room.
+		leave enki
+		join main_player center
 		main_player: So, even someone like you has something they treasure beyond money?
+		leave main_player
+		join enki left
 		enki: Don't get carried away! This doesn't mean you can start touching my other belongings.
-		enki: Wouldn't dream of it.
+		leave enki
+		join main_player left
+		main_player: Wouldn't dream of it.
+		leave main_player
+		join enki left
 		enki: Still... I suppose I owe you some thanks. It's been a very long time since anyone did something like this for me.
+		leave enki
+		join main_player center
 		main_player: I'm glad I could help.
+		join enki left
 		enki: Hmph. Well, you've already got your room key, so I suppose there's nothing else I can offer you.
+		leave enki
+		join main_player center
 		main_player: Your gratitude is more than enough.
+		leave main_player
+		join enki left
 		enki: Don't push your luck! Now, leave me to enjoy a little peace and quiet.
+		leave enki
 		do PlayerStats.add_empathy()
 		do DialogicFlags.set_is_happy_ending("ENKI", true)
 		do DialogicFlags.has_talked_to(DialogicFlags.Npc.ENKI, true)

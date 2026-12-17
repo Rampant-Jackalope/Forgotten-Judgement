@@ -8,7 +8,7 @@ edward: I'm still not sure about splitting up
 leave edward
 - Hand over travel guide | [if Inventory.has_item("travel_guide") == true]
 	do Inventory.remove("travel_guide")
-	You hand edward the travel guide and you see his eyes light up
+	when_event: You hand edward the travel guide and you see his eyes light up
 	join edward left
 	edward: Hmm I think I made my decision about my relationship with Beatrice
 	if {COUPLE.GUY.HANDED_END_UNLOCK_ITEM} == true:

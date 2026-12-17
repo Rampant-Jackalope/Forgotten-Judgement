@@ -10,8 +10,8 @@ func _ready() -> void:
 
 func _on_world_changed(in_2d: bool) -> void:
 	if in_2d: return
-
-	if Dialogic.VAR.COUPLE.ENDED && DialogicFlags.has_won_fight(DialogicFlags.Npc.COUPLE_GIRL):
+	
+	if Dialogic.VAR.COUPLE.ENDED && DialogicFlags.has_won_fight(DialogicFlags.Npc.COUPLE_GIRL) and WorldManager.instance.previous_2d_world == "couple_fight":
 		await Util.get_player().run_locked_dialogue("couple/post_fight")
 
 # runtime check to avoid timing issues

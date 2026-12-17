@@ -1,19 +1,32 @@
 do DialogicFlags.set_talked("COUPLE_GIRL", true)
 join beatrice left
-beatrice: How [shake=1]annoying[/shake] of you to barge into our room.
+beatrice: How utterly [shake=1]rude[/shake] of you to simply barge into our private quarters!
 leave beatrice
 join main_player left
-main_player: [b]Wow[/b], [pause=0.5]calm down. What did [b]I[/b] do to you?
+main_player: [b]Wow.[/b] Calm down. What did [b]I[/b] do to you?
 leave main_player
 join beatrice left
-beatrice: ...[pause=0.5]I'm sorry. You're right and I should not have snapped at you. It's just[pause=1]...[pause=1] I am really annoyed at the moment.
+beatrice: ... Oh. [pause=0.5] Yes, quite right. My apologies. I suppose I have been rather unpleasant today.
 leave beatrice
 join main_player left
-main_player: [i]Oh?[/i] Did something happen?
+main_player: [i]Something on your mind?[/i]
 leave main_player
 join beatrice left
-beatrice: I got into a fight with that [b]moron[/b] over there. Maybe you can help me resolve this issue.
-beatrice: [b]He[/b] always knew what to do.
+beatrice: You could say that.[pause=0.5] I have just had a rather unfortunate disagreement with that [b]gentleman[/b] over there.
 leave beatrice
-main_player: ...[pause=1]I will see what I can do.
+main_player: Your husband?
 leave main_player
+join beatrice left
+beatrice: Unfortunately, yes. Though at present, I would hardly call him a gentleman.
+beatrice: He used to know exactly what to say. What to do. He always seemed to have everything under control.
+leave beatrice
+join main_player center
+main_player: And now?
+leave main_player
+join beatrice left
+beatrice: Now he seems to have misplaced both his manners and his common sense.
+beatrice: Perhaps you could be of some assistance? I would very much like to settle this matter without having to endure another one of his speeches.
+leave beatrice
+join main_player center
+main_player: ... [pause=1] I'll see what I can do.
+leave beatrice

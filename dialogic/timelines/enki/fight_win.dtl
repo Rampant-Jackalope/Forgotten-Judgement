@@ -1,27 +1,57 @@
 if {ENKI.ENKI_CHOICE} == "mock":
 	label win_fight_mock
+	join enki left
 	enki: What?! How... How could you possibly defeat me?!
+	leave enki
+	join main_player center
 	main_player: Looks like your eternal domain wasn't so eternal after all.
+	leave main_player
+	join enki left
 	enki: Don't you dare mock me again!
+	leave enki
+	join main_player left
 	main_player: Come on, can't we just talk?
+	leave main_player
+	join enki left
 	enki: TALK?! I've had quite enough of you! First you insult my collection, then you defeat me in my own domain!
+	leave enki
+	join main_player center
 	main_player: So, I should leave?
+	leave main_player
+	join enki left
 	enki: No! Just... stop talking to me! I don't want to hear another word!
+	leave enki
 	when_event: Looks like you hit a brick wall with Enki here, [pause=0.4]ask the bartender what to do next.
 	do DialogicFlags.has_talked_to(DialogicFlags.Npc.ENKI, true)
 	[end_timeline]
 if {ENKI.ENKI_CHOICE} == "apologize":
 	label win_fight_apologize
+	join enki center
 	enki: What?! Impossible! How could you possibly defeat me?!
+	leave enki
+	join main_player center
 	main_player: I told you I'd get that key.
+	leave main_player
+	join enki left
 	enki: Hmph... Fine. You've earned it.
+	leave enki
+	join main_player center
 	main_player: Look, I'm sorry about earlier. I shouldn't have mocked your treasures.
+	leave main_player
+	join enki left
 	enki: Hmph... I suppose I was being rather difficult myself.
+	leave enki
+	join main_player center
 	main_player: So, we're good?
+	leave main_player
+	join enki left
 	enki: Don't push your luck! But... perhaps you're not entirely hopeless.
 	enki: Here. Take this key. You've earned it.
+	leave enki
 	when_event: Enki gave you the room key because he realised he's a stubborn rich [wave]asshole[/wave].
+	join enki left
 	enki: Now, if you'll excuse me, I have a reputation to maintain.
+	leave enki
 	do Inventory.grant_item("room_key")
 	do DialogicFlags.set_happy_ending()
 	[end_timeline]
