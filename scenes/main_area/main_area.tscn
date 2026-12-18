@@ -9,15 +9,25 @@
 [ext_resource type="PackedScene" uid="uid://hkjkwn1k3y4f" path="res://scenes/rooms/Couple/couple_room.tscn" id="4_oklbc"]
 [ext_resource type="PackedScene" uid="uid://02q2ligg823" path="res://scenes/interactables/open_close_door.tscn" id="5_aks2q"]
 [ext_resource type="AudioStream" uid="uid://dta2ivxirhs87" path="res://assets/environment/Hallway_Loop.ogg" id="6_2ohfk"]
+[ext_resource type="Script" uid="uid://c3f6e3bi8u8sp" path="res://scenes/main_area/touch_cacti.gd" id="6_n043b"]
 [ext_resource type="PackedScene" uid="uid://c57wi3vh6c2m1" path="res://scenes/interactables/side_dependant_callback_door.tscn" id="7_1nckv"]
 [ext_resource type="Script" uid="uid://ekxr7qjrc5js" path="res://scripts/area_music.gd" id="7_7nb7r"]
 [ext_resource type="Script" uid="uid://cpfvjpn4c0gfh" path="res://scripts/PlayerMarker.gd" id="9_2wd05"]
 [ext_resource type="Script" uid="uid://cm0kbm6ke6bor" path="res://scenes/main_area/GuestDoor.gd" id="9_4gj5b"]
 [ext_resource type="PackedScene" uid="uid://7vpu5man3hrg" path="res://assets/environment/Barstool.gltf" id="10_18u1t"]
+[ext_resource type="AudioStream" uid="uid://4agm8l40o3o1" path="res://assets/sounds/planter_interactions/Tom_Scream_1.wav" id="11_2jv7p"]
+[ext_resource type="AudioStream" uid="uid://d16x83abuh0ax" path="res://assets/sounds/planter_interactions/Gachi_scream.mp3" id="11_17c66"]
 [ext_resource type="PackedScene" uid="uid://cyrymm3u5uypo" path="res://scenes/interactables/double_callback_door.tscn" id="12_3jgwd"]
+[ext_resource type="AudioStream" uid="uid://cwq37sst1x8aj" path="res://assets/sounds/planter_interactions/Metal_Gear_Solid_Snake_death_scream_sound_effect.wav" id="12_77an5"]
+[ext_resource type="AudioStream" uid="uid://c5dv7p6r0fu7h" path="res://assets/sounds/planter_interactions/Tom_Scream_2.wav" id="12_o3snf"]
 [ext_resource type="PackedScene" uid="uid://bdb6nwgqab60b" path="res://scenes/interactables/locked_door.tscn" id="12_yglnl"]
+[ext_resource type="AudioStream" uid="uid://devqe55xd85t6" path="res://assets/sounds/planter_interactions/Tom_Scream_3.wav" id="13_w8eiv"]
+[ext_resource type="AudioStream" uid="uid://dxmpqsc5jynhv" path="res://assets/sounds/planter_interactions/Tom_Scream_4.wav" id="14_cl2ks"]
+[ext_resource type="AudioStream" uid="uid://cybiobgdjpu63" path="res://assets/sounds/planter_interactions/Tom_Scream_5.wav" id="15_w8eiv"]
+[ext_resource type="AudioStream" uid="uid://1r3hyupu4nvg" path="res://assets/sounds/planter_interactions/Tom_Scream_6.wav" id="16_cl2ks"]
 [ext_resource type="Script" uid="uid://c44geavicvyn7" path="res://scripts/simple_interaction_highlighter.gd" id="16_q0nb6"]
 [ext_resource type="Script" uid="uid://dk5a5fes34s6i" path="res://scripts/Inspectable.gd" id="17_4gj5b"]
+[ext_resource type="AudioStream" uid="uid://droba0rx26ono" path="res://assets/sounds/planter_interactions/Tom_Scream_7.wav" id="17_cl2ks"]
 [ext_resource type="PackedScene" uid="uid://etnqpunjlxyd" path="res://assets/environment/lethebottle.gltf" id="17_q0nb6"]
 [ext_resource type="Script" uid="uid://d1o4p6gfv4y15" path="res://assets/environment/lethebottle.gd" id="18_1nckv"]
 [ext_resource type="Script" uid="uid://f2gpkkmmd74h" path="res://scripts/Interactable.gd" id="18_4gj5b"]
@@ -29,6 +39,27 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_seols"]
 size = Vector3(18.058624, 7.540039, 27.101135)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_45q2e"]
+size = Vector3(3.6738281, 1, 0.8768921)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n043b"]
+size = Vector3(3.4743652, 1, 0.67089844)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_17c66"]
+streams_count = 7
+stream_0/stream = ExtResource("11_2jv7p")
+stream_1/stream = ExtResource("12_o3snf")
+stream_2/stream = ExtResource("13_w8eiv")
+stream_3/stream = ExtResource("14_cl2ks")
+stream_4/stream = ExtResource("15_w8eiv")
+stream_5/stream = ExtResource("16_cl2ks")
+stream_6/stream = ExtResource("17_cl2ks")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_45q2e"]
+streams_count = 2
+stream_0/stream = ExtResource("11_17c66")
+stream_1/stream = ExtResource("12_77an5")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seols"]
 shading_mode = 0
@@ -217,8 +248,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.563387, 3.8146973e-06, 85.
 [node name="CoupleRoom" parent="Rooms" unique_id=1790509280 instance=ExtResource("4_oklbc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.28803, 0, 29.42532)
 
-[node name="Layout" parent="." unique_id=965524540 instance=ExtResource("1_81n4i")]
+[node name="Layout" parent="." unique_id=965524540 node_paths=PackedStringArray("_planters", "death_audio_stream_player", "hurt_audio_stream_player") instance=ExtResource("1_81n4i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8146973e-05, 0.0005904436, -0.001231432)
+script = ExtResource("6_n043b")
+_planters = {
+NodePath("Interactable"): NodePath("Planter1"),
+NodePath("Interactable2"): NodePath("Planter2"),
+NodePath("Interactable3"): NodePath("Planter3")
+}
+highlight_shader = ExtResource("19_2vh6m")
+death_audio_stream_player = NodePath("DeathAudioStream")
+hurt_audio_stream_player = NodePath("HurtAudioStream")
 
 [node name="Area3D" type="Area3D" parent="Layout" unique_id=261979513]
 collision_mask = 4
@@ -233,6 +273,41 @@ area = NodePath("..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Layout/Area3D" unique_id=340746519]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5331879, 3.7612305, 13.512054)
 shape = SubResource("BoxShape3D_seols")
+
+[node name="Interactable" type="Area3D" parent="Layout" unique_id=285368671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.383, 4.62, 0)
+script = ExtResource("18_4gj5b")
+metadata/_custom_type_script = "uid://f2gpkkmmd74h"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Layout/Interactable" unique_id=1603580443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.044921845, 0, 0.4279964)
+shape = SubResource("BoxShape3D_45q2e")
+
+[node name="Interactable2" type="Area3D" parent="Layout" unique_id=1276721972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.890602, 4.62, 4.0739803)
+script = ExtResource("18_4gj5b")
+metadata/_custom_type_script = "uid://f2gpkkmmd74h"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Layout/Interactable2" unique_id=296424841]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.13772583, 0, 0)
+shape = SubResource("BoxShape3D_45q2e")
+
+[node name="Interactable3" type="Area3D" parent="Layout" unique_id=1794750539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8138455, 4.62, 11.36308)
+script = ExtResource("18_4gj5b")
+metadata/_custom_type_script = "uid://f2gpkkmmd74h"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Layout/Interactable3" unique_id=833730340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12341297, 0, -0.53365135)
+shape = SubResource("BoxShape3D_n043b")
+
+[node name="HurtAudioStream" type="AudioStreamPlayer" parent="Layout" unique_id=1121297271]
+stream = SubResource("AudioStreamRandomizer_17c66")
+bus = &"SFX"
+
+[node name="DeathAudioStream" type="AudioStreamPlayer" parent="Layout" unique_id=1463002036]
+stream = SubResource("AudioStreamRandomizer_45q2e")
+bus = &"SFX"
 
 [node name="PlayerMarkers" type="Node3D" parent="." unique_id=2129746180]
 
@@ -396,7 +471,7 @@ transform = Transform3D(0.4970601, 0, -0.86771613, 0, 1, 0, 0.86771613, 0, 0.497
 script = ExtResource("18_1nckv")
 mesh = NodePath("ShortLiquorBottle")
 
-[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=417387000]
+[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=1818281215]
 material_overlay = SubResource("ShaderMaterial_bc6i3")
 
 [node name="Interactable" type="Area3D" parent="Interactables/lethebottle" unique_id=491090495 node_paths=PackedStringArray("look_target")]
@@ -441,4 +516,5 @@ expand = true
 [connection signal="b_interacted" from="Interactables/BackstageDoor/SideDependantCallbackDoor" to="Interactables/BackstageDoor" method="_on_side_dependant_callback_door_b_interacted"]
 [connection signal="interacted" from="Interactables/AuditoriumDoor/DoubleCallbackDoor" to="Interactables/AuditoriumDoor" method="_on_double_callback_door_interacted"]
 
+[editable path="Layout"]
 [editable path="Interactables/lethebottle"]
