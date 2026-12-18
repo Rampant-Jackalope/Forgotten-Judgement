@@ -22,6 +22,7 @@ jump couple/infer_route/
 [end_timeline]
 label post_fight_loss
 when_event: You fall to the ground, unable to continue fighting.
+when_event: You wake up in front of the bar, but you can still hear the couple fighting through the walls.
 beatrice: Good heavens![pause] Is that really all you can manage?
 edward: A rather poor attempt, if you ask me.
 main_player: Ugh... Could you two PLEASE just stop?!
@@ -31,8 +32,9 @@ main_player: I was only trying to help...
 beatrice: Well, your help has been most unwelcome!
 edward: I suggest you leave before we lose what little patience we have left.
 beatrice: And do not come back unless you have something useful to say!
-when_event: Beatrice and Edward turn away from you and return to their argument.
-when_event: You are kicked out of the room.
-do DialogicFlags.lock_door("OVERWORKER", true)
-do PlayerPositionMarkers.transition("Couple_Outside")
+when_event: Beatrice and Edward turn away from you and return to their argument [i]on a lower volume[/i].
+when_event: The bartender looks at you with a slight chuckle.
+join bartender left
+bartender: Maybe you should take it easy and try to resolve their [shake=0.5]fight[/shake] later,[pause] friend.
+leave bartender
 [end_timeline]

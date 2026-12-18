@@ -13,7 +13,7 @@ func _ready() -> void:
 func _on_world_changed(in_2d: bool) -> void:
 	if in_2d:
 		return
-	if WorldManager.instance.previous_2d_world != "couple_fight":
+	if WorldManager.previous_2d_world != "couple_fight":
 		return
 	# Only one side of the couple should trigger the shared post-fight dialogue
 	if _self != DialogicFlags.Npc.COUPLE_GIRL:
