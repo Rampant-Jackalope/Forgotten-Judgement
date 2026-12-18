@@ -13,6 +13,8 @@ beatrice: And what do I get in return? Endless complaints!
 	when_event: Beatrice turns towards Edward, who has been listening to the conversation.
 	beatrice: And YOU! Do you have something to say?!
 	edward: Oh, I certainly do...
+	jump couple/direct-fight/
+	[end_timeline]
 - Don't be a hypocrite.
 	main_player: Perhaps he feels the same way about you.
 	beatrice: [shake=0.5] HOW DARE YOU?!
@@ -23,3 +25,5 @@ beatrice: And what do I get in return? Endless complaints!
 	when_event: Beatrice turns towards Edward, who has been listening to the conversation.
 	beatrice: And YOU! Do you have something to say?!
 	edward: Oh, I certainly do...
+	jump couple/direct-fight/
+	[end_timeline]

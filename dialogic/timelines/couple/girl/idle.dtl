@@ -1,5 +1,5 @@
 join beatrice left
-beatrice: <You are not my husband,[pause=0.5] so what do you want/It will take a long time to trust you like I trust edward>
+beatrice: <You are not my husband, [pause=0.5]so I would appreciate it if you stopped following me around./I do not believe we have been properly introduced. [pause=0.5]Not that I particularly wish to be/Edward used to have such lovely manners. [pause=0.5]I wonder where they went../If you are here to give me advice about marriage,[pause=0.5] I suggest you keep it to yourself./I have quite enough to worry about without talking to strangers./I do miss painting...[pause=0.5] Though complaining about Edward has become quite a hobby of mine.>
 leave beatrice
 [end_timeline]
 label infer

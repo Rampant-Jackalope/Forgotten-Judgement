@@ -1,5 +1,38 @@
-when_event: You notice that both Edward and Beatrice seem to be getting tired
+label post_fight_win
+when_event: You notice that both Beatrice and Edward are getting tired.
 join main_player left
-main_player: Guys please just talk it out. I don't want to feel pain anymore due to you not getting along.
+main_player: Could you two [shake=0.5]PLEASE[/shake] just talk to each other?[pause=0.4] I am getting rather tired of being caught in the middle of your marriage problems.
 leave main_player
-INSERT OTHER DIALOGUE FOR THEM REALIZING THEIR MISTAKES AND THEN JUMP TO THE SHARED TIMELINE FOR THAT SECTION (SHARED BY THE INFER ROUTE)
+beatrice: Oh, do stop complaining! You have no idea how tiring this has been for me.
+edward: You?! I have been the one listening to your endless complaints!
+beatrice: [shake=0.5] ENDLESS COMPLAINTS?!
+edward: Oh, do not start again!
+main_player: [pause].[pause].[pause].[pause] You know what? Never mind.
+when_event: Beatrice and Edward fall silent for a moment.
+beatrice: I suppose... I have not been very kind to Edward's feelings.
+edward: Nor have I been very kind to yours.
+beatrice: We have both given up quite a lot, haven't we?
+edward: More than I care to admit.
+beatrice: Perhaps we should have thought about that sooner.
+edward: Perhaps we should.
+edward: And perhaps a little less shouting.
+beatrice: [shake=0.5] I BEG YOUR PARDON?!
+main_player: So...[pause] are you two going to work things out?
+jump couple/infer_route/
+[end_timeline]
+label post_fight_loss
+when_event: You fall to the ground, unable to continue fighting.
+beatrice: Good heavens![pause] Is that really all you can manage?
+edward: A rather poor attempt, if you ask me.
+main_player: Ugh... Could you two PLEASE just stop?!
+beatrice: Oh, do be quiet! You have caused quite enough trouble already.
+edward: Indeed! First you meddle in our marriage, and now you expect us to show mercy?
+main_player: I was only trying to help...
+beatrice: Well, your help has been most unwelcome!
+edward: I suggest you leave before we lose what little patience we have left.
+beatrice: And do not come back unless you have something useful to say!
+when_event: Beatrice and Edward turn away from you and return to their argument.
+when_event: You are kicked out of the room.
+do DialogicFlags.lock_door("OVERWORKER", true)
+do PlayerPositionMarkers.transition("Couple_Outside")
+[end_timeline]

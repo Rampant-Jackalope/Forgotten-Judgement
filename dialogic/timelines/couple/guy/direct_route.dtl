@@ -11,4 +11,5 @@ edward: [color=red]YOU KNOW NOTHING ABOUT SACRIFICE![/color]
 when_event: Edward turns towards Beatrice, who has been listening to the conversation.
 edward: And YOU! Do you have something to say?!
 beatrice: Oh, I have plenty to say...
-do Utility.start_fight("couple_fight")
+jump couple/direct-fight/
+[end_timeline]
