@@ -33,9 +33,9 @@ func _on_world_changed(in_2d: bool) -> void:
 
 	_handling_post_fight = false
 
-# runtime check to avoid timing issues
+# Runtime check to avoid timing issues
 @abstract func _get_timeline_prefix() -> String
-# runtime check to avoid timing issues
+# Runtime check to avoid timing issues
 @abstract func _partner() -> DialogicFlags.Npc
 
 func _has_route_been_selected() -> bool:

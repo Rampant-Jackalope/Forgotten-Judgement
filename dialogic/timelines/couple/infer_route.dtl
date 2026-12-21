@@ -1,34 +1,106 @@
 join main_player left
-main_player: Ya'll both think more about eachother than yourselves
-main_player: If you only think about eachother you will never work on your own flaws.
+main_player: You two spend so much time [shake=0.5]worrying[/shake] about each other that you have [wave]forgotten[/wave] to think about yourselves.
+join beatrice left
+beatrice: Pardon me?
+join edward right
+edward: I beg your pardon?!
+leave edward
+main_player: Beatrice,[pause=0.4] you have spent years trying to make sure Edward never feels alone again.
+leave beatrice
+join edward right
+main_player: And Edward, [pause=0.4] you have spent years trying to protect Beatrice from everything.
+leave edward
+main_player: But when was the last time either of you thought about what you actually wanted?
 leave main_player
 join edward left
 join beatrice right
-when_event: Beatrice and Edward look at eachother and begin to realise their mistakes.
+when_event: Beatrice and Edward look at each other.
 leave edward
-beatrice: Well what do you suggest we do?
+beatrice: Well...[pause] I suppose it has been quite some time.
 leave beatrice
-- Split up
+join edward left
+edward: I must admit, I have not thought about it much.
+leave edward
+join main_player center
+main_player: You don't have to stop caring about each other.[pause] You just need to stop making each other your only reason to live.
+leave main_player
+join beatrice left
+beatrice: ... [pause]That is rather hard to hear.
+leave beatrice
+join edward left
+edward: But I fear you may be right.
+leave edward
+join beatrice left
+beatrice: I suppose we have both been rather selfish in our own ways.
+leave beatrice
+join edward left
+edward: Perhaps. We have spent so long trying to make each other happy that we forgot what made ourselves happy.
+leave edward
+join main_player center
+main_player: So, what do you think you should do now?
+leave main_player
+join beatrice left
+beatrice: That is a rather difficult question...
+leave beatrice
+join edward left
+edward: Perhaps you could give us your opinion?
+leave edward
+- I think you two should go your separate ways.
 	set {COUPLE.SPLITTING_UP} = true
 	jump split_up
-- Stay together
+- I think you two should stay together.
 	set {COUPLE.SPLITTING_UP} = false
 	jump stay_together
 label split_up
+main_player: I think you two should go your separate ways.
 join beatrice left
-beatrice: ...[pause=0.5]Maybe its for the best. I have sacrificed too much. But i'm not sure if I really want to split up
+beatrice: ... [pause=0.5] You really think so?
+main_player: You have both given up so much of yourselves for this relationship.
 leave beatrice
 join edward left
-edward: It hurts too much to make a decision as of now
+edward: I cannot deny that.
 leave edward
+beatrice: I have spent so many years trying to be the perfect wife that I hardly remember who I was before.
+edward: And I have spent so many years trying to be the perfect husband that I have forgotten the dreams I once had.
+beatrice: I still love you, Edward. But I am not sure that love is enough anymore.
+edward: Nor am I, my dear.
+beatrice: I suppose it is time I found out what happened to that young woman who wanted to become a painter.
+edward: And perhaps it is time I found out if there is still a scholar left in me.
+main_player: You can care about someone without spending your whole life looking after them.
+beatrice: ... [pause]You are right.
+edward: I believe our time together as a couple has come to an end.
+beatrice: It has. And perhaps that is not such a terrible thing after all.
+edward: I wish you nothing but happiness, Beatrice.
+beatrice: And I wish you the same, Edward.
+when_event: Beatrice and Edward share one final embrace before stepping away from each other.
+beatrice: Thank you for helping us understand.
+edward: Yes. Perhaps this is for the best.
+when_event: They turn away, each lost in their own thoughts.
+do DialogicFlags.set_is_happy_ending("COUPLE_GIRL", true)
+do DialogicFlags.set_is_happy_ending("COUPLE_GUY", true)
 [end_timeline]
 label stay_together
-join edward left
-edward: I agree we have come too far to give up on this relationship
-leave edward
-join beatrice left
-beatrice: Yes, I hope we can stay together even longer. There is no need to get hung up on the past.
-leave beatrice
+main_player: I think you two should stay together.
+beatrice: You really think so?
+main_player: You have built a life together.[pause] That doesn't mean you have to keep making the same mistakes.
+edward: I suppose we have been rather foolish.
+beatrice: Oh, do not be so hard on yourself, darling. I have been just as foolish.
+edward: We have spent so long trying to protect each other that we forgot to enjoy life.
+beatrice: Perhaps we should give each other a little more freedom.
+edward: And perhaps I could finally return to my studies.
+beatrice: And I could start painting again!
+edward: Provided you promise not to paint me as some dreadful old man.
+beatrice: I make no such promises.
+when_event: Both characters share a small laugh.
+beatrice: I suppose there is still much we can do together.
+edward: Indeed.[pause=0.4] And this time,[pause=0.2] we shall make room for our own dreams as well.
+beatrice: We have quite a lot of work ahead of us,[pause] darling.
+edward: Quite. But I believe we can manage.
+when_event: Beatrice and Edward embrace.
+beatrice: Thank you for helping us see what we have been missing.
+edward: Yes. You have been surprisingly helpful for someone who simply walked into our room.
+main_player: You're welcome...[pause] I think.
+when_event: Beatrice and Edward return to their conversation, now with a smile.
 do DialogicFlags.set_is_happy_ending("COUPLE_GIRL", true)
 do DialogicFlags.set_is_happy_ending("COUPLE_GUY", true)
 [end_timeline]
