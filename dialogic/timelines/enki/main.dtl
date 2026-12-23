@@ -68,7 +68,7 @@ leave enki
 		main_player: You seemed rather fond of it.
 		leave main_player
 		join enki left
-		enki: Hmph. Sentimental nonsense, really. But... it means more to me than all the gold in this room.
+		enki: Hmph. Sentimental nonsense, really. But... it means more to me than all the copper in this room.
 		leave enki
 		join main_player center
 		main_player: So, even someone like you has something they treasure beyond money?

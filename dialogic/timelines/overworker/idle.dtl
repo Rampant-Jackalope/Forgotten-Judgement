@@ -26,6 +26,6 @@ leave overworker
 [end_timeline]
 label downstairs
 join overworker left
-overworker: <Thanks again pal[pause=0.4], go explore the mansion for a bit[pause=0.6]./Once you're done here i am ready to ascend,[pause=0.4] thanks again kid[pause=0.6].>
+overworker: <Thanks again pal[pause=0.4], go explore the mansion for a bit[pause=0.6]./ Once you're done here I am ready to ascend,[pause=0.4] thanks again kid[pause=0.6].>
 leave overworker
 [end_timeline]

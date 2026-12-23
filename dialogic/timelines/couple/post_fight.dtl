@@ -5,7 +5,7 @@ main_player: Could you two [shake=0.5]PLEASE[/shake] just talk to each other?[pa
 leave main_player
 beatrice: Oh, do stop complaining! You have no idea how tiring this has been for me.
 edward: You?! I have been the one listening to your endless complaints!
-beatrice: [shake=0.5] ENDLESS COMPLAINTS?!
+beatrice: [shake=0.5]ENDLESS COMPLAINTS?![/shake]
 edward: Oh, do not start again!
 main_player: [pause].[pause].[pause].[pause] You know what? Never mind.
 when_event: Beatrice and Edward fall silent for a moment.
@@ -16,7 +16,7 @@ edward: More than I care to admit.
 beatrice: Perhaps we should have thought about that sooner.
 edward: Perhaps we should.
 edward: And perhaps a little less shouting.
-beatrice: [shake=0.5] I BEG YOUR PARDON?!
+beatrice: [shake=0.5]I BEG YOUR PARDON?![/shake]
 main_player: So...[pause] are you two going to work things out?
 jump couple/infer_route/
 [end_timeline]
@@ -32,9 +32,9 @@ main_player: I was only trying to help...
 beatrice: Well, your help has been most unwelcome!
 edward: I suggest you leave before we lose what little patience we have left.
 beatrice: And do not come back unless you have something useful to say!
-when_event: Beatrice and Edward turn away from you and return to their argument [i]on a lower volume[/i].
+when_event: Beatrice and Edward turn away from you and return to their argument [i]with a lower volume[/i].
 when_event: The bartender looks at you with a slight chuckle.
 join bartender left
-bartender: Maybe you should take it easy and try to resolve their [shake=0.5]fight[/shake] later,[pause] friend.
+bartender: Maybe you should take it easy and try to resolve their [shake=0.5]fight[/shake] later,[pause] pal.
 leave bartender
 [end_timeline]

@@ -1,32 +1,28 @@
 join enki left
 enki: Ah! A wandering soul has crept into my eternal domain! Do you wish to ogle my boundless treasure?
 leave enki
-join main_player center
 main_player: Before that, do you happen to have a key to one of the rooms here?
 leave main_player
 join enki left
 enki: A key? Hah! Do I look like some kind of hotel concierge to you?
 leave enki
-join main_player center
 main_player: Well, you do seem to own quite a lot of things.
 leave main_player
 join enki left
 enki: Naturally! Everything in this room belongs to me. Though I fail to see why I should hand out my possessions to strangers.
 leave enki
-join main_player center
 main_player: I was just asking.
 leave main_player
 join enki left
 enki: Then ask something worth my time!
 leave enki
 - Compliment his treasures.
-	join main_player left
+	when_event: You look around.
 	main_player: Wow, you certainly have an impressive collection here.
 	leave main_player
 	join enki left
 	enki: Obviously! A lifetime of hard work, dedication and superior taste! Everything you see here is a testament to my greatness!
 	leave enki
-	join main_player left
 	main_player: You must have spent a fortune collecting all of this.
 	do PlayerStats.get_empathy()
 	leave main_player

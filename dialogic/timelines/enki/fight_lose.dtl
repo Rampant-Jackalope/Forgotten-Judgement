@@ -30,13 +30,11 @@ if {ENKI.ENKI_CHOICE} == "apologize":
 	join enki left
 	enki: Pathetic! Is that all you've got?
 	leave enki
-	join main_player center
 	main_player: Okay, okay! I'm sorry! I really didn't mean to upset you!
 	leave main_player
 	join enki left
 	enki: Oh, spare me! First you insult my treasures, then you challenge me, and now you expect me to accept your apology?
 	leave enki
-	join main_player center
 	main_player: I already said I was sorry!
 	leave main_player
 	join enki left
