@@ -1,5 +1,5 @@
 do DialogicFlags.set_talked("COUPLE_GIRL", true)
-- Edward says he is sorry and wants to put this behind you.
+- Edward says he is sorry and wants to put this behind you both.
 	set {COUPLE.LIE_ROUTE} = true
 	jump couple/girl/lie_route/
 - Edward says you should respect him because he is your husband.

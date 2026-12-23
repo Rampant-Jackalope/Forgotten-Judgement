@@ -4,7 +4,7 @@ edward: [shake=0.5]I GAVE UP MY FUTURE FOR THAT WOMAN!
 edward: My studies![pause] My travels![pause] My chance to become a great scholar!
 edward: All so I could protect her and make sure she was never alone!
 main_player: But did she ever ask you to give all that up?
-edward: [shake=0.5] THAT IS BESIDE THE POINT!
+edward: [shake=0.5]THAT IS BESIDE THE POINT![/shake]
 edward: I have spent years looking after her, and this is the thanks I receive?!
 main_player: Perhaps you both gave up too much.
 edward: [color=red]YOU KNOW NOTHING ABOUT SACRIFICE![/color]

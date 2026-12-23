@@ -95,7 +95,7 @@ item.bar_storage_key.name,Bar-opslag deur sleutel
 item.bar_storage_key.description,Een sleutel voor de opslagruimte van de bar
 item.backstage_key.name,Podium-sleutel
 item.backstage_key.description,Een modieuze sleutel om bij de Zangeres op het podium te komen
-item.room_key.name,Sleutel van je kamer
+item.room_key.name,Kamer-sleutel
 item.room_key.descriptiom, Een prachtige sleutel waarmee je naar je kamer kan gaan.
 
 action_hint,Druk op [{key}] om te {action}

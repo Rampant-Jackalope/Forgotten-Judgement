@@ -13,5 +13,5 @@ beatrice: Indeed! Nothing can break our bond!
 edward: We truly are a wonderful pair.
 when_event: Beatrice and Edward embrace, both believing that everything is perfectly fine.
 main_player: ... Well, that was suspiciously easy.
-when_event: Looks like the player hit a brick wall with the Couple. [pause] Perhaps the bartender can offer some advice.
+when_event: Looks like the player hit a brick wall with the Couple. [pause]Perhaps the bartender can offer some advice.
 set {COUPLE.ENDED} = true

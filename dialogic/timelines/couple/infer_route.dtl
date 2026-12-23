@@ -52,9 +52,8 @@ leave edward
 	set {COUPLE.SPLITTING_UP} = false
 	jump stay_together
 label split_up
-main_player: I think you two should go your separate ways.
 join beatrice left
-beatrice: ... [pause=0.5] You really think so?
+beatrice: ...[pause=0.5] You really think so?
 main_player: You have both given up so much of yourselves for this relationship.
 leave beatrice
 join edward left
@@ -80,7 +79,6 @@ do DialogicFlags.set_is_happy_ending("COUPLE_GIRL", true)
 do DialogicFlags.set_is_happy_ending("COUPLE_GUY", true)
 [end_timeline]
 label stay_together
-main_player: I think you two should stay together.
 beatrice: You really think so?
 main_player: You have built a life together.[pause] That doesn't mean you have to keep making the same mistakes.
 edward: I suppose we have been rather foolish.
@@ -91,7 +89,7 @@ edward: And perhaps I could finally return to my studies.
 beatrice: And I could start painting again!
 edward: Provided you promise not to paint me as some dreadful old man.
 beatrice: I make no such promises.
-when_event: Both characters share a small laugh.
+when_event: They share a small laugh.
 beatrice: I suppose there is still much we can do together.
 edward: Indeed.[pause=0.4] And this time,[pause=0.2] we shall make room for our own dreams as well.
 beatrice: We have quite a lot of work ahead of us,[pause] darling.

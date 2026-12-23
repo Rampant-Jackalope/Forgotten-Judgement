@@ -6,7 +6,7 @@ join main_player left
 main_player: [b]Wow.[/b] Calm down. What did [b]I[/b] do to you?
 leave main_player
 join beatrice left
-beatrice: ... Oh. [pause=0.5] Yes, quite right. My apologies. I suppose I have been rather unpleasant today.
+beatrice: ... Oh. [pause=0.5]Yes, quite right. My apologies. I suppose I have been rather unpleasant today.
 leave beatrice
 join main_player left
 main_player: [i]Something on your mind?[/i]
@@ -20,13 +20,10 @@ join beatrice left
 beatrice: Unfortunately, yes. Though at present, I would hardly call him a gentleman.
 beatrice: He used to know exactly what to say. What to do. He always seemed to have everything under control.
 leave beatrice
-join main_player center
 main_player: And now?
 leave main_player
 join beatrice left
 beatrice: Now he seems to have misplaced both his manners and his common sense.
 beatrice: Perhaps you could be of some assistance? I would very much like to settle this matter without having to endure another one of his speeches.
 leave beatrice
-join main_player center
-main_player: ... [pause=1] I'll see what I can do.
-leave beatrice
+main_player: ...[pause=1] I'll see what I can do.
