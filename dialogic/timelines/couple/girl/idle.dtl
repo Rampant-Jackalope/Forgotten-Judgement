@@ -26,5 +26,5 @@ leave beatrice
 		edward: As shall I, my dear.
 		beatrice: Thank you for reminding us what truly matters.
 		edward: You have done us a great kindness.
-		edward: They share a happy smile and return to their conversation.
+		when_event: They share a happy smile and return to their conversation.
 [end_timeline]
