@@ -36,6 +36,9 @@
 [ext_resource type="Script" uid="uid://1xntpv3jgnfb" path="res://scenes/main_area/auditorium_doors.gd" id="20_2vh6m"]
 [ext_resource type="VideoStream" uid="uid://816tp72fqkbw" path="res://assets/animations/dance-moves.ogv" id="21_bc6i3"]
 [ext_resource type="PackedScene" uid="uid://bs225kfwq28ue" path="res://scenes/items/Trinket.tscn" id="23_oklbc"]
+[ext_resource type="Script" uid="uid://cwq28l6ybvbrr" path="res://scenes/main_area/toilet.gd" id="27_45q2e"]
+[ext_resource type="PackedScene" uid="uid://dtb3bbqgl01mc" path="res://assets/environment/toilet.gltf" id="27_n043b"]
+[ext_resource type="AudioStream" uid="uid://cbtfoxrtjgmpe" path="res://assets/environment/toilet_flush.mp3" id="28_17c66"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_seols"]
 size = Vector3(18.058624, 7.540039, 27.101135)
@@ -89,6 +92,12 @@ shader_parameter/bias = 0.1
 shader_parameter/bias_per_meter = 0.02
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_1kpxu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n043b"]
+size = Vector3(0.5786133, 1.0927734, 1.0916748)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_n043b"]
+radius = 1.0
 
 [node name="MainArea" type="Node3D" unique_id=251183288]
 
@@ -259,6 +268,12 @@ NodePath("Interactable3"): NodePath("Planter3")
 highlight_shader = ExtResource("19_2vh6m")
 death_audio_stream_player = NodePath("DeathAudioStream")
 hurt_audio_stream_player = NodePath("HurtAudioStream")
+
+[node name="seat" parent="Layout" index="17" unique_id=1417570866]
+visible = false
+
+[node name="toilet" parent="Layout" index="29" unique_id=1878704061]
+visible = false
 
 [node name="Area3D" type="Area3D" parent="Layout" unique_id=261979513]
 collision_mask = 4
@@ -471,7 +486,7 @@ transform = Transform3D(0.4970601, 0, -0.86771613, 0, 1, 0, 0.86771613, 0, 0.497
 script = ExtResource("18_1nckv")
 mesh = NodePath("ShortLiquorBottle")
 
-[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=1818281215]
+[node name="ShortLiquorBottle" parent="Interactables/lethebottle" index="0" unique_id=1586830679]
 material_overlay = SubResource("ShaderMaterial_bc6i3")
 
 [node name="Interactable" type="Area3D" parent="Interactables/lethebottle" unique_id=491090495 node_paths=PackedStringArray("look_target")]
@@ -508,6 +523,41 @@ grow_vertical = 2
 stream = ExtResource("21_bc6i3")
 expand = true
 
+[node name="Toilet" type="StaticBody3D" parent="Interactables" unique_id=1697522786 node_paths=PackedStringArray("animation_player", "audio_player", "water_normal", "water_flushing")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.909826, 0, 2)
+script = ExtResource("27_45q2e")
+animation_player = NodePath("toilet2/AnimationPlayer")
+audio_player = NodePath("AudioStreamPlayer3D")
+water_normal = NodePath("toilet2/waternormal")
+water_flushing = NodePath("toilet2/waterflushing")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Interactables/Toilet" unique_id=297252372]
+stream = ExtResource("28_17c66")
+unit_size = 2.5
+bus = &"SFX"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Toilet" unique_id=2055189979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5473633, 0.045999527)
+shape = SubResource("BoxShape3D_n043b")
+
+[node name="Interactable" type="Area3D" parent="Interactables/Toilet" unique_id=323085169 node_paths=PackedStringArray("look_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.521627, 0.14506054)
+script = ExtResource("18_4gj5b")
+look_target = NodePath("../LookTargetMarker3D")
+metadata/_custom_type_script = "uid://f2gpkkmmd74h"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Toilet/Interactable" unique_id=1206469532]
+shape = SubResource("SphereShape3D_n043b")
+
+[node name="LookTargetMarker3D" type="Marker3D" parent="Interactables/Toilet" unique_id=875139328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.521627, 0.14506054)
+
+[node name="toilet2" parent="Interactables/Toilet" unique_id=1788815446 instance=ExtResource("27_n043b")]
+
+[node name="toilet" parent="Interactables/Toilet/toilet2" index="0" unique_id=1615004425 node_paths=PackedStringArray("interactable")]
+script = ExtResource("16_q0nb6")
+interactable = NodePath("../../Interactable")
+
 [connection signal="interacted" from="Interactables/ExitDoor/DoubleCallbackDoor" to="Interactables/ExitDoor" method="_on_double_callback_door_interacted"]
 [connection signal="highlight_off" from="Interactables/lethebottle/Interactable" to="Interactables/lethebottle" method="_on_interactable_highlight_off"]
 [connection signal="highlight_on" from="Interactables/lethebottle/Interactable" to="Interactables/lethebottle" method="_on_interactable_highlight_on"]
@@ -515,6 +565,8 @@ expand = true
 [connection signal="a_interacted" from="Interactables/BackstageDoor/SideDependantCallbackDoor" to="Interactables/BackstageDoor" method="_on_side_dependant_callback_door_a_interacted"]
 [connection signal="b_interacted" from="Interactables/BackstageDoor/SideDependantCallbackDoor" to="Interactables/BackstageDoor" method="_on_side_dependant_callback_door_b_interacted"]
 [connection signal="interacted" from="Interactables/AuditoriumDoor/DoubleCallbackDoor" to="Interactables/AuditoriumDoor" method="_on_double_callback_door_interacted"]
+[connection signal="interacted" from="Interactables/Toilet/Interactable" to="Interactables/Toilet" method="_on_interacted"]
 
 [editable path="Layout"]
 [editable path="Interactables/lethebottle"]
+[editable path="Interactables/Toilet/toilet2"]

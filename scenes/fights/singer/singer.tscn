@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://cyv48rwnxp3c5" path="res://assets/combat/singer/floraphonic-cartoon-slap-2-189831.mp3" id="5_f1qsm"]
 [ext_resource type="Script" uid="uid://in1tag4vt7uf" path="res://scripts/Sprite2DAnchor.gd" id="5_qpjmv"]
 [ext_resource type="Script" uid="uid://c4wgug1cjgt2b" path="res://scripts/combat/Health.gd" id="6_8258g"]
+[ext_resource type="Script" uid="uid://dapybq7axtgqu" path="res://scripts/DamageFlash.gd" id="6_c5laq"]
 [ext_resource type="PackedScene" uid="uid://caucfym3vffpc" path="res://scenes/ui/stats/healthbar.tscn" id="7_3f3ek"]
 [ext_resource type="AudioStream" uid="uid://bxkt6twlodqgo" path="res://assets/combat/singer/yow.mp3" id="8_lhd28"]
 [ext_resource type="AudioStream" uid="uid://ofsxtlurvokj" path="res://assets/combat/singer/Singer_Battle_Intro.ogg" id="16_tlum5"]
@@ -83,7 +84,7 @@ expand_mode = 1
 stretch_mode = 6
 metadata/_edit_use_anchors_ = true
 
-[node name="Singer" type="AnimatedSprite2D" parent="." unique_id=213536300]
+[node name="Singer" type="AnimatedSprite2D" parent="." unique_id=213536300 node_paths=PackedStringArray("health")]
 position = Vector2(911, 442)
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_seols")
@@ -91,6 +92,8 @@ animation = &"punch"
 autoplay = "default"
 frame = 2
 frame_progress = 1.0
+script = ExtResource("6_c5laq")
+health = NodePath("Health")
 
 [node name="Health" type="Node" parent="Singer" unique_id=174806862]
 script = ExtResource("6_8258g")

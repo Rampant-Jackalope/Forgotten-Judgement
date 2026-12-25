@@ -25,8 +25,7 @@ enum LabelPlacement {
 @export var damage_sound: AudioStream:
 	set(value):
 		damage_sound = value
-		_update_audio()
-
+		_update_damage_audio()
 @export_group("Subtitle")
 ## Subtitle text displayed below or on the health bar.
 @export var subtitle_text: String = "":
@@ -55,11 +54,13 @@ enum LabelPlacement {
 @onready var progress_bar: TextureProgressBar = $TextureProgressBar
 @onready var label: Label = $Label
 @onready var audio_player: AudioStreamPlayer = $AudioStreamPlayer
+@onready var low_hp_audio_player: AudioStreamPlayer = $LowHpAudioPlayer
 
 var _flash_tween: Tween
 
 func _ready() -> void:
 	assert(health != null, "No health component assigned to Healthbar!")
+	assert(low_hp_audio_player != null)
 	
 	if progress_bar == null:
 		push_error("TextureProgressBar node not found under Healthbar!")
@@ -67,7 +68,11 @@ func _ready() -> void:
 		
 	_setup_health()
 	_update_subtitle()
-	_update_audio()
+	_update_damage_audio()
+
+func is_health_low() -> bool:
+	var health_ratio: float = float(health.get_health()) / float(health.max_health)
+	return health_ratio <= low_health_threshold
 
 func _setup_health() -> void:
 	progress_bar.max_value = float(health.max_health)
@@ -75,28 +80,27 @@ func _setup_health() -> void:
 	var current_hp: int = health.get_health()
 	progress_bar.value = float(current_hp)
 	
-	var health_ratio: float = float(current_hp) / float(health.max_health)
-	_update_bar_color(health_ratio)
+	_update_bar_color()
 	
 	health.changed.connect(_on_health_changed)
 
 func _on_health_changed(old: int, new: int) -> void:
 	progress_bar.value = float(new)
-	
-	var health_ratio: float = float(new) / float(health.max_health)
-	_update_bar_color(health_ratio)
-	
+	_update_bar_color()
+
 	if new < old:
 		flash()
 		audio_player.play()
 
-func _update_bar_color(health_ratio: float) -> void:
+func _update_bar_color() -> void:
 	if _flash_tween and _flash_tween.is_running():
 		return
 	
-	if health_ratio <= low_health_threshold:
+	if self.is_health_low():
 		progress_bar.tint_progress = warning_color
+		low_hp_audio_player.play()
 	else:
+		low_hp_audio_player.stop()
 		progress_bar.tint_progress = normal_color
 
 func flash(duration: float = 0.35, color: Color = Color(3, 3, 3)) -> void:
@@ -117,7 +121,7 @@ func _get_current_bar_color() -> Color:
 	var ratio: float = progress_bar.value / progress_bar.max_value
 	return warning_color if ratio <= low_health_threshold else normal_color
 
-func _update_audio() -> void:
+func _update_damage_audio() -> void:
 	# Setters can fire before the scene tree is ready, so bail until then.
 	# Also don't overwrite a stream set directly on the node with null.
 	if not is_node_ready() or damage_sound == null:

@@ -14,6 +14,8 @@ extends Node2D
 @export var attack_stamina_cost: int = 2
 @export var block_stamina_cost: int = 1
 
+@export var block_audio_stream_player: AudioStreamPlayer
+
 enum State {
 	MOVING,
 	ATTACKING,
@@ -32,6 +34,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	handle_movement()
 	handle_action_input()
+
+func play_block_audio() -> void:
+	block_audio_stream_player.play()
 
 func _on_animation_finished() -> void:
 	if state == State.ATTACKING or state == State.BLOCKING:

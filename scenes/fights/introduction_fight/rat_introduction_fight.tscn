@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dco7llgqthg6m" path="res://assets/npc-billboards/introduction_rat/rat_slash2.png" id="8_q813y"]
 [ext_resource type="Script" uid="uid://in1tag4vt7uf" path="res://scripts/Sprite2DAnchor.gd" id="8_wcu8y"]
 [ext_resource type="AudioStream" uid="uid://l7vatlkf11cx" path="res://assets/sounds/OOF.mp3" id="9_3s700"]
+[ext_resource type="Script" uid="uid://dapybq7axtgqu" path="res://scripts/DamageFlash.gd" id="9_wl6r4"]
 [ext_resource type="Script" uid="uid://dja725fdmnl25" path="res://scripts/combat/attack/PunchAttack.gd" id="10_i2ijx"]
 [ext_resource type="PackedScene" uid="uid://dl71s21sedvso" path="res://scenes/fights/introduction_fight/scratch_attack.tscn" id="11_66xi1"]
 [ext_resource type="AudioStream" uid="uid://ckr5s8yy6c3ka" path="res://assets/sounds/rat_scratch_sound.mp3" id="12_66xi1"]
@@ -108,12 +109,14 @@ expand_mode = 1
 stretch_mode = 6
 metadata/_edit_use_anchors_ = true
 
-[node name="RatIntroduction" type="AnimatedSprite2D" parent="." unique_id=213536300]
+[node name="RatIntroduction" type="AnimatedSprite2D" parent="." unique_id=213536300 node_paths=PackedStringArray("health")]
 position = Vector2(911, 566)
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_seols")
 animation = &"scratch"
 autoplay = "default"
+script = ExtResource("9_wl6r4")
+health = NodePath("Health")
 
 [node name="Health" type="Node" parent="RatIntroduction" unique_id=174806862]
 script = ExtResource("6_dk064")
@@ -159,7 +162,7 @@ shape = SubResource("RectangleShape2D_seols")
 
 [node name="HurtAudioPlayer" type="AudioStreamPlayer2D" parent="RatIntroduction" unique_id=1181303130]
 stream = ExtResource("9_3s700")
-bus = "SFX"
+bus = &"SFX"
 
 [node name="RatScratchAttack" type="Node2D" parent="." unique_id=2065515817 node_paths=PackedStringArray("animator", "anchor", "audio_player")]
 script = ExtResource("10_i2ijx")
@@ -176,7 +179,7 @@ metadata/_custom_type_script = "uid://dja725fdmnl25"
 scale = Vector2(0.1, 0.1)
 stream = ExtResource("12_66xi1")
 volume_db = 5.52
-bus = "SFX"
+bus = &"SFX"
 
 [node name="RatDropPoison" type="Node2D" parent="." unique_id=539482328 node_paths=PackedStringArray("animator")]
 script = ExtResource("13_a51tk")
