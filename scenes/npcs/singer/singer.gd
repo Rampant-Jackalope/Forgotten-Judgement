@@ -18,7 +18,7 @@ func _on_world_change(in_2d: bool) -> void:
 	await get_tree().process_frame
 	if DialogicFlags.has_fought(DialogicFlags.Npc.SINGER):
 		DialogicFlags.set_door_locked(DialogicFlags.Npc.SINGER, true)
-	if _has_unfinished_post_fight():
+	if WorldManager.previous_2d_world == "singer_fight" && _has_unfinished_post_fight():
 		_play_post_fight()
 
 func _has_unfinished_post_fight() -> bool:
