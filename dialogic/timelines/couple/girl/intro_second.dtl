@@ -1,13 +1,16 @@
-do DialogicFlags.set_talked("COUPLE_GIRL", true)
 - Edward says he is sorry and wants to put this behind you both.
+	do DialogicFlags.set_talked("COUPLE_GIRL", true)
 	set {COUPLE.LIE_ROUTE} = true
 	jump couple/girl/lie_route/
 - Edward says you should respect him because he is your husband.
+	do DialogicFlags.set_talked("COUPLE_GIRL", true)
 	set {COUPLE.DIRECT_ROUTE} = true
 	jump couple/girl/direct_route/
 - Edward doesn't know how to say it, but he wants to make things right.
+	do DialogicFlags.set_talked("COUPLE_GIRL", true)
 	set {COUPLE.LIE_ROUTE} = true
 	jump couple/infer_route/
 - Edward says you should stop thinking for yourself and simply listen to him.
+	do DialogicFlags.set_talked("COUPLE_GIRL", true)
 	set {COUPLE.DIRECT_ROUTE} = true
 	jump couple/girl/direct_route/

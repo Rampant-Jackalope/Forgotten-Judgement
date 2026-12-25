@@ -3,7 +3,7 @@
 extends ScaffoldedNpc
 
 var _self: DialogicFlags.Npc
-static var _handling_post_fight: bool = false
+var _handling_post_fight: bool = false
 
 func _ready() -> void:
 	assert(_self != null, "child has not assigned `_self` value")
@@ -47,6 +47,16 @@ func _on_interaction(interactor: Interactor) -> void:
 			await interactor.player.run_locked_dialogue(_get_timeline_prefix() + "intro_second")
 		else:
 			await interactor.player.run_locked_dialogue(_get_timeline_prefix() + "intro_first")
+		return
+
+	# only reachable after quitting mid fight, bc dying puts you outside of the room (see GuestDoor.gd)
+	if Dialogic.VAR.COUPLE.FIGHT_IN_PROGRESS:
+		await interactor.player.run_locked_dialogue("couple/direct-fight")
+		return
+
+	# only reachable after quitting during the talk after winning
+	if DialogicFlags.has_won_fight(_self) && !_has_an_ending_been_reached():
+		await interactor.player.run_locked_dialogue("couple/post_fight", "post_fight_win")
 		return
 
 	if Dialogic.VAR.COUPLE.INFER_ROUTE && !_has_an_ending_been_reached():
