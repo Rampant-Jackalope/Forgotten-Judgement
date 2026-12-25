@@ -132,6 +132,7 @@ variables={
 },
 "HOBO": {},
 "OVERWORKER": {
+"POST_FIGHT_PENDING": false,
 "TOUCH_COUNT": 0,
 "UNLOCKED_TALK": false
 },
