@@ -3,7 +3,7 @@
 extends ScaffoldedNpc
 
 var _self: DialogicFlags.Npc
-static var _handling_post_fight: bool = false
+var _handling_post_fight: bool = false
 
 func _ready() -> void:
 	assert(_self != null, "child has not assigned `_self` value")
