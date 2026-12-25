@@ -54,6 +54,11 @@ func _on_interaction(interactor: Interactor) -> void:
 		await interactor.player.run_locked_dialogue("couple/direct-fight")
 		return
 
+	# only reachable after quitting during the talk after winning
+	if DialogicFlags.has_won_fight(_self) && !_has_an_ending_been_reached():
+		await interactor.player.run_locked_dialogue("couple/post_fight", "post_fight_win")
+		return
+
 	if Dialogic.VAR.COUPLE.INFER_ROUTE && !_has_an_ending_been_reached():
 		await interactor.player.run_locked_dialogue(_get_timeline_prefix() + "idle", "infer")
 	else:
