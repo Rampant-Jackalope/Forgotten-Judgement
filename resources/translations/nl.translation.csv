@@ -97,6 +97,8 @@ item.backstage_key.name,Podium-sleutel
 item.backstage_key.description,Een modieuze sleutel om bij de Zangeres op het podium te komen
 item.room_key.name,Kamer-sleutel
 item.room_key.descriptiom, Een prachtige sleutel waarmee je naar je kamer kan gaan.
+item.family_letter.name,Familiebrief
+item.family_letter.description,Een oude brief van de familie. Hij ruikt naar stof.
 
 action_hint,Druk op [{key}] om te {action}
 skip,Overslaan

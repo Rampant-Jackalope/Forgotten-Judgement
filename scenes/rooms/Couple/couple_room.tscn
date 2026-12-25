@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dljy6uvplwk5g" path="res://scenes/rooms/Couple/candle_movement.gd" id="6_1u6yk"]
 [ext_resource type="PackedScene" uid="uid://btfa5w3bcmsgq" path="res://assets/environment/Couple/FirePlaceFire.gltf" id="6_ov34x"]
 [ext_resource type="Script" uid="uid://c446i53p63wu6" path="res://scenes/rooms/Couple/fire_movement.gd" id="8_328dx"]
+[ext_resource type="PackedScene" uid="uid://ca1ptxjbx4w56" path="res://scenes/items/family_letter.tscn" id="9_letter"]
 
 [sub_resource type="Curve" id="Curve_ov34x"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.65555555, 0.63043475), -1.3043476, -1.3043476, 0, 0, Vector2(0.9416666, 0.11956525), -2.145863, -2.145863, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -103,6 +104,9 @@ preprocess = 2.0
 randomness = 0.5
 process_material = SubResource("ParticleProcessMaterial_ov34x")
 draw_pass_1 = SubResource("PrismMesh_1u6yk")
+
+[node name="FamilyLetter" parent="." unique_id=1318840267 instance=ExtResource("9_letter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 6.1)
 
 [connection signal="interacted" from="callback_door" to="." method="_on_callback_door_interacted"]
 
