@@ -49,6 +49,11 @@ func _on_interaction(interactor: Interactor) -> void:
 			await interactor.player.run_locked_dialogue(_get_timeline_prefix() + "intro_first")
 		return
 
+	# only reachable after quitting mid fight, bc dying puts you outside of the room (see GuestDoor.gd)
+	if Dialogic.VAR.COUPLE.FIGHT_IN_PROGRESS:
+		await interactor.player.run_locked_dialogue("couple/direct-fight")
+		return
+
 	if Dialogic.VAR.COUPLE.INFER_ROUTE && !_has_an_ending_been_reached():
 		await interactor.player.run_locked_dialogue(_get_timeline_prefix() + "idle", "infer")
 	else:
