@@ -1,0 +1,24 @@
+join beatrice left
+beatrice: You always act as though you are the only one who has sacrificed anything!
+leave beatrice
+join edward right
+edward: And you act as though I owe you my entire life!
+leave edward
+join beatrice right
+beatrice: [shake=0.5] YOU UNGRATEFUL FOOL!
+leave beatrice
+join edward left
+edward: [shake=0.5] YOU IMPOSSIBLE WOMAN!
+leave edward
+join main_player center
+main_player: Ehm... Perhaps we could all calm down?
+leave main_player
+when_event: Beatrice and Edward turn towards the player.
+join edward left
+join beatrice right
+beatrice: This is all YOUR fault!
+edward (Angry): Quite right! You have made matters far worse!
+leave edward
+leave beatrice
+main_player: Oh, for goodness' sake...
+do Utility.start_fight("couple_fight")

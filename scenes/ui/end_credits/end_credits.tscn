@@ -19,6 +19,7 @@ layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 color = Color(0, 0, 0.22780283, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="EndingTitleLabel" type="Label" parent="." unique_id=1589646433]
 layout_mode = 0

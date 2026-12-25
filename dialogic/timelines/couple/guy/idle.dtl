@@ -1,5 +1,5 @@
 join edward left
-edward: <You are not here to steal my wife are you?/I am curious to as what is out there>
+edward: <I trust you are not here to steal my wife.[pause=0.5] I should hate to have to explain myself./A gentleman ought to have a moment of peace.[pause=0.5] Is that truly too much to ask?/I once had rather grand dreams,[pause=0.3] you know.[pause=0.5] Not that anyone seems interested./Beatrice claims I never listen.[pause=0.5] An entirely unfair accusation,[pause=0.3] naturally./Have you ever considered travelling?[pause=0.5] I would strongly recommend it,[pause=0.3] should you ever leave this [color=red]dreadful[/color] place./Marriage is a wonderful thing.[pause=0.5] Though I sometimes wonder who came up with the idea.>
 leave edward
 [end_timeline]
 label infer
@@ -8,7 +8,7 @@ edward: I'm still not sure about splitting up
 leave edward
 - Hand over travel guide | [if Inventory.has_item("travel_guide") == true]
 	do Inventory.remove("travel_guide")
-	You hand edward the travel guide and you see his eyes light up
+	when_event: You hand edward the travel guide and you see his eyes light up
 	join edward left
 	edward: Hmm I think I made my decision about my relationship with Beatrice
 	if {COUPLE.GUY.HANDED_END_UNLOCK_ITEM} == true:

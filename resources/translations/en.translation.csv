@@ -95,6 +95,8 @@ item.bar_storage_key.name,Bar Storage Door Key
 item.bar_storage_key.description,A key to the storage area of the bar
 item.backstage_key.name,Backstage Key
 item.backstage_key.description,A fancy key to get on stage with the Singer
+item.room_key.name,Room Key
+item.room_key.descriptiom, A beautiful key that allows you to go into your room
 
 action_hint,Press [{key}] to {action}
 skip,Skip

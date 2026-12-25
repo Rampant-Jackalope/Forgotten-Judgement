@@ -1,5 +1,5 @@
 join beatrice left
-beatrice: <You are not my husband,[pause=0.5] so what do you want/It will take a long time to trust you like I trust edward>
+beatrice: <You are not my husband, [pause=0.5]so I would appreciate it if you stopped following me around./I do not believe we have been properly introduced. [pause=0.5][size=60]Not that I particularly wish to be...[/size]/Edward used to have such lovely manners. [pause=0.5]I wonder where they went../If you are here to give me advice about marriage,[pause=0.5] I suggest you keep it to yourself./I have quite enough to worry about without talking to strangers./I do miss painting...[pause=0.5] Though complaining about Edward has become quite a hobby of mine..>
 leave beatrice
 [end_timeline]
 label infer
@@ -8,15 +8,23 @@ beatrice: I'm still not sure about splitting up
 leave beatrice
 - Hand over Family Letter | [if Inventory.has_item("family_letter") == true]
 	do Inventory.remove("family_letters")
-	You hand beatrice the letter and you see her eyes widen with surprise
+	when_event: You hand beatrice the letter and you see her eyes widen with surprise
 	join beatrice left
 	beatrice: Hmm I think I made my descision about my relationship with Edward
 	if {COUPLE.GUY.HANDED_END_UNLOCK_ITEM} == true:
 		beatrice: Edward I think its time we split up
 		leave beatrice
 		join edward left
+		do DialogicFlags.set_is_happy_ending("COUPLE_GIRL", true)
 		edward: I agree, I will move on to greater things
 		leave edward
-		do DialogicFlags.set_is_happy_ending("COUPLE_GIRL", true)
-		do DialogicFlags.set_is_happy_ending("COUPLE_GUY", true)
+	if DialogicFlags.reached_happy_ending("COUPLE_GIRL")&&DialogicFlags.reached_happy_ending("COUPLE_GUY") == true:
+		when_event: Beatrice and Edward look at each other with a smile.
+		beatrice: I believe we have finally found our way forward.
+		edward: Indeed. We both have our own dreams to follow now.
+		beatrice: And whatever happens, I shall always wish him the best.
+		edward: As shall I, my dear.
+		beatrice: Thank you for reminding us what truly matters.
+		edward: You have done us a great kindness.
+		when_event: They share a happy smile and return to their conversation.
 [end_timeline]

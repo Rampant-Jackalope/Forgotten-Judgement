@@ -1,11 +1,17 @@
 join beatrice left
-beatrice: [b]Really??[/b] I am so glad that she understands that I am just trying to protect her.
-beatrice: [color=red]Honey[/color], I'm glad we could resolve this.
-leave beatrice
-join edward left
-edward: Oh my that was quick. I was right to ask you for help.
+beatrice: [shake]Really?![/shake] Oh, how wonderful! I knew he would come to his senses!
+beatrice: I suppose he finally understands that I only want what is best for him.
+beatrice: [rainbow]Darling![/rainbow] I am so glad we have settled this little problem.
+join edward right
+edward: Oh my that was quick.[pause] I was right to ask you for help.
 leave edward
 join beatrice left
-beatrice: We just have an unbreakable bond.
+beatrice: Naturally! We simply understand each other so well.
 leave beatrice
+join edward left
+edward: Indeed! Nothing can break our bond!
+edward: We truly are a wonderful pair.
+when_event: Beatrice and Edward embrace, both believing that everything is perfectly fine.
+main_player: [pause].[pause].[pause]. Well, that was suspiciously easy.
+when_event: Looks like the player hit a brick wall with the Couple. [pause]Perhaps the bartender can offer some advice.
 set {COUPLE.ENDED} = true

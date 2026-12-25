@@ -23,17 +23,20 @@ func remove(identifier: String) -> bool:
 	return _positions.erase(identifier)
 
 func transition(identifier: String, npc: DialogicFlags.Npc) -> void:
-	assert(_positions.has(identifier), "No Npc marker with identifier %s" % identifier)	
+	assert(_positions.has(identifier), "No Npc marker with identifier %s" % identifier)
 	assert(_npc_list.has(npc), "The " + DialogicFlags.Npc.keys()[npc] + " key is not registered")
 	var new_global_pos = _positions[identifier].global_position
 	ScreenFader.transition_npc(_npc_list[npc], new_global_pos)
-	GameState.data[npc] = new_global_pos 
+	GameState.data[npc] = new_global_pos
 
-## dialogic facing variant of `transition`
+func transition_dialogic(identifier: String, npc: String) -> void:
+	# Call DialogicFlags._npc directly now that the local wrapper is removed
+	transition(identifier, DialogicFlags._npc(npc))
+
+## Dialogic-facing variant of `transition`
 func npc_transition(identifier: String, npc: String) -> void:
 	self.transition(identifier, DialogicFlags._npc(npc))
-	
 
 func get_marker(identifier: String) -> NpcMarker:
-	assert(_positions.has(identifier),"No npc marker with identifier %s" % identifier)    
+	assert(_positions.has(identifier), "No npc marker with identifier %s" % identifier)
 	return _positions[identifier]

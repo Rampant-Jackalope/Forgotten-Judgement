@@ -3,20 +3,33 @@
 extends ScaffoldedNpc
 
 var _self: DialogicFlags.Npc
+static var _handling_post_fight: bool = false
 
 func _ready() -> void:
 	assert(_self != null, "child has not assigned `_self` value")
-	WorldManager.instance.world_changed.connect(_on_world_changed)
+	if WorldManager.instance:
+		WorldManager.instance.world_changed.connect(_on_world_changed)
 
 func _on_world_changed(in_2d: bool) -> void:
 	if in_2d: return
+	if WorldManager.previous_2d_world != "couple_fight": return
+	if _self != DialogicFlags.Npc.COUPLE_GIRL: return
+	if _handling_post_fight: return
+	if !DialogicFlags.has_fought(DialogicFlags.Npc.COUPLE_GIRL): return
 
-	if Dialogic.VAR.COUPLE.ENDED && DialogicFlags.has_won_fight(DialogicFlags.Npc.COUPLE_GIRL):
-		await Util.get_player().run_locked_dialogue("couple/post_fight")
+	_handling_post_fight = true
+	await get_tree().process_frame
 
-# runtime check to avoid timing issues
+	if DialogicFlags.has_won_fight(DialogicFlags.Npc.COUPLE_GIRL):
+		await Util.get_player().run_locked_dialogue("couple/post_fight", "post_fight_win")
+	else:
+		await Util.get_player().run_locked_dialogue("couple/post_fight", "post_fight_loss")
+
+	_handling_post_fight = false
+
+# Runtime check to avoid timing issues
 @abstract func _get_timeline_prefix() -> String
-# runtime check to avoid timing issues
+# Runtime check to avoid timing issues
 @abstract func _partner() -> DialogicFlags.Npc
 
 func _has_route_been_selected() -> bool:
@@ -31,9 +44,10 @@ func _has_an_ending_been_reached() -> bool:
 func _on_interaction(interactor: Interactor) -> void:
 	if !DialogicFlags.has_talked_to(_self):
 		if DialogicFlags.has_talked_to(_partner()):
-			interactor.player.run_locked_dialogue(_get_timeline_prefix() + "intro_second")
+			await interactor.player.run_locked_dialogue(_get_timeline_prefix() + "intro_second")
 		else:
-			interactor.player.run_locked_dialogue(_get_timeline_prefix() + "intro_first")
+			await interactor.player.run_locked_dialogue(_get_timeline_prefix() + "intro_first")
+		return
 
 	if Dialogic.VAR.COUPLE.INFER_ROUTE && !_has_an_ending_been_reached():
 		await interactor.player.run_locked_dialogue(_get_timeline_prefix() + "idle", "infer")
