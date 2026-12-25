@@ -8,8 +8,8 @@ var can_trigger: bool = true
 func _ready() -> void:
 	assert(blocker_collision != null, "Blocker collision shape must be assigned in the Inspector!")
 	body_entered.connect(_on_body_entered)
-	# If the player has already talked to the bartender, disable the collision
-	if DialogicFlags.has_talked_to(DialogicFlags.Npc.BARTENDER):
+	# If the player has already talked to the bartender and beat the rat, disable the collision
+	if DialogicFlags.has_talked_to(DialogicFlags.Npc.BARTENDER) and DialogicFlags.has_won_fight(DialogicFlags.Npc.RAT):
 		blocker_collision.disabled = true
 
 func _on_body_entered(body: Node3D) -> void:
