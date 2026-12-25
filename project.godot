@@ -87,6 +87,10 @@ directories/dtl_directory={
 }
 layout/style_directory={
 "bartender_style": "res://dialogic/styles/bartender_style.tres",
+"beatrice_style": "res://dialogic/styles/beatrice_style.tres",
+"edward_style": "res://dialogic/styles/edward_style.tres",
+"enki_style": "res://dialogic/styles/enki_style.tres",
+"main_player_style": "res://dialogic/styles/main_player_style.tres",
 "mj_ui_style": "res://dialogic/styles/singer_style.tres",
 "overworker_style": "res://dialogic/styles/overworker_style.tres",
 "when_event": "res://styles/when_event.tres"
@@ -171,7 +175,7 @@ audio/channel_defaults={
 "volume": 0.0
 }
 }
-layout/style_list=["res://dialogic/styles/bartender_style.tres", "res://dialogic/styles/overworker_style.tres", "res://dialogic/styles/singer_style.tres", "res://styles/when_event.tres"]
+layout/style_list=["res://dialogic/styles/bartender_style.tres", "res://dialogic/styles/overworker_style.tres", "res://dialogic/styles/singer_style.tres", "res://styles/when_event.tres", "res://dialogic/styles/enki_style.tres", "res://dialogic/styles/beatrice_style.tres", "res://dialogic/styles/edward_style.tres", "res://dialogic/styles/main_player_style.tres"]
 layout/default_style="res://resources/Style_test.tres"
 
 [display]
@@ -231,7 +235,7 @@ scene={
 
 dialogic_default_action={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,
+"events": [Object(InputEventMouseButton,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": -1,
@@ -240,13 +244,14 @@ dialogic_default_action={
 "shift_pressed": false,
 "ctrl_pressed": false,
 "meta_pressed": false,
-"pressed": false,
-"keycode": 32,
-"physical_keycode": 0,
-"key_label": 0,
-"unicode": 32,
-"location": 0,
-"echo": false,
+"button_mask": 0,
+"position": Vector2(0, 0),
+"global_position": Vector2(0, 0),
+"factor": 1.0,
+"button_index": 1,
+"canceled": false,
+"pressed": true,
+"double_click": false,
 "script": null
 )]
 }

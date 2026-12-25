@@ -3,15 +3,22 @@
 [ext_resource type="Texture2D" uid="uid://dmv6j87ydbdj3" path="res://assets/combat/attack icon.png" id="1_lcq8l"]
 [ext_resource type="Texture2D" uid="uid://bx62v6wbcnqm4" path="res://assets/combat/block icon.png" id="2_kpq8c"]
 [ext_resource type="Texture2D" uid="uid://cb3y7cyjn44pp" path="res://assets/combat/scope.png" id="3_lrraa"]
+[ext_resource type="Script" uid="uid://dapybq7axtgqu" path="res://scripts/DamageFlash.gd" id="4_3thxx"]
 [ext_resource type="Script" uid="uid://ccvwlfq0jbdbh" path="res://scenes/player/2d/body.gd" id="4_m651b"]
 [ext_resource type="Script" uid="uid://cwcs3ksl166ko" path="res://scenes/player/2d/PlayerController2D.gd" id="5_p4ibx"]
+[ext_resource type="AudioStream" uid="uid://dakoair5604eb" path="res://assets/sounds/combat/Block_1.wav" id="6_4gi1c"]
 [ext_resource type="Script" uid="uid://c4wgug1cjgt2b" path="res://scripts/combat/Health.gd" id="6_uomm1"]
 [ext_resource type="Texture2D" uid="uid://bdw0pmkhvbfp6" path="res://assets/combat/hands.png" id="6_ycis5"]
+[ext_resource type="AudioStream" uid="uid://dfaiwpgu85x6u" path="res://assets/sounds/combat/Block_2.wav" id="7_q13w4"]
+[ext_resource type="AudioStream" uid="uid://bk7i5envgel8v" path="res://assets/sounds/combat/Block_3.wav" id="8_3thxx"]
 [ext_resource type="Script" uid="uid://b5mvfuc3psd86" path="res://scripts/combat/Stamina.gd" id="8_feiep"]
 [ext_resource type="PackedScene" uid="uid://caucfym3vffpc" path="res://scenes/ui/stats/healthbar.tscn" id="9_feiep"]
+[ext_resource type="AudioStream" uid="uid://d1vm7b23omigp" path="res://assets/sounds/combat/Block_4.wav" id="9_risyn"]
 [ext_resource type="PackedScene" uid="uid://bx4g1ae71clpj" path="res://scenes/ui/stats/staminabar.tscn" id="10_finy2"]
 [ext_resource type="AudioStream" uid="uid://b4dply84748di" path="res://assets/sounds/mc-hurt.mp3" id="10_jqwqw"]
 [ext_resource type="AudioStream" uid="uid://df2xtd3fedguq" path="res://assets/sounds/denied.mp3" id="12_2oi0r"]
+[ext_resource type="Shader" uid="uid://b3i7smsgq1838" path="res://shaders/low_hp.gdshader" id="17_q13w4"]
+[ext_resource type="Script" uid="uid://b8cejdd6u58yt" path="res://scenes/player/2d/low_hp_overlay.gd" id="18_3thxx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_0owmy"]
 animations = [{
@@ -49,6 +56,14 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_seols"]
 radius = 2.0
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1kpxu"]
+playback_mode = 1
+streams_count = 4
+stream_0/stream = ExtResource("6_4gi1c")
+stream_1/stream = ExtResource("7_q13w4")
+stream_2/stream = ExtResource("8_3thxx")
+stream_3/stream = ExtResource("9_risyn")
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_seols"]
 animations = [{
 "frames": [{
@@ -62,6 +77,13 @@ animations = [{
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_2oi0r"]
 points = PackedVector2Array(-5.9902453, 7.3391542, -5.7845716, -6.270788, -5.553189, -7.7571983, 4.2677283, -5.155981, 6.298756, 1.9509172, 6.8386493, 7.3391542)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bjgq8"]
+shader = ExtResource("17_q13w4")
+shader_parameter/vignette_color = Color(0.8, 0, 0, 1)
+shader_parameter/intensity = 0.0
+shader_parameter/inner_radius = 0.3
+shader_parameter/softness = 0.6
 
 [node name="Player2D" type="Node2D" unique_id=1303601657]
 
@@ -87,7 +109,7 @@ scale = Vector2(0.3, 0.3)
 script = ExtResource("4_m651b")
 health = NodePath("../Health")
 
-[node name="PlayerController2D" type="Node2D" parent="Body" unique_id=1352938218 node_paths=PackedStringArray("body", "cursor", "sprite", "collision_shape", "attack_hitbox", "stamina")]
+[node name="PlayerController2D" type="Node2D" parent="Body" unique_id=1352938218 node_paths=PackedStringArray("body", "cursor", "sprite", "collision_shape", "attack_hitbox", "stamina", "block_audio_stream_player")]
 script = ExtResource("5_p4ibx")
 body = NodePath("..")
 cursor = NodePath("../../Cursor")
@@ -95,13 +117,20 @@ sprite = NodePath("../../Cursor/AnimatedSprite2D")
 collision_shape = NodePath("../CollisionShape2D")
 attack_hitbox = NodePath("../../Cursor/AttackHitboxArea2D")
 stamina = NodePath("../../Stamina")
+block_audio_stream_player = NodePath("AudioStreamPlayer")
 metadata/_custom_type_script = "uid://cwcs3ksl166ko"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Body" unique_id=447231792]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Body/PlayerController2D" unique_id=2078044201]
+stream = SubResource("AudioStreamRandomizer_1kpxu")
+bus = &"SFX"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Body" unique_id=447231792 node_paths=PackedStringArray("health")]
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_seols")
 animation = &"moving"
 offset = Vector2(0, -180)
+script = ExtResource("4_3thxx")
+health = NodePath("../../Health")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=1344663957]
 position = Vector2(0, -526.66693)
@@ -141,3 +170,14 @@ grow_horizontal = 0
 stamina = NodePath("../../Stamina")
 fail_sound = ExtResource("12_2oi0r")
 subtitle_text = "bar_label.player_stamina"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=82919688 node_paths=PackedStringArray("health")]
+material = SubResource("ShaderMaterial_bjgq8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 1)
+script = ExtResource("18_3thxx")
+health = NodePath("../../Health")
