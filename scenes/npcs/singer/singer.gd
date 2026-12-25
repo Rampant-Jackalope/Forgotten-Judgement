@@ -36,8 +36,11 @@ func _play_post_fight() -> void:
 		Dialogic.VAR.SINGER.HAS_FOUGHT_IN_ROOM = false
 		#set to false so can't activate again.
 
+func _is_angry() -> bool:
+	return DialogicFlags.is_current_emotional_state(DialogicFlags.Npc.SINGER, DialogicFlags.EmotionalState.ANGRY)
+
 func fight_if_angry() -> void:
-	if DialogicFlags.is_current_emotional_state(DialogicFlags.Npc.SINGER, DialogicFlags.EmotionalState.ANGRY):
+	if _is_angry():
 		WorldManager.set_world_to_2d("singer_fight")
 
 func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void:
@@ -45,6 +48,11 @@ func _on_interactable_interacted(interactor: Interactor, _pop: Callable) -> void
 	if _has_unfinished_post_fight():
 		DialogicFlags.set_door_locked(DialogicFlags.Npc.SINGER, true)
 		await _play_post_fight()
+		return
+
+	if _is_angry() && !DialogicFlags.has_fought(DialogicFlags.Npc.SINGER):
+		DialogicFlags.set_talked_to(DialogicFlags.Npc.SINGER, true)
+		fight_if_angry()
 		return
 
 	if !DialogicFlags.has_talked_to(DialogicFlags.Npc.SINGER):
