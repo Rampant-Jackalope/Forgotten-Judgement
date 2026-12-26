@@ -32,7 +32,9 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		# TODO: add confirm UI
-		save_to_disk()
+		# no world (main menu, intro, credits) == nothing loaded, saving would overwrite the save with defaults
+		if WorldManager.instance != null:
+			save_to_disk()
 		get_tree().quit()
 
 # NOTE: when using `get_tree().quit()` be sure to save cuzz apparently that does not run the _exit_tree() functions

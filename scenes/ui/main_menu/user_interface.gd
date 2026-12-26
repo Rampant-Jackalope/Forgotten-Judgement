@@ -52,7 +52,6 @@ func _on_start_button_pressed() -> void:
 func _on_quit_button_pressed() -> void:
 	sound_quit.play()
 	await sound_quit.finished
-	GameState.save_to_disk()
 	Settings.save_settings()
 	get_tree().quit()
 

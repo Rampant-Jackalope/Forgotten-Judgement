@@ -97,6 +97,8 @@ item.backstage_key.name,Backstage Key
 item.backstage_key.description,A fancy key to get on stage with the Singer
 item.room_key.name,Room Key
 item.room_key.descriptiom, A beautiful key that allows you to go into your room
+item.family_letter.name,Family Letter
+item.family_letter.description,An old letter from the family. It smells like dust.
 
 action_hint,Press [{key}] to {action}
 skip,Skip

@@ -8,10 +8,11 @@ edward: I'm still not sure about splitting up
 leave edward
 - Hand over travel guide | [if Inventory.has_item("travel_guide") == true]
 	do Inventory.remove("travel_guide")
+	set {COUPLE.GUY.HANDED_END_UNLOCK_ITEM} = true
 	when_event: You hand edward the travel guide and you see his eyes light up
 	join edward left
 	edward: Hmm I think I made my decision about my relationship with Beatrice
-	if {COUPLE.GUY.HANDED_END_UNLOCK_ITEM} == true:
+	if {COUPLE.GIRL.HANDED_END_UNLOCK_ITEM} == true:
 		edward: Beatrice, I think its time we split up
 		leave edward
 		join beatrice left
@@ -19,4 +20,6 @@ leave edward
 		leave beatrice
 		do DialogicFlags.set_is_happy_ending("COUPLE_GIRL", true)
 		do DialogicFlags.set_is_happy_ending("COUPLE_GUY", true)
+- Let's talk about it again.
+	jump couple/infer_route/
 [end_timeline]

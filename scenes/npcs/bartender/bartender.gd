@@ -18,6 +18,7 @@ func _ready() -> void:
 
 func _on_world_changed(in_2d: bool) -> void:
 	if in_2d or _has_played_post_fight: return
+	if WorldManager.previous_2d_world != "rat_fight": return
 
 	if DialogicFlags.has_talked_to(DialogicFlags.Npc.BARTENDER) and DialogicFlags.has_won_fight(DialogicFlags.Npc.RAT):
 		_has_played_post_fight = true
