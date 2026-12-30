@@ -219,6 +219,7 @@ func save_settings():
 	if self.v_sync != self._default_v_sync: save_dict["v_sync"] = self.v_sync
 	if self.framerate_limit != self._default_framerate_limit: save_dict["framerate_limit"] = self.framerate_limit
 	if self.anti_aliasing != self._default_anti_aliasing: save_dict["anti_aliasing"] = self.anti_aliasing
+	if self.shadow_quality != self._default_shadow_quality: save_dict["shadow_quality"] = self.shadow_quality
 	if not save_volumes.is_empty(): save_dict["volume"] = self._bus_volumes
 	if self.sensitivity != self._default_sensitivity: save_dict["sensitivity"] = self.sensitivity
 	if not save_controls.is_empty(): save_dict["controls"] = save_controls
@@ -253,6 +254,7 @@ func load_settings() -> bool:
 	if save_dict.has("v_sync"):                                         self.v_sync              = save_dict.v_sync
 	if save_dict.has("framerate_limit"):                                self.framerate_limit     = save_dict.framerate_limit
 	if save_dict.has("anti_aliasing"):                                  self.anti_aliasing       = save_dict.anti_aliasing
+	if save_dict.has("shadow_quality"):                                 self.shadow_quality      = save_dict.shadow_quality
 	if save_dict.has("sensitivity"):                                    self.sensitivity         = save_dict.sensitivity
 
 	if save_dict.has("controls"): for action in save_dict.controls.keys():
