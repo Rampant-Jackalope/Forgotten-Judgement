@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 @onready var controller: PlayerController3D = $PlayerController3D
 @onready var interactor: Interactor = $Interactor
+@onready var crosshair: Panel = $crosshair
 
 var dialogue_locked: bool = false
 
@@ -15,7 +16,12 @@ func _restore_position() -> void:
 func _ready() -> void:
 	InputStash.enable_action("interact")
 	GameState.about_to_save.connect(_write_state)
+	if WorldManager.instance: WorldManager.instance.world_changed.connect(_on_world_changed)
+	_on_world_changed()
 	_restore_position()
+
+func _on_world_changed(_in_2d: bool = true) -> void:
+	crosshair.visible = !WorldManager.instance._in_2d
 
 func dialogue_lock() -> void:
 	WorldManager.set_3d_mouse_mode(Input.MOUSE_MODE_VISIBLE)
